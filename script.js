@@ -85,6 +85,7 @@ const MEMBERS = {
     en: "ASAKURA TORU · CV: 和久井 優",
     desc: "仿佛能透过日光与空气的透明存在。住在円香隔壁，说话跳跃随性，却天然吸引着所有人的目光。",
     rel: "离円香最近、也最让她放心不下的人。嘴上嫌麻烦，行动上却始终记挂着透的脚步。",
+    note: 587.33,
   },
   madoka: {
     role: "NOCTCHILL · 02",
@@ -93,6 +94,7 @@ const MEMBERS = {
     en: "HIGUCHI MADOKA · CV: 土屋 李央",
     desc: "17 岁，B 型，蠍座，東京都出身。嘴上说着「別にないです」，却在关键时刻比任何人都更清醒地守护着四人之间的平衡。",
     rel: "「トップアイドルなんて高望みしませんので　まあ、それなりに。」——不把温柔挂在嘴边，却把细腻留在沉默里。",
+    note: 523.25,
   },
   koito: {
     role: "NOCTCHILL · 03",
@@ -101,6 +103,7 @@ const MEMBERS = {
     en: "FUKUMARU KOITO · CV: 田嶌 紗蘭",
     desc: "认真努力又爱逞强的青梅竹马。即使担心自己跟不上大家的节奏，也一直踮起脚尖向前跑。",
     rel: "对容易焦虑的小糸会直言提醒，却也会悄悄留意她的不安与努力。",
+    note: 659.25,
   },
   hinana: {
     role: "NOCTCHILL · 04",
@@ -109,6 +112,7 @@ const MEMBERS = {
     en: "ICHIKAWA HINANA · CV: 岡咲 美保",
     desc: "把「幸せな自分」放在首位的自由派。看似飘忽随意，其实非常通透，总能以最轻盈的方式选择自己。",
     rel: "面对游刃有余的雏菜，円香常常在心里微微叹气，却也认可她那份清醒。",
+    note: 783.99,
   },
 };
 
@@ -122,7 +126,13 @@ const TRACKS = [
     credits: "作詞：秋浦智裕 (onetrap) / 作曲：家原正樹・Jam9 / 編曲：家原正樹",
     note: "像浮在日光水面上的玻璃蝶，澄澈易碎，映照出樋口円香细腻摇曳的内心。",
     cover: "assets/frame-caustics.jpg",
-    chord: [261.63, 329.63, 392.0, 493.88],
+    interval: 430,
+    chords: [
+      [261.63, 329.63, 392.0, 493.88],
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 329.63],
+      [196.0, 246.94, 293.66, 392.0],
+    ],
   },
   {
     num: "02",
@@ -133,7 +143,13 @@ const TRACKS = [
     credits: "作詞・作曲・編曲：涼木シンジ (KEYTONE)",
     note: "2026 年 9 月发行的第二首个人曲，将冷静外壳与隐秘张力推向全新层次。",
     cover: "assets/frame-gaze.jpg",
-    chord: [220.0, 261.63, 329.63, 392.0],
+    interval: 390,
+    chords: [
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 349.23],
+      [246.94, 293.66, 369.99, 440.0],
+      [164.81, 246.94, 329.63, 392.0],
+    ],
   },
   {
     num: "03",
@@ -144,7 +160,13 @@ const TRACKS = [
     credits: "作詞・作曲・編曲：秋浦智裕 / 歌唱：noctchill",
     note: "noctchill 的出发之歌。仿佛踏着夏日余温与微风，四人的声音自然交织。",
     cover: "assets/madoka-underwater.jpg",
-    chord: [293.66, 369.99, 440.0, 554.37],
+    interval: 410,
+    chords: [
+      [293.66, 369.99, 440.0, 554.37],
+      [246.94, 293.66, 369.99, 440.0],
+      [196.0, 246.94, 293.66, 369.99],
+      [220.0, 277.18, 329.63, 440.0],
+    ],
   },
   {
     num: "04",
@@ -155,7 +177,13 @@ const TRACKS = [
     credits: "作詞：きみコ / 作曲・編曲：Lantan / 歌唱：noctchill",
     note: "明明知道花朵与烟火终会消散，还是会想在水面下抬头多看一秒。",
     cover: "assets/frame-close.jpg",
-    chord: [246.94, 293.66, 369.99, 440.0],
+    interval: 460,
+    chords: [
+      [246.94, 293.66, 369.99, 440.0],
+      [196.0, 246.94, 293.66, 369.99],
+      [220.0, 277.18, 329.63, 493.88],
+      [185.0, 220.0, 293.66, 369.99],
+    ],
   },
   {
     num: "05",
@@ -166,7 +194,13 @@ const TRACKS = [
     credits: "作詞：秋浦智裕 / 作曲・編曲：鈴谷皆人 / 歌唱：noctchill",
     note: "轻快清透的节奏感，像雨过天晴后踩过水洼的清脆回响。",
     cover: "assets/frame-wink.jpg",
-    chord: [196.0, 246.94, 293.66, 369.99],
+    interval: 360,
+    chords: [
+      [196.0, 246.94, 293.66, 369.99],
+      [261.63, 329.63, 392.0, 493.88],
+      [220.0, 261.63, 329.63, 392.0],
+      [293.66, 369.99, 440.0, 523.25],
+    ],
   },
   {
     num: "06",
@@ -177,7 +211,13 @@ const TRACKS = [
     credits: "歌唱：noctchill",
     note: "明亮轻盈的海风疾走感，将整个夏天的蓝天与波光收入耳畔。",
     cover: "assets/madoka-underwater.jpg",
-    chord: [174.61, 220.0, 261.63, 329.63],
+    interval: 375,
+    chords: [
+      [174.61, 220.0, 261.63, 329.63],
+      [261.63, 329.63, 392.0, 440.0],
+      [220.0, 261.63, 329.63, 392.0],
+      [233.08, 293.66, 349.23, 440.0],
+    ],
   },
 ];
 
@@ -256,6 +296,10 @@ async function copyText(text, label) {
   } catch {
     const t = document.createElement("textarea");
     t.value = text;
+    t.setAttribute("readonly", "");
+    t.style.position = "fixed";
+    t.style.opacity = "0";
+    t.style.pointerEvents = "none";
     document.body.appendChild(t);
     t.select();
     document.execCommand("copy");
@@ -269,6 +313,7 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
     const v = el.getAttribute("data-copy");
     copyText(v, `已复制色码 ${v}`);
     spawnRipple(window.innerWidth / 2, window.innerHeight / 2, "#be1e3e");
+    playChime(783.99, { dur: 0.9, gain: 0.12 });
   });
 });
 
@@ -285,27 +330,52 @@ window.addEventListener(
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeLabel = document.getElementById("theme-label");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(isNight) {
+  document.body.dataset.theme = isNight ? "night" : "daylight";
+  themeToggle.setAttribute("aria-pressed", String(isNight));
+  themeLabel.textContent = isNight ? "夜海" : "白昼";
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isNight ? "#071628" : "#e6f6ff");
+  try {
+    localStorage.setItem("madoka-theme", isNight ? "night" : "daylight");
+  } catch {}
+  if (typeof renderStaticWater === "function" && reduced) renderStaticWater();
+}
+
+try {
+  if (localStorage.getItem("madoka-theme") === "night") {
+    document.body.dataset.theme = "night";
+    themeToggle.setAttribute("aria-pressed", "true");
+    themeLabel.textContent = "夜海";
+    if (themeColorMeta) themeColorMeta.setAttribute("content", "#071628");
+  }
+} catch {}
+
 themeToggle.addEventListener("click", () => {
-  const isNight = document.body.dataset.theme === "night";
-  document.body.dataset.theme = isNight ? "daylight" : "night";
-  themeToggle.setAttribute("aria-pressed", String(!isNight));
-  themeLabel.textContent = isNight ? "白昼" : "夜海";
-  playChime(isNight ? 587.33 : 392.0);
+  const nextNight = document.body.dataset.theme !== "night";
+  applyTheme(nextNight);
+  playChime(nextNight ? 392.0 : 587.33, { sparkle: true });
 });
 
+const siteHeader = document.getElementById("site-header");
 const menuBtn = document.getElementById("menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
+
+function closeMobileMenu() {
+  menuBtn.setAttribute("aria-expanded", "false");
+  mobileMenu.hidden = true;
+}
+
 menuBtn.addEventListener("click", () => {
   const open = menuBtn.getAttribute("aria-expanded") === "true";
   menuBtn.setAttribute("aria-expanded", String(!open));
   mobileMenu.hidden = open;
 });
-mobileMenu.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    menuBtn.setAttribute("aria-expanded", "false");
-    mobileMenu.hidden = true;
-  })
-);
+mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileMenu));
+document.addEventListener("click", (e) => {
+  if (!mobileMenu.hidden && !siteHeader.contains(e.target)) closeMobileMenu();
+});
 
 // ---------- 导航高亮 & 滚动显现 ----------
 const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
@@ -346,6 +416,19 @@ const zenToggle = document.getElementById("zen-toggle");
 const zenExit = document.getElementById("zen-exit");
 
 let heroIsStill = false;
+
+function syncHeroPlayUI() {
+  const playing = !heroVideo.paused && !heroIsStill;
+  heroPlayIcon.textContent = playing ? "❚❚" : "▶";
+  heroPlayLabel.textContent = playing ? "暂停" : "播放";
+  heroPlayBtn.setAttribute("aria-pressed", String(playing));
+}
+
+heroVideo.addEventListener("play", syncHeroPlayUI);
+heroVideo.addEventListener("pause", syncHeroPlayUI);
+heroVideo.addEventListener("error", () => showToast("背景影片加载失败，已保留静画"));
+syncHeroPlayUI();
+
 heroPlayBtn.addEventListener("click", () => {
   if (heroIsStill) {
     heroIsStill = false;
@@ -354,13 +437,12 @@ heroPlayBtn.addEventListener("click", () => {
     heroModeLabel.textContent = "静画模式";
   }
   if (heroVideo.paused) {
-    heroVideo.play().catch(() => {});
-    heroPlayIcon.textContent = "❚❚";
-    heroPlayLabel.textContent = "暂停";
+    heroVideo.play().catch(() => {
+      syncHeroPlayUI();
+      showToast("浏览器限制了自动播放，请重试点击");
+    });
   } else {
     heroVideo.pause();
-    heroPlayIcon.textContent = "▶";
-    heroPlayLabel.textContent = "播放";
   }
 });
 
@@ -371,13 +453,11 @@ heroModeBtn.addEventListener("click", () => {
   heroModeLabel.textContent = heroIsStill ? "影片模式" : "静画模式";
   if (heroIsStill) {
     heroVideo.pause();
-    heroPlayIcon.textContent = "▶";
-    heroPlayLabel.textContent = "播放";
   } else {
-    heroVideo.play().catch(() => {});
-    heroPlayIcon.textContent = "❚❚";
-    heroPlayLabel.textContent = "暂停";
+    heroVideo.play().catch(() => syncHeroPlayUI());
   }
+  syncHeroPlayUI();
+  playDroplet(heroIsStill ? 520 : 680);
 });
 
 function setZen(on) {
@@ -421,23 +501,40 @@ updateCountdown();
 setInterval(updateCountdown, 30000);
 
 // ---------- 专属影院播放器 & 节点跳转 ----------
+const cShell = document.getElementById("cinema-shell");
 const cVideo = document.getElementById("cinema-video");
 const cBigPlay = document.getElementById("cinema-big-play");
 const cPlayBtn = document.getElementById("cinema-play-btn");
+const cMuteBtn = document.getElementById("cinema-mute-btn");
 const cSeek = document.getElementById("cinema-seek");
 const cTime = document.getElementById("cinema-time");
 const cSpeed = document.getElementById("cinema-speed-btn");
 const cFull = document.getElementById("cinema-full-btn");
-const chapterBtns = document.querySelectorAll(".chapter-btn");
+const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
+const chapterTimes = chapterBtns.map((b) => Number(b.dataset.seek));
 
 function fmtTime(sec) {
   const s = Math.max(0, Math.floor(sec || 0));
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
+function syncCinemaMeta() {
+  const dur = Number.isFinite(cVideo.duration) && cVideo.duration > 0 ? cVideo.duration : 17.17;
+  cSeek.max = dur.toFixed(2);
+  cTime.textContent = `${fmtTime(cVideo.currentTime)} / ${fmtTime(dur)}`;
+}
+
+function syncCinemaChapter(time) {
+  let activeIdx = 0;
+  chapterTimes.forEach((t, i) => {
+    if (time >= t - 0.15) activeIdx = i;
+  });
+  chapterBtns.forEach((b, i) => b.classList.toggle("is-active", i === activeIdx));
+}
+
 function toggleCinema() {
   if (cVideo.paused) {
-    cVideo.play().catch(() => {});
+    cVideo.play().catch(() => showToast("影片未能播放，请稍后重试"));
   } else {
     cVideo.pause();
   }
@@ -450,21 +547,30 @@ cVideo.addEventListener("click", toggleCinema);
 cVideo.addEventListener("play", () => {
   cBigPlay.classList.add("is-hidden");
   cPlayBtn.textContent = "❚❚";
+  cPlayBtn.setAttribute("aria-label", "暂停影片");
+  heroVideo.muted = true;
+  if (isSoundOn && !isDiscPlaying && !isAmbientOn) startAmbient();
 });
 cVideo.addEventListener("pause", () => {
   cBigPlay.classList.remove("is-hidden");
   cPlayBtn.textContent = "▶";
+  cPlayBtn.setAttribute("aria-label", "播放影片");
+  heroVideo.muted = !isSoundOn;
 });
-cVideo.addEventListener("loadedmetadata", () => {
-  if (cVideo.duration) cSeek.max = cVideo.duration.toFixed(2);
-  cTime.textContent = `${fmtTime(cVideo.currentTime)} / ${fmtTime(cVideo.duration || 17.17)}`;
-});
+cVideo.addEventListener("loadedmetadata", syncCinemaMeta);
+if (cVideo.readyState >= 1) syncCinemaMeta();
+cVideo.addEventListener("error", () => showToast("影片加载失败，请检查 assets/hero-movie.mp4"));
+
 cVideo.addEventListener("timeupdate", () => {
-  cSeek.value = cVideo.currentTime;
-  cTime.textContent = `${fmtTime(cVideo.currentTime)} / ${fmtTime(cVideo.duration || 17.17)}`;
+  const dur = Number.isFinite(cVideo.duration) && cVideo.duration > 0 ? cVideo.duration : 17.17;
+  cSeek.value = Math.min(dur, cVideo.currentTime).toFixed(2);
+  cTime.textContent = `${fmtTime(cVideo.currentTime)} / ${fmtTime(dur)}`;
+  syncCinemaChapter(cVideo.currentTime);
 });
 cSeek.addEventListener("input", () => {
-  cVideo.currentTime = Number(cSeek.value);
+  const t = Number(cSeek.value);
+  cVideo.currentTime = t;
+  syncCinemaChapter(t);
 });
 
 const speeds = [1.0, 0.5, 0.75];
@@ -473,17 +579,40 @@ cSpeed.addEventListener("click", () => {
   speedIdx = (speedIdx + 1) % speeds.length;
   cVideo.playbackRate = speeds[speedIdx];
   cSpeed.textContent = `${speeds[speedIdx].toFixed(speeds[speedIdx] === 0.75 ? 2 : 1)}×`;
+  playDroplet(460 + speedIdx * 110);
 });
+
+function syncFullscreenUI() {
+  const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  cFull.textContent = isFs ? "✕" : "⛶";
+  cFull.title = isFs ? "退出全屏" : "全屏";
+  cFull.setAttribute("aria-label", isFs ? "退出全屏" : "全屏观看");
+}
+document.addEventListener("fullscreenchange", syncFullscreenUI);
+document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
 
 cFull.addEventListener("click", () => {
-  if (cVideo.requestFullscreen) cVideo.requestFullscreen().catch(() => {});
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) exit.call(document).catch(() => {});
+    return;
+  }
+  if (cShell.requestFullscreen) {
+    cShell.requestFullscreen().catch(() => {});
+  } else if (cShell.webkitRequestFullscreen) {
+    cShell.webkitRequestFullscreen();
+  } else if (cVideo.webkitEnterFullscreen) {
+    cVideo.webkitEnterFullscreen();
+  }
 });
 
-chapterBtns.forEach((btn) => {
+chapterBtns.forEach((btn, idx) => {
   btn.addEventListener("click", () => {
     chapterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
     cVideo.currentTime = Number(btn.dataset.seek);
     cVideo.play().catch(() => {});
+    playChime([440, 523.25, 587.33, 659.25][idx] || 523.25, { dur: 1.0, gain: 0.12 });
   });
 });
 
@@ -495,12 +624,20 @@ const lbTitle = document.getElementById("lb-title");
 const lbMeta = document.getElementById("lb-meta");
 let lbIndex = 0;
 
+function syncBodyLock() {
+  const anyOpen = !lightbox.hidden || !cardModal.hidden;
+  document.body.style.overflow = anyOpen ? "hidden" : "";
+}
+
 STILLS.forEach((st, idx) => {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "still-card";
   card.innerHTML = `<img src="${st.src}" alt="${st.title}" loading="lazy" /><strong>${st.title}</strong><span class="mono">${st.meta}</span>`;
-  card.addEventListener("click", () => openLightbox(idx));
+  card.addEventListener("click", () => {
+    openLightbox(idx);
+    playDroplet(620 + idx * 45);
+  });
   stillsGrid.appendChild(card);
 });
 
@@ -516,12 +653,12 @@ function openLightbox(idx) {
   lbTitle.textContent = s.title;
   lbMeta.textContent = `${lbIndex + 1} / ${STILLS.length} · ${s.meta}`;
   lightbox.hidden = false;
-  document.body.style.overflow = "hidden";
+  syncBodyLock();
 }
 
 function closeLightbox() {
   lightbox.hidden = true;
-  document.body.style.overflow = "";
+  syncBodyLock();
 }
 
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
@@ -534,6 +671,7 @@ lightbox.addEventListener("click", (e) => {
 // ---------- 语录与称号 ----------
 let qFilter = "all";
 let qIdx = 0;
+let quoteTimer = null;
 const qInner = document.getElementById("quote-inner");
 const qSrc = document.getElementById("quote-src");
 const qJp = document.getElementById("quote-jp");
@@ -548,6 +686,7 @@ function renderQuote(anim = true) {
   const list = filteredQuotes();
   qIdx = ((qIdx % list.length) + list.length) % list.length;
   const q = list[qIdx];
+  clearTimeout(quoteTimer);
   const apply = () => {
     qSrc.textContent = q.source;
     qJp.textContent = q.jp;
@@ -557,7 +696,7 @@ function renderQuote(anim = true) {
   };
   if (anim) {
     qInner.classList.add("is-fading");
-    setTimeout(apply, 160);
+    quoteTimer = setTimeout(apply, 160);
   } else {
     apply();
   }
@@ -572,10 +711,11 @@ document.querySelectorAll("[data-qfilter]").forEach((btn) =>
     qFilter = btn.dataset.qfilter;
     qIdx = 0;
     renderQuote(true);
+    playDroplet(580);
   })
 );
-document.getElementById("prev-quote").addEventListener("click", () => { qIdx -= 1; renderQuote(true); });
-document.getElementById("next-quote").addEventListener("click", () => { qIdx += 1; renderQuote(true); });
+document.getElementById("prev-quote").addEventListener("click", () => { qIdx -= 1; renderQuote(true); playDroplet(490); });
+document.getElementById("next-quote").addEventListener("click", () => { qIdx += 1; renderQuote(true); playDroplet(560); });
 document.getElementById("random-quote-btn").addEventListener("click", () => {
   const list = filteredQuotes();
   if (list.length <= 1) return;
@@ -583,10 +723,12 @@ document.getElementById("random-quote-btn").addEventListener("click", () => {
   while (n === qIdx) n = Math.floor(Math.random() * list.length);
   qIdx = n;
   renderQuote(true);
+  playChime(659.25, { dur: 0.9, gain: 0.12 });
 });
 document.getElementById("copy-quote-btn").addEventListener("click", () => {
   const q = filteredQuotes()[qIdx];
   copyText(`${q.jp}\n${q.zh}`, "已复制台词");
+  playChime(783.99, { dur: 0.85, gain: 0.11 });
 });
 renderQuote(false);
 
@@ -597,13 +739,14 @@ MR_ITEMS.forEach((item, idx) => {
   chip.type = "button";
   chip.className = `mr-chip${idx === 0 ? " is-active" : ""}`;
   chip.textContent = item.label;
-  const pick = () => {
+  const pick = (withSound) => {
     mrList.querySelectorAll(".mr-chip").forEach((c) => c.classList.remove("is-active"));
     chip.classList.add("is-active");
     mrDesc.textContent = item.note;
+    if (withSound) playDroplet(500 + idx * 55);
   };
-  chip.addEventListener("click", pick);
-  chip.addEventListener("mouseenter", pick);
+  chip.addEventListener("click", () => pick(true));
+  chip.addEventListener("mouseenter", () => pick(false));
   mrList.appendChild(chip);
 });
 mrDesc.textContent = MR_ITEMS[0].note;
@@ -633,13 +776,14 @@ function pickMember(key) {
 }
 orbNodes.forEach((n) =>
   n.addEventListener("click", () => {
-    pickMember(n.dataset.member);
-    playChime(523.25);
+    const key = n.dataset.member;
+    pickMember(key);
+    playChime(MEMBERS[key]?.note || 523.25, { sparkle: true });
   })
 );
 pickMember("madoka");
 
-// ---------- 水晶碟片 & 原创微光环境音 ----------
+// ---------- 水晶碟片 & 水下微光 Web Audio 引擎 ----------
 const trackStack = document.getElementById("track-stack");
 const discCover = document.getElementById("disc-cover");
 const crystalDisc = document.getElementById("crystal-disc");
@@ -649,65 +793,344 @@ const discPlayIcon = document.getElementById("disc-play-icon");
 const discPlayLabel = document.getElementById("disc-play-label");
 const soundToggle = document.getElementById("sound-toggle");
 const soundLabel = document.getElementById("sound-label");
+const heroSoundBtn = document.getElementById("hero-sound-btn");
+const heroSoundIcon = document.getElementById("hero-sound-icon");
+const heroSoundLabel = document.getElementById("hero-sound-label");
 
 let trackIdx = 0;
 let isDiscPlaying = false;
 let isSoundOn = false;
+let isAmbientOn = false;
 let audioCtx = null;
+let masterGain = null;
+let dryBus = null;
+let wetBus = null;
 let chordTimer = null;
+let ambientTimer = null;
+let ambientNodes = null;
+let coverTimer = null;
 
 function ensureAudio() {
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
-    audioCtx = new Ctx();
+    try {
+      audioCtx = new Ctx();
+      const compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.value = -16;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 4;
+      compressor.attack.value = 0.01;
+      compressor.release.value = 0.22;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.72;
+
+      dryBus = audioCtx.createGain();
+      dryBus.gain.value = 0.92;
+
+      wetBus = audioCtx.createGain();
+      wetBus.gain.value = 0.3;
+      const delay = audioCtx.createDelay(1.0);
+      delay.delayTime.value = 0.34;
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 2400;
+      const fb = audioCtx.createGain();
+      fb.gain.value = 0.36;
+
+      dryBus.connect(masterGain);
+      wetBus.connect(lp);
+      lp.connect(delay);
+      delay.connect(fb);
+      fb.connect(lp);
+      delay.connect(masterGain);
+
+      masterGain.connect(compressor);
+      compressor.connect(audioCtx.destination);
+    } catch {
+      audioCtx = null;
+      return null;
+    }
   }
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
   return audioCtx;
 }
 
-function playChime(freq) {
-  if (!isSoundOn && !isDiscPlaying) return;
+function playChime(freq, opts = {}) {
+  if (!isSoundOn && !opts.force) return;
   const ctx = ensureAudio();
-  if (!ctx) return;
+  if (!ctx || !dryBus) return;
   const t = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(freq, t);
-  gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.036, t + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(t);
-  osc.stop(t + 1.55);
+  const dur = opts.dur ?? 1.75;
+  const peak = opts.gain ?? 0.18;
+
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.linearRampToValueAtTime(peak, t + 0.018);
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  const osc1 = ctx.createOscillator();
+  osc1.type = "sine";
+  osc1.frequency.setValueAtTime(freq, t);
+  osc1.connect(env);
+
+  const osc2 = ctx.createOscillator();
+  osc2.type = "triangle";
+  osc2.frequency.setValueAtTime(freq * 2, t);
+  const g2 = ctx.createGain();
+  g2.gain.value = 0.18;
+  osc2.connect(g2);
+  g2.connect(env);
+
+  let osc3 = null;
+  if (opts.sparkle) {
+    osc3 = ctx.createOscillator();
+    osc3.type = "sine";
+    osc3.frequency.setValueAtTime(freq * 3, t);
+    const g3 = ctx.createGain();
+    g3.gain.value = 0.09;
+    osc3.connect(g3);
+    g3.connect(env);
+  }
+
+  env.connect(dryBus);
+  env.connect(wetBus);
+
+  osc1.start(t);
+  osc2.start(t);
+  osc1.stop(t + dur + 0.06);
+  osc2.stop(t + dur + 0.06);
+  if (osc3) {
+    osc3.start(t);
+    osc3.stop(t + dur * 0.75);
+  }
 }
 
-function startChords() {
+function playDroplet(freq = 640) {
+  if (!isSoundOn) return;
+  const ctx = ensureAudio();
+  if (!ctx || !dryBus) return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq * 0.74, t);
+  osc.frequency.exponentialRampToValueAtTime(freq * 1.16, t + 0.1);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.095, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+  osc.connect(g);
+  g.connect(dryBus);
+  g.connect(wetBus);
+  osc.start(t);
+  osc.stop(t + 0.28);
+}
+
+function playPadChord(freqs, dur = 3.2, peak = 0.06) {
+  if (!isSoundOn) return;
+  const ctx = ensureAudio();
+  if (!ctx || !dryBus) return;
+  const t = ctx.currentTime;
+  const lp = ctx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.setValueAtTime(760, t);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, t);
+  env.gain.linearRampToValueAtTime(peak, t + 0.35);
+  env.gain.setValueAtTime(peak * 0.85, t + Math.max(0.45, dur - 0.75));
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  lp.connect(env);
+  env.connect(dryBus);
+  env.connect(wetBus);
+
+  freqs.forEach((f, idx) => {
+    const o = ctx.createOscillator();
+    o.type = idx === 0 ? "triangle" : "sine";
+    o.frequency.setValueAtTime(f, t);
+    o.connect(lp);
+    o.start(t);
+    o.stop(t + dur + 0.08);
+  });
+}
+
+function startAmbient() {
+  stopAmbient();
+  const ctx = ensureAudio();
+  if (!ctx || !dryBus) return;
+  isAmbientOn = true;
+
+  const t = ctx.currentTime;
+  const ambGain = ctx.createGain();
+  ambGain.gain.setValueAtTime(0.0001, t);
+  ambGain.gain.linearRampToValueAtTime(0.11, t + 0.9);
+
+  const lp = ctx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.setValueAtTime(480, t);
+  lp.Q.value = 1.2;
+
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  lfo.frequency.value = 0.09;
+  lfoGain.gain.value = 180;
+  lfo.connect(lfoGain);
+  lfoGain.connect(lp.frequency);
+
+  const oscNodes = [146.83, 220.0, 293.66, 329.63].map((freq, idx) => {
+    const o = ctx.createOscillator();
+    o.type = idx < 2 ? "sine" : "triangle";
+    o.frequency.value = freq;
+    o.detune.value = (idx - 1.5) * 3.5;
+    const og = ctx.createGain();
+    og.gain.value = idx < 2 ? 0.34 : 0.16;
+    o.connect(og);
+    og.connect(lp);
+    o.start(t);
+    return o;
+  });
+
+  // 柔和海浪/水下呼吸粉噪
+  const bufLen = ctx.sampleRate * 2;
+  const noiseBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+  const data = noiseBuf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < bufLen; i++) {
+    const white = Math.random() * 2 - 1;
+    last = (last + 0.028 * white) / 1.028;
+    data[i] = last * 2.2;
+  }
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuf;
+  noise.loop = true;
+  const nLp = ctx.createBiquadFilter();
+  nLp.type = "lowpass";
+  nLp.frequency.value = 340;
+  const nGain = ctx.createGain();
+  nGain.gain.value = 0.24;
+  noise.connect(nLp);
+  nLp.connect(nGain);
+  nGain.connect(ambGain);
+  noise.start(t);
+
+  lp.connect(ambGain);
+  ambGain.connect(dryBus);
+  ambGain.connect(wetBus);
+  lfo.start(t);
+
+  ambientNodes = { ambGain, lfo, oscNodes, noise };
+
+  const sparkleNotes = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77];
+  ambientTimer = setInterval(() => {
+    if (!isSoundOn || isDiscPlaying || !isAmbientOn) return;
+    const note = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
+    playChime(note, { dur: 2.2, gain: 0.1, sparkle: true });
+  }, 2400);
+}
+
+function stopAmbient() {
+  isAmbientOn = false;
+  clearInterval(ambientTimer);
+  ambientTimer = null;
+  if (!ambientNodes || !audioCtx) {
+    ambientNodes = null;
+    return;
+  }
+  const { ambGain, lfo, oscNodes, noise } = ambientNodes;
+  ambientNodes = null;
+  try {
+    const t = audioCtx.currentTime;
+    ambGain.gain.cancelScheduledValues(t);
+    ambGain.gain.setValueAtTime(Math.max(0.0001, ambGain.gain.value), t);
+    ambGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    setTimeout(() => {
+      try {
+        lfo.stop();
+        noise.stop();
+        oscNodes.forEach((o) => o.stop());
+        ambGain.disconnect();
+      } catch {}
+    }, 420);
+  } catch {}
+}
+
+function startTrackAudio() {
+  stopAmbient();
   clearInterval(chordTimer);
+  const pattern = [0, 1, 2, 3, 2, 1, 3, 2];
   let step = 0;
+  const track = TRACKS[trackIdx];
   const tick = () => {
-    const c = TRACKS[trackIdx].chord;
-    playChime(c[step % c.length]);
-    if (step % 2 === 0) playChime(c[0] * 0.5);
+    if (!isDiscPlaying) return;
+    const bar = Math.floor(step / 8) % track.chords.length;
+    const c = track.chords[bar];
+    const pat = pattern[step % pattern.length];
+    if (step % 8 === 0) {
+      playPadChord([c[0] * 0.5, c[0], c[2]], (track.interval * 8) / 1000 + 0.5, 0.085);
+    }
+    const oct = step % 8 === 6 ? 2 : 1;
+    playChime(c[pat] * oct, { dur: 1.85, gain: step % 4 === 0 ? 0.19 : 0.145, sparkle: step % 4 === 0 });
     step += 1;
   };
   tick();
-  chordTimer = setInterval(tick, 960);
+  chordTimer = setInterval(tick, track.interval);
 }
 
-soundToggle.addEventListener("click", () => {
-  isSoundOn = !isSoundOn;
+function stopTrackAudio() {
+  clearInterval(chordTimer);
+  chordTimer = null;
+}
+
+function syncSoundUI() {
   soundToggle.setAttribute("aria-pressed", String(isSoundOn));
   soundLabel.textContent = isSoundOn ? "微光音" : "静音";
-  if (isSoundOn) {
-    ensureAudio();
-    playChime(587.33);
-  } else if (isDiscPlaying) {
-    setDiscPlaying(false);
+
+  heroSoundBtn.setAttribute("aria-pressed", String(isSoundOn));
+  heroSoundIcon.textContent = isSoundOn ? "🔊" : "🔇";
+  heroSoundLabel.textContent = isSoundOn ? "音效开" : "静音";
+
+  cMuteBtn.setAttribute("aria-pressed", String(isSoundOn));
+  cMuteBtn.textContent = isSoundOn ? "🔊" : "🔇";
+
+  heroVideo.muted = !isSoundOn || !cVideo.paused;
+  cVideo.muted = !isSoundOn;
+}
+
+function setSoundEnabled(on, opts = {}) {
+  if (on) {
+    const ctx = ensureAudio();
+    if (!ctx) {
+      showToast("当前浏览器不支持 Web Audio 音效");
+      return;
+    }
+    isSoundOn = true;
+    syncSoundUI();
+    if (!opts.skipGreeting) {
+      playChime(523.25, { force: true, dur: 1.4, gain: 0.15 });
+      setTimeout(() => playChime(659.25, { dur: 1.5, gain: 0.15 }), 75);
+      setTimeout(() => playChime(783.99, { dur: 1.8, gain: 0.16, sparkle: true }), 150);
+    }
+    if (!opts.skipAmbient && !isDiscPlaying) startAmbient();
+    if (opts.toast !== false) showToast("已开启水下微光音效与环境音");
+  } else {
+    isSoundOn = false;
+    stopAmbient();
+    if (isDiscPlaying) setDiscPlaying(false);
+    syncSoundUI();
+    if (opts.toast !== false) showToast("已静音");
   }
-});
+}
+
+function toggleGlobalSound() {
+  setSoundEnabled(!isSoundOn);
+}
+
+soundToggle.addEventListener("click", toggleGlobalSound);
+heroSoundBtn.addEventListener("click", toggleGlobalSound);
+cMuteBtn.addEventListener("click", toggleGlobalSound);
 
 function setDiscPlaying(flag) {
   isDiscPlaying = flag;
@@ -717,18 +1140,21 @@ function setDiscPlaying(flag) {
   discPlayIcon.textContent = flag ? "❚❚" : "▶";
   discPlayLabel.textContent = flag ? "暂停试听" : "微光试听";
   if (flag) {
-    isSoundOn = true;
-    soundToggle.setAttribute("aria-pressed", "true");
-    soundLabel.textContent = "微光音";
-    startChords();
+    if (!isSoundOn) {
+      setSoundEnabled(true, { skipGreeting: true, skipAmbient: true, toast: false });
+    } else {
+      stopAmbient();
+    }
+    startTrackAudio();
+    showToast(`正在播放《${TRACKS[trackIdx].title}》微光音景`);
   } else {
-    clearInterval(chordTimer);
+    stopTrackAudio();
   }
 }
 
 discPlayBtn.addEventListener("click", () => setDiscPlaying(!isDiscPlaying));
 
-function selectTrack(idx) {
+function selectTrack(idx, immediate = false) {
   trackIdx = idx;
   const t = TRACKS[idx];
   document.getElementById("np-type").textContent = t.type;
@@ -737,16 +1163,28 @@ function selectTrack(idx) {
   document.getElementById("np-album").textContent = t.album;
   document.getElementById("np-credits").textContent = t.credits;
   document.getElementById("np-note").textContent = t.note;
-  discCover.style.opacity = "0.3";
-  setTimeout(() => {
+
+  clearTimeout(coverTimer);
+  if (immediate || discCover.getAttribute("src") === t.cover) {
     discCover.src = t.cover;
     discCover.style.opacity = "1";
-  }, 140);
+  } else {
+    discCover.style.opacity = "0.3";
+    coverTimer = setTimeout(() => {
+      discCover.src = t.cover;
+      discCover.style.opacity = "1";
+    }, 140);
+  }
+
   trackStack.querySelectorAll(".track-btn").forEach((el, i) => {
     el.classList.toggle("is-active", i === idx);
     el.setAttribute("aria-selected", String(i === idx));
   });
-  if (isDiscPlaying) startChords();
+  if (isDiscPlaying) {
+    startTrackAudio();
+  } else if (!immediate) {
+    playChime(t.chords[0][2], { dur: 1.1, gain: 0.13 });
+  }
 }
 
 TRACKS.forEach((t, i) => {
@@ -756,10 +1194,11 @@ TRACKS.forEach((t, i) => {
   b.setAttribute("role", "option");
   b.setAttribute("aria-selected", String(i === 0));
   b.innerHTML = `<span class="mono num">${t.num}</span><span><strong>${t.title}</strong><small>${t.date}</small></span><span class="mono track-badge">${t.type}</span>`;
-  b.addEventListener("click", () => selectTrack(i));
+  b.addEventListener("click", () => selectTrack(i, false));
   trackStack.appendChild(b);
 });
-selectTrack(0);
+selectTrack(0, true);
+syncSoundUI();
 
 // ---------- 纪念履历与详情 Modal ----------
 const archiveGrid = document.getElementById("archive-grid");
@@ -781,12 +1220,13 @@ function openModal(card) {
     wrap.appendChild(s);
   });
   cardModal.hidden = false;
-  document.body.style.overflow = "hidden";
+  syncBodyLock();
+  playDroplet(560);
 }
 
 function closeModal() {
   cardModal.hidden = true;
-  document.body.style.overflow = "";
+  syncBodyLock();
 }
 
 document.getElementById("md-close").addEventListener("click", closeModal);
@@ -853,16 +1293,19 @@ PROMPTS.forEach((sc) => {
     la.textContent = `> ${sc.award}`;
 
     termLog.append(lp, lm, la);
+    const chars = Array.from(sc.m);
     let i = 0;
     typeTimer = setInterval(() => {
-      txt.textContent += sc.m[i++];
-      if (i >= sc.m.length) {
+      txt.textContent += chars[i++];
+      if (i % 5 === 0) playDroplet(520 + (i % 3) * 65);
+      if (i >= chars.length) {
         clearInterval(typeTimer);
         la.style.transition = "opacity 0.3s ease";
         la.style.opacity = "1";
+        playChime(587.33, { dur: 0.9, gain: 0.1 });
       }
     }, 22);
-    playChime(440);
+    playChime(440, { dur: 1.0, gain: 0.12 });
   });
   termPrompts.appendChild(b);
 });
@@ -870,6 +1313,7 @@ PROMPTS.forEach((sc) => {
 // ---------- 键盘快捷键 ----------
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if (!mobileMenu.hidden) closeMobileMenu();
     if (!lightbox.hidden) closeLightbox();
     if (!cardModal.hidden) closeModal();
     if (document.body.classList.contains("is-zen")) setZen(false);
@@ -880,23 +1324,27 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// ---------- 水下气泡、漂浮花瓣与水波纹 Canvas ----------
+// ---------- 水下气泡、漂浮花瓣与水波纹 Canvas (HiDPI) ----------
 const canvas = document.getElementById("water-canvas");
 const ctx = canvas.getContext("2d");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W = 0;
 let H = 0;
+let dpr = 1;
 
 function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (reduced) renderFrame();
 }
-resize();
-window.addEventListener("resize", resize);
 
 const bubbles = Array.from({ length: Math.min(44, Math.max(18, Math.floor(window.innerWidth / 34))) }, () => ({
-  x: Math.random() * W,
-  y: Math.random() * H,
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
   r: Math.random() * 5.2 + 1.5,
   vy: Math.random() * 0.48 + 0.16,
   vx: (Math.random() - 0.5) * 0.2,
@@ -905,8 +1353,8 @@ const bubbles = Array.from({ length: Math.min(44, Math.max(18, Math.floor(window
 
 const petalPalette = ["#be1e3e", "#f48aa4", "#36c2d2", "#f0ab3c", "#ffffff"];
 const petals = Array.from({ length: 14 }, () => ({
-  x: Math.random() * W,
-  y: Math.random() * H,
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
   rx: Math.random() * 5.5 + 3.2,
   ry: Math.random() * 2.8 + 1.6,
   rot: Math.random() * Math.PI,
@@ -919,9 +1367,15 @@ const petals = Array.from({ length: 14 }, () => ({
 
 const ripples = [];
 function spawnRipple(x, y, color) {
+  if (reduced) return;
   ripples.push({ x, y, r: 6, a: 0.28, color: color || "#1396e6" });
 }
-window.addEventListener("click", (e) => spawnRipple(e.clientX, e.clientY));
+window.addEventListener("click", (e) => {
+  spawnRipple(e.clientX, e.clientY);
+  if (isSoundOn && !e.target.closest("button, a, input, [role='button'], .modal-box, .lb-figure")) {
+    playDroplet(520 + (1 - Math.min(1, e.clientY / Math.max(1, H))) * 320);
+  }
+});
 
 const pointer = { x: -999, y: -999 };
 window.addEventListener("pointermove", (e) => {
@@ -929,7 +1383,7 @@ window.addEventListener("pointermove", (e) => {
   pointer.y = e.clientY;
 }, { passive: true });
 
-function draw() {
+function renderFrame() {
   ctx.clearRect(0, 0, W, H);
   const night = document.body.dataset.theme === "night";
 
@@ -995,7 +1449,17 @@ function draw() {
     ctx.globalAlpha = 1;
     if (rp.a < 0.02 || rp.r > 96) ripples.splice(i, 1);
   }
-
-  requestAnimationFrame(draw);
 }
+
+function renderStaticWater() {
+  renderFrame();
+}
+
+function draw() {
+  renderFrame();
+  if (!reduced) requestAnimationFrame(draw);
+}
+
+resize();
+window.addEventListener("resize", resize);
 draw();

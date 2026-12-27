@@ -48,6 +48,7 @@
             class="tool-chip"
             id="theme-toggle"
             title="切换 白昼水面 / 夜海微光"
+            aria-label="切换白昼或夜海主题"
             aria-pressed="false"
           >
             <span class="chip-dot" aria-hidden="true"></span>
@@ -57,7 +58,8 @@
             type="button"
             class="tool-chip"
             id="sound-toggle"
-            title="开启或关闭原创水晶环境音（非原曲音频）"
+            title="开启或关闭水下微光音效与环境音（原短片无配乐）"
+            aria-label="开启或关闭声音"
             aria-pressed="false"
           >
             <span class="mini-wave" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -157,6 +159,18 @@
               <span id="hero-mode-label">静画模式</span>
             </button>
             <div class="ctrl-divider" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="ctrl-btn"
+              id="hero-sound-btn"
+              title="开启或关闭水下微光环境音（原短片音轨为静音）"
+              aria-label="开启或关闭声音"
+              aria-pressed="false"
+            >
+              <span id="hero-sound-icon" aria-hidden="true">🔇</span>
+              <span id="hero-sound-label">静音</span>
+            </button>
+            <div class="ctrl-divider" aria-hidden="true"></div>
             <button type="button" class="ctrl-btn" id="zen-toggle" title="隐藏文字，纯享全屏画面">
               <span>纯享</span>
             </button>
@@ -245,15 +259,15 @@
                 </div>
               </div>
 
-              <div class="profile-table" role="table" aria-label="樋口円香个人资料">
+              <div class="profile-table" role="table" aria-label="樋口円香个人资料" aria-colcount="4">
                 <div class="pt-row pt-full" role="row">
                   <span class="pt-label" role="rowheader">姓名</span>
-                  <span class="pt-val pt-name" role="cell">樋口円香</span>
+                  <span class="pt-val pt-name" role="cell" aria-colspan="3">樋口円香</span>
                 </div>
 
                 <div class="pt-row pt-full" role="row">
                   <span class="pt-label" role="rowheader">色碼</span>
-                  <span class="pt-val" role="cell">
+                  <span class="pt-val" role="cell" aria-colspan="3">
                     <button type="button" class="hex-copy-inline" data-copy="#be1e3e">
                       <span class="hex-sq" aria-hidden="true"></span>
                       <span class="mono">#be1e3e</span>
@@ -264,7 +278,7 @@
 
                 <div class="pt-row pt-full" role="row">
                   <span class="pt-label" role="rowheader">所屬</span>
-                  <span class="pt-val" role="cell">
+                  <span class="pt-val" role="cell" aria-colspan="3">
                     <span class="unit-tag">noctchill</span>
                   </span>
                 </div>
@@ -292,17 +306,17 @@
 
                 <div class="pt-row pt-full" role="row">
                   <span class="pt-label" role="rowheader">三圍</span>
-                  <span class="pt-val mono" role="cell">79/55/79</span>
+                  <span class="pt-val mono" role="cell" aria-colspan="3">79/55/79</span>
                 </div>
 
                 <div class="pt-row pt-full" role="row">
                   <span class="pt-label" role="rowheader">出身</span>
-                  <span class="pt-val" role="cell">東京都</span>
+                  <span class="pt-val" role="cell" aria-colspan="3">東京都</span>
                 </div>
 
                 <div class="pt-row pt-full pt-deadpan" role="row" title="没什么特别的。">
                   <span class="pt-label" role="rowheader">興趣</span>
-                  <span class="pt-val" role="cell">
+                  <span class="pt-val" role="cell" aria-colspan="3">
                     別にないです
                     <small class="pt-whisper">（没什么特别的）</small>
                   </span>
@@ -310,7 +324,7 @@
 
                 <div class="pt-row pt-full pt-deadpan" role="row" title="没什么特别的。">
                   <span class="pt-label" role="rowheader">特技</span>
-                  <span class="pt-val" role="cell">
+                  <span class="pt-val" role="cell" aria-colspan="3">
                     別にないです
                     <small class="pt-whisper">（但观察力其实格外敏锐）</small>
                   </span>
@@ -318,7 +332,7 @@
 
                 <div class="pt-row pt-full pt-last" role="row">
                   <span class="pt-label" role="rowheader">聲優</span>
-                  <span class="pt-val" role="cell">土屋 李央</span>
+                  <span class="pt-val" role="cell" aria-colspan="3">土屋 李央</span>
                 </div>
               </div>
             </article>
@@ -335,17 +349,18 @@
             <span class="section-index mono">02 / FILM &amp; STILLS</span>
             <h2 class="section-title">映像赏析与画廊</h2>
             <p class="section-desc">
-              完整收录 <code>1050210010.mp4</code> 动画短片（17.17s），支持慢镜赏析、节点跳转与高清截帧大图预览。
+              完整收录 <code>1050210010.mp4</code> 动画短片（17.17s），支持慢镜赏析、节点跳转与高清截帧大图预览（原始短片音轨为静音，点击声音按钮可开启水下微光环境音）。
             </p>
           </div>
 
-          <div class="cinema-shell glass-panel reveal">
+          <div class="cinema-shell glass-panel reveal" id="cinema-shell">
             <div class="cinema-screen">
               <video
                 id="cinema-video"
                 src="assets/hero-movie.mp4"
                 poster="assets/madoka-underwater.jpg"
                 loop
+                muted
                 playsinline
                 preload="metadata"
               ></video>
@@ -375,6 +390,14 @@
                 <span class="mono time-readout" id="cinema-time">00:00 / 00:17</span>
               </div>
 
+              <button
+                type="button"
+                class="icon-circle"
+                id="cinema-mute-btn"
+                aria-label="开启或关闭声音"
+                aria-pressed="false"
+                title="开启或关闭声音（原短片为静音轨，开启后伴随水下微光环境音）"
+              >🔇</button>
               <button type="button" class="speed-pill mono" id="cinema-speed-btn" title="切换播放速度">1.0×</button>
               <button type="button" class="icon-circle" id="cinema-full-btn" aria-label="全屏观看" title="全屏">⛶</button>
             </div>
@@ -470,42 +493,44 @@
 
           <div class="unit-grid reveal">
             <div class="glass-panel orbit-card">
-              <svg viewBox="0 0 460 360" class="orbit-svg" aria-hidden="true">
-                <circle class="orb-ring" cx="230" cy="180" r="118" />
-                <circle class="orb-ring orb-dash" cx="230" cy="180" r="154" />
-                <g class="orb-lines">
-                  <line data-pair="toru-madoka" x1="115" y1="108" x2="335" y2="122" />
-                  <line data-pair="madoka-koito" x1="335" y1="122" x2="148" y2="262" />
-                  <line data-pair="madoka-hinana" x1="335" y1="122" x2="330" y2="258" />
-                  <line data-pair="toru-koito" x1="115" y1="108" x2="148" y2="262" />
-                  <line data-pair="toru-hinana" x1="115" y1="108" x2="330" y2="258" />
-                  <line data-pair="koito-hinana" x1="148" y1="262" x2="330" y2="258" />
-                </g>
-              </svg>
+              <div class="orbit-canvas">
+                <svg viewBox="0 0 460 360" class="orbit-svg" aria-hidden="true">
+                  <circle class="orb-ring" cx="230" cy="180" r="118" />
+                  <circle class="orb-ring orb-dash" cx="230" cy="180" r="154" />
+                  <g class="orb-lines">
+                    <line data-pair="toru-madoka" x1="115" y1="108" x2="335" y2="122" />
+                    <line data-pair="madoka-koito" x1="335" y1="122" x2="148" y2="262" />
+                    <line data-pair="madoka-hinana" x1="335" y1="122" x2="330" y2="258" />
+                    <line data-pair="toru-koito" x1="115" y1="108" x2="148" y2="262" />
+                    <line data-pair="toru-hinana" x1="115" y1="108" x2="330" y2="258" />
+                    <line data-pair="koito-hinana" x1="148" y1="262" x2="330" y2="258" />
+                  </g>
+                </svg>
 
-              <button type="button" class="orb-node" style="--x: 25%; --y: 30%; --mc: #50d0d0" data-member="toru">
-                <span class="orb-dot"></span>
-                <span class="orb-tag"><strong>浅倉 透</strong><small class="mono">#50d0d0</small></span>
-              </button>
+                <button type="button" class="orb-node" style="--x: 25%; --y: 30%; --mc: #50d0d0" data-member="toru">
+                  <span class="orb-dot"></span>
+                  <span class="orb-tag"><strong>浅倉 透</strong><small class="mono">#50d0d0</small></span>
+                </button>
 
-              <button type="button" class="orb-node is-active" style="--x: 72.8%; --y: 33.8%; --mc: #be1e3e" data-member="madoka">
-                <span class="orb-dot"></span>
-                <span class="orb-tag"><strong>樋口 円香</strong><small class="mono">#be1e3e</small></span>
-              </button>
+                <button type="button" class="orb-node is-active" style="--x: 72.8%; --y: 33.8%; --mc: #be1e3e" data-member="madoka">
+                  <span class="orb-dot"></span>
+                  <span class="orb-tag"><strong>樋口 円香</strong><small class="mono">#be1e3e</small></span>
+                </button>
 
-              <button type="button" class="orb-node" style="--x: 32.2%; --y: 72.8%; --mc: #7967c3" data-member="koito">
-                <span class="orb-dot"></span>
-                <span class="orb-tag"><strong>福丸 小糸</strong><small class="mono">#7967c3</small></span>
-              </button>
+                <button type="button" class="orb-node" style="--x: 32.2%; --y: 72.8%; --mc: #7967c3" data-member="koito">
+                  <span class="orb-dot"></span>
+                  <span class="orb-tag"><strong>福丸 小糸</strong><small class="mono">#7967c3</small></span>
+                </button>
 
-              <button type="button" class="orb-node" style="--x: 71.7%; --y: 71.7%; --mc: #ffc639" data-member="hinana">
-                <span class="orb-dot"></span>
-                <span class="orb-tag"><strong>市川 雛菜</strong><small class="mono">#ffc639</small></span>
-              </button>
+                <button type="button" class="orb-node" style="--x: 71.7%; --y: 71.7%; --mc: #ffc639" data-member="hinana">
+                  <span class="orb-dot"></span>
+                  <span class="orb-tag"><strong>市川 雛菜</strong><small class="mono">#ffc639</small></span>
+                </button>
 
-              <div class="orb-center mono" aria-hidden="true">
-                <span>noctchill</span>
-                <small>#384d98</small>
+                <div class="orb-center mono" aria-hidden="true">
+                  <span>noctchill</span>
+                  <small>#384d98</small>
+                </div>
               </div>
             </div>
 
@@ -579,7 +604,7 @@
                     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                   </div>
                 </div>
-                <p class="tiny-note">※ 「微光试听」为浏览器实时合成的水晶和弦环境音（非官方原曲音频）。</p>
+                <p class="tiny-note">※ 「微光试听」为浏览器实时合成的水晶旋律与和弦音景（非官方原曲音频）；右上角与播放器声音按钮可随时开启/关闭全站音效与水下环境音。</p>
               </div>
             </article>
 
