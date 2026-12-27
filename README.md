@@ -11,7 +11,7 @@
 
 - **Hero**：全新人物专题首屏，官方立绘、人物核心问题、快速阅读入口。磨砂玻璃导航、浅色/深色主题；无视频背景、Canvas 和音景。
 - **01 / PROFILE**：三款官方立绘切换、人物性格与故事入口。
-- **02 / HER STORY**：人物成长线（相遇、W.I.N.G.、G.R.A.D.、Landing Point、noctchill）；剧情梗概与本站解读分开，默认收起剧透，支持单章与全部展开。短句节选、原作剧情外链、实装日期导读引用 [Eidolon-SC 人物档案](https://github.com/Sallyn0225/eidolon-sc/blob/main/characters/facts/madoka.md) 与 [闪耀色彩剧情整合](https://qzymz.github.io/imas-story/)，均为二手粉丝资料，不提供剧情原文或视频。
+- **02 / HER STORY**：七个个人/组合成长篇章或主题、五张代表性卡片剧情。采用初次接触游戏的读者也能理解的原创概述与人物解读；重要情节直接可见，补充情节可展开。根据 SCTranslationData 円香专属 CSV 逐段核对；资料出处归于文末，不嵌入原作剧本或视频。
 - **03 / RELATIONSHIPS**：四人幼馴染星图与制作人关系解读。
 - **04 / DOSSIER**：水下主视觉（Lightbox）与详细官方档案（代表色复制、生日倒计时）。
 - **05 / DISCOGRAPHY**：音乐作品列表，收录《夢見鳥》《ダミーガール》及 noctchill 曲目（封面由 Lantis 官方发行页原图转为本站 640px JPEG 显示（同专辑歌曲共用封面，保留官方出处，不依赖外站防盗链），提供正版音乐服务外链和仅在本机播放的音频文件播放器）。

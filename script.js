@@ -338,7 +338,7 @@ const storyToggleAll = document.getElementById("story-toggle-all");
 function updateStoryToggle() {
   const allOpen = storyDetails.length > 0 && storyDetails.every(section => section.open);
   storyToggleAll.setAttribute("aria-expanded", String(allOpen));
-  storyToggleAll.textContent = allOpen ? "收起全部剧透" : "展开全部剧透";
+  storyToggleAll.textContent = allOpen ? "收起补充情节" : "展开补充情节";
 }
 storyDetails.forEach(section => section.addEventListener("toggle", updateStoryToggle));
 storyToggleAll.addEventListener("click", () => {

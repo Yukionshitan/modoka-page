@@ -48,14 +48,17 @@ test('character description and relationships are the primary content', () => {
   assert.match(html, /https:\/\/shinycolors-anime2nd\.idolmaster-official\.jp\/character\/madoka\//);
 });
 
-test('five character chapters, spoiler controls and original reading plan', () => {
-  assert.equal((html.match(/class="journey-chapter"/g)||[]).length,5);
-  assert.equal((html.match(/<details class="story-spoiler">/g)||[]).length,5);
+test('seven character chapters, five card stories, visible plot and no offsite story links', () => {
+  assert.equal((html.match(/class="journey-chapter"/g)||[]).length,7);
+  assert.equal((html.match(/<details class="story-spoiler">/g)||[]).length,7);
   assert.equal((html.match(/class="chapter-quote"/g)||[]).length,4);
   assert.match(html,/id="story-toggle-all"/);
   assert.match(html,/id="story-library"/);
-  assert.match(html,/https:\/\/qzymz\.github\.io\/imas-story\//);
-  assert.match(html,/https:\/\/www\.bilibili\.com\/video\/BV1dy4y1W7pw\//);
+  assert.equal((html.match(/class="glass-panel story-side-card"/g)||[]).length,5);
+  assert.equal((html.match(/<h4>发生了什么<\/h4>/g)||[]).length,7);
+  const journey=html.slice(html.indexOf('id="journey"'),html.indexOf('id="unit"'));
+  assert.doesNotMatch(journey,/href="https?:/);
+  assert.match(journey,/SCTranslationData/);
 });
 
 test('archive is the final section; deleted UI has no dangling scripts or links', () => {
