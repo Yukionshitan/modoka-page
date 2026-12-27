@@ -119,6 +119,7 @@ const MEMBERS = {
 const TRACKS = [
   {
     num: "01",
+    listenUrl: "https://www.youtube.com/watch?v=2hQEVSFaQV4",
     type: "SOLO 1ST",
     title: "夢見鳥",
     album: "COLORFUL FE@THERS -Stella-",
@@ -136,6 +137,7 @@ const TRACKS = [
   },
   {
     num: "02",
+    listenUrl: "https://lnk.to/LACA-25301s",
     type: "SOLO 2ND",
     title: "ダミーガール",
     album: "HOPEFUL FE@THERS -Stella-",
@@ -153,6 +155,7 @@ const TRACKS = [
   },
   {
     num: "03",
+    listenUrl: "https://www.youtube.com/watch?v=sgq2T14EyMo",
     type: "UNIT",
     title: "いつだって僕らは",
     album: "GR@DATE WING 07",
@@ -170,6 +173,7 @@ const TRACKS = [
   },
   {
     num: "04",
+    listenUrl: "https://www.youtube.com/watch?v=NaCSpXECH2o",
     type: "UNIT",
     title: "あの花のように",
     album: "GR@DATE WING 07",
@@ -187,6 +191,7 @@ const TRACKS = [
   },
   {
     num: "05",
+    listenUrl: "https://www.youtube.com/watch?v=BvMOtJr56vA",
     type: "UNIT",
     title: "アスファルトを鳴らして",
     album: "PANOR@MA WING 07",
@@ -204,6 +209,7 @@ const TRACKS = [
   },
   {
     num: "06",
+    listenUrl: "https://www.youtube.com/watch?v=D8Jv1we451E",
     type: "UNIT",
     title: "Catch the Breeze",
     album: "PANOR@MA WING 07",
@@ -291,9 +297,12 @@ function showToast(msg) {
 }
 
 async function copyText(text, label) {
+  let copied = false;
   try {
     await navigator.clipboard.writeText(text);
+    copied = true;
   } catch {
+    const previousFocus = document.activeElement;
     const t = document.createElement("textarea");
     t.value = text;
     t.setAttribute("readonly", "");
@@ -301,11 +310,18 @@ async function copyText(text, label) {
     t.style.opacity = "0";
     t.style.pointerEvents = "none";
     document.body.appendChild(t);
-    t.select();
-    document.execCommand("copy");
-    t.remove();
+    try {
+      t.select();
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    } finally {
+      t.remove();
+      previousFocus?.focus?.({ preventScroll: true });
+    }
   }
-  showToast(label || `已复制 ${text}`);
+  showToast(copied ? (label || `已复制 ${text}`) : "复制失败，请手动复制");
+  return copied;
 }
 
 document.querySelectorAll("[data-copy]").forEach((el) => {
@@ -424,45 +440,67 @@ function syncHeroPlayUI() {
   heroPlayBtn.setAttribute("aria-pressed", String(playing));
 }
 
+function setHeroStill(still) {
+  heroIsStill = still;
+  heroStill.classList.toggle("is-active", still);
+  heroVideo.classList.toggle("is-active", !still);
+  heroModeLabel.textContent = still ? "影片模式" : "静画模式";
+  if (still) heroVideo.pause();
+  syncHeroPlayUI();
+}
+
+function heroPlaybackFailed() {
+  setHeroStill(true);
+  showToast("背景影片暂无法播放，已切换静画");
+}
+
+let heroPlayAttempt = 0;
+async function playHero() {
+  const attempt = ++heroPlayAttempt;
+  if (heroVideo.error) heroVideo.load();
+  setHeroStill(false);
+  try {
+    await heroVideo.play();
+  } catch {
+    if (attempt === heroPlayAttempt && !heroIsStill) heroPlaybackFailed();
+  }
+}
+
 heroVideo.addEventListener("play", syncHeroPlayUI);
 heroVideo.addEventListener("pause", syncHeroPlayUI);
-heroVideo.addEventListener("error", () => showToast("背景影片加载失败，已保留静画"));
+heroVideo.addEventListener("error", heroPlaybackFailed);
+if (heroVideo.error) {
+  heroPlaybackFailed();
+} else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroVideo.autoplay = false;
+  setHeroStill(true);
+}
 syncHeroPlayUI();
 
 heroPlayBtn.addEventListener("click", () => {
-  if (heroIsStill) {
-    heroIsStill = false;
-    heroStill.classList.remove("is-active");
-    heroVideo.classList.add("is-active");
-    heroModeLabel.textContent = "静画模式";
-  }
-  if (heroVideo.paused) {
-    heroVideo.play().catch(() => {
-      syncHeroPlayUI();
-      showToast("浏览器限制了自动播放，请重试点击");
-    });
-  } else {
+  if (heroIsStill || heroVideo.paused) playHero();
+  else {
+    heroPlayAttempt += 1;
     heroVideo.pause();
   }
 });
 
 heroModeBtn.addEventListener("click", () => {
-  heroIsStill = !heroIsStill;
-  heroStill.classList.toggle("is-active", heroIsStill);
-  heroVideo.classList.toggle("is-active", !heroIsStill);
-  heroModeLabel.textContent = heroIsStill ? "影片模式" : "静画模式";
-  if (heroIsStill) {
-    heroVideo.pause();
-  } else {
-    heroVideo.play().catch(() => syncHeroPlayUI());
+  if (heroIsStill) playHero();
+  else {
+    heroPlayAttempt += 1;
+    setHeroStill(true);
   }
-  syncHeroPlayUI();
   playDroplet(heroIsStill ? 520 : 680);
 });
 
 function setZen(on) {
+  if (on) closeMobileMenu();
   document.body.classList.toggle("is-zen", on);
   zenExit.hidden = !on;
+  syncBodyLock();
+  if (on) zenExit.focus({ preventScroll: true });
+  else zenToggle.focus({ preventScroll: true });
 }
 zenToggle.addEventListener("click", () => setZen(true));
 zenExit.addEventListener("click", () => setZen(false));
@@ -583,28 +621,36 @@ cSpeed.addEventListener("click", () => {
 });
 
 function syncFullscreenUI() {
-  const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || cVideo.webkitDisplayingFullscreen);
   cFull.textContent = isFs ? "✕" : "⛶";
   cFull.title = isFs ? "退出全屏" : "全屏";
   cFull.setAttribute("aria-label", isFs ? "退出全屏" : "全屏观看");
 }
 document.addEventListener("fullscreenchange", syncFullscreenUI);
 document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+cVideo.addEventListener("webkitbeginfullscreen", syncFullscreenUI);
+cVideo.addEventListener("webkitendfullscreen", syncFullscreenUI);
 
-cFull.addEventListener("click", () => {
-  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-  if (fsEl) {
-    const exit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (exit) exit.call(document).catch(() => {});
-    return;
+cFull.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) await exit.call(document);
+    } else if (cVideo.webkitDisplayingFullscreen && cVideo.webkitExitFullscreen) {
+      cVideo.webkitExitFullscreen();
+    } else if (cShell.requestFullscreen) {
+      await cShell.requestFullscreen();
+    } else if (cShell.webkitRequestFullscreen) {
+      await cShell.webkitRequestFullscreen();
+    } else if (cVideo.webkitEnterFullscreen) {
+      cVideo.webkitEnterFullscreen();
+    } else {
+      showToast("当前浏览器不支持全屏");
+    }
+  } catch {
+    showToast("无法切换全屏，请重试");
   }
-  if (cShell.requestFullscreen) {
-    cShell.requestFullscreen().catch(() => {});
-  } else if (cShell.webkitRequestFullscreen) {
-    cShell.webkitRequestFullscreen();
-  } else if (cVideo.webkitEnterFullscreen) {
-    cVideo.webkitEnterFullscreen();
-  }
+  syncFullscreenUI();
 });
 
 chapterBtns.forEach((btn, idx) => {
@@ -623,10 +669,16 @@ const lbImg = document.getElementById("lb-img");
 const lbTitle = document.getElementById("lb-title");
 const lbMeta = document.getElementById("lb-meta");
 let lbIndex = 0;
+let lightboxTrigger = null;
+let modalTrigger = null;
 
 function syncBodyLock() {
-  const anyOpen = !lightbox.hidden || !cardModal.hidden;
+  const anyOpen = !lightbox.hidden || !cardModal.hidden || document.body.classList.contains("is-zen");
   document.body.style.overflow = anyOpen ? "hidden" : "";
+  // Keep keyboard navigation inside the visible overlay, not behind it.
+  [siteHeader, document.querySelector("main"), document.querySelector(".site-footer")].forEach((el) => {
+    if (el) el.inert = anyOpen;
+  });
 }
 
 STILLS.forEach((st, idx) => {
@@ -646,6 +698,8 @@ document.querySelectorAll("[data-lightbox]").forEach((el) => {
 });
 
 function openLightbox(idx) {
+  const wasHidden = lightbox.hidden;
+  if (wasHidden) lightboxTrigger = document.activeElement;
   lbIndex = ((idx % STILLS.length) + STILLS.length) % STILLS.length;
   const s = STILLS[lbIndex];
   lbImg.src = s.src;
@@ -654,11 +708,15 @@ function openLightbox(idx) {
   lbMeta.textContent = `${lbIndex + 1} / ${STILLS.length} · ${s.meta}`;
   lightbox.hidden = false;
   syncBodyLock();
+  if (wasHidden) document.getElementById("lb-close").focus({ preventScroll: true });
 }
 
 function closeLightbox() {
+  if (lightbox.hidden) return;
   lightbox.hidden = true;
   syncBodyLock();
+  lightboxTrigger?.focus?.({ preventScroll: true });
+  lightboxTrigger = null;
 }
 
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
@@ -726,8 +784,8 @@ document.getElementById("random-quote-btn").addEventListener("click", () => {
   playChime(659.25, { dur: 0.9, gain: 0.12 });
 });
 document.getElementById("copy-quote-btn").addEventListener("click", () => {
-  const q = filteredQuotes()[qIdx];
-  copyText(`${q.jp}\n${q.zh}`, "已复制台词");
+  // The currently visible quote can lag the selected index during its fade.
+  copyText(`${qJp.textContent}\n${qZh.textContent}`, "已复制台词");
   playChime(783.99, { dur: 0.85, gain: 0.11 });
 });
 renderQuote(false);
@@ -796,6 +854,65 @@ const soundLabel = document.getElementById("sound-label");
 const heroSoundBtn = document.getElementById("hero-sound-btn");
 const heroSoundIcon = document.getElementById("hero-sound-icon");
 const heroSoundLabel = document.getElementById("hero-sound-label");
+const officialListen = document.getElementById("official-listen");
+const localAudio = document.getElementById("local-audio");
+const localAudioPicker = document.getElementById("local-audio-picker");
+const localAudioFile = document.getElementById("local-audio-file");
+const localAudioPanel = document.getElementById("local-audio-panel");
+const localAudioName = document.getElementById("local-audio-name");
+const localAudioClear = document.getElementById("local-audio-clear");
+let localAudioUrl = null;
+
+function clearLocalAudio() {
+  localAudio.pause();
+  localAudio.removeAttribute("src");
+  localAudio.load();
+  if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+  localAudioUrl = null;
+  localAudioFile.value = "";
+  localAudioName.textContent = "";
+  localAudioPanel.hidden = true;
+}
+
+localAudioPicker.addEventListener("click", () => localAudioFile.click());
+localAudioClear.addEventListener("click", clearLocalAudio);
+window.addEventListener("pagehide", (event) => {
+  if (!event.persisted && localAudioUrl) {
+    URL.revokeObjectURL(localAudioUrl);
+    localAudioUrl = null;
+  }
+});
+localAudioFile.addEventListener("change", () => {
+  const file = localAudioFile.files[0];
+  if (!file) return;
+  clearLocalAudio();
+  if (!(file.type.startsWith("audio/") || /\.(mp3|m4a|aac|flac|wav|ogg|opus|webm)$/i.test(file.name))) {
+    showToast("请选择音频文件");
+    return;
+  }
+  try {
+    localAudioUrl = URL.createObjectURL(file);
+    localAudio.src = localAudioUrl;
+    localAudioName.textContent = file.name;
+    localAudioPanel.hidden = false;
+  } catch {
+    clearLocalAudio();
+    showToast("无法读取本地音频");
+  }
+});
+localAudio.addEventListener("play", () => {
+  if (isSoundOn) setSoundEnabled(false, { toast: false });
+});
+localAudio.addEventListener("error", () => {
+  if (localAudioUrl) {
+    clearLocalAudio();
+    showToast("无法播放该音频格式，请选择其他文件");
+  }
+});
+officialListen.addEventListener("click", () => {
+  localAudio.pause();
+  if (isSoundOn) setSoundEnabled(false, { toast: false });
+});
 
 let trackIdx = 0;
 let isDiscPlaying = false;
@@ -1104,9 +1221,11 @@ function setSoundEnabled(on, opts = {}) {
     const ctx = ensureAudio();
     if (!ctx) {
       showToast("当前浏览器不支持 Web Audio 音效");
-      return;
+      return false;
     }
+    localAudio.pause();
     isSoundOn = true;
+    if (masterGain) masterGain.gain.setValueAtTime(0.72, ctx.currentTime);
     syncSoundUI();
     if (!opts.skipGreeting) {
       playChime(523.25, { force: true, dur: 1.4, gain: 0.15 });
@@ -1117,11 +1236,17 @@ function setSoundEnabled(on, opts = {}) {
     if (opts.toast !== false) showToast("已开启水下微光音效与环境音");
   } else {
     isSoundOn = false;
+    // Also silence already scheduled tones and delay tails.
+    if (masterGain && audioCtx) {
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    }
     stopAmbient();
     if (isDiscPlaying) setDiscPlaying(false);
     syncSoundUI();
     if (opts.toast !== false) showToast("已静音");
   }
+  return true;
 }
 
 function toggleGlobalSound() {
@@ -1133,30 +1258,33 @@ heroSoundBtn.addEventListener("click", toggleGlobalSound);
 cMuteBtn.addEventListener("click", toggleGlobalSound);
 
 function setDiscPlaying(flag) {
+  if (flag && !isSoundOn && !setSoundEnabled(true, { skipGreeting: true, skipAmbient: true, toast: false })) {
+    return;
+  }
   isDiscPlaying = flag;
   crystalDisc.classList.toggle("is-spin", flag);
   waterEq.classList.toggle("is-playing", flag);
   discPlayBtn.setAttribute("aria-pressed", String(flag));
   discPlayIcon.textContent = flag ? "❚❚" : "▶";
-  discPlayLabel.textContent = flag ? "暂停试听" : "微光试听";
+  discPlayLabel.textContent = flag ? "暂停音景" : "水波音景";
   if (flag) {
-    if (!isSoundOn) {
-      setSoundEnabled(true, { skipGreeting: true, skipAmbient: true, toast: false });
-    } else {
-      stopAmbient();
-    }
     startTrackAudio();
     showToast(`正在播放《${TRACKS[trackIdx].title}》微光音景`);
   } else {
     stopTrackAudio();
+    if (isSoundOn && !isAmbientOn) startAmbient();
   }
 }
 
 discPlayBtn.addEventListener("click", () => setDiscPlaying(!isDiscPlaying));
 
 function selectTrack(idx, immediate = false) {
+  if (trackIdx !== idx && localAudioUrl) clearLocalAudio();
   trackIdx = idx;
   const t = TRACKS[idx];
+  officialListen.href = t.listenUrl;
+  officialListen.textContent = idx === 1 ? "▶ 正版专辑 · 第7曲 ↗" : "▶ 听正版歌曲 ↗";
+  officialListen.setAttribute("aria-label", `前往正版音乐服务聆听《${t.title}》`);
   document.getElementById("np-type").textContent = t.type;
   document.getElementById("np-date").textContent = t.date;
   document.getElementById("np-title").textContent = t.title;
@@ -1206,6 +1334,7 @@ const cardModal = document.getElementById("card-modal");
 let cFilter = "all";
 
 function openModal(card) {
+  modalTrigger = document.activeElement;
   document.getElementById("md-rarity").textContent = card.rarity;
   document.getElementById("md-date").textContent = card.date;
   document.getElementById("md-title").textContent = card.title;
@@ -1221,12 +1350,16 @@ function openModal(card) {
   });
   cardModal.hidden = false;
   syncBodyLock();
+  document.getElementById("md-close").focus({ preventScroll: true });
   playDroplet(560);
 }
 
 function closeModal() {
+  if (cardModal.hidden) return;
   cardModal.hidden = true;
   syncBodyLock();
+  modalTrigger?.focus?.({ preventScroll: true });
+  modalTrigger = null;
 }
 
 document.getElementById("md-close").addEventListener("click", closeModal);
@@ -1313,14 +1446,32 @@ PROMPTS.forEach((sc) => {
 // ---------- 键盘快捷键 ----------
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (!mobileMenu.hidden) closeMobileMenu();
     if (!lightbox.hidden) closeLightbox();
-    if (!cardModal.hidden) closeModal();
-    if (document.body.classList.contains("is-zen")) setZen(false);
+    else if (!cardModal.hidden) closeModal();
+    else if (document.body.classList.contains("is-zen")) setZen(false);
+    else if (!mobileMenu.hidden) {
+      closeMobileMenu();
+      menuBtn.focus({ preventScroll: true });
+    }
   } else if (!lightbox.hidden && e.key === "ArrowLeft") {
+    e.preventDefault();
     openLightbox(lbIndex - 1);
   } else if (!lightbox.hidden && e.key === "ArrowRight") {
+    e.preventDefault();
     openLightbox(lbIndex + 1);
+  } else if (e.key === "Tab") {
+    const overlay = !lightbox.hidden ? lightbox : !cardModal.hidden ? cardModal : null;
+    const focusables = overlay ? Array.from(overlay.querySelectorAll("button:not([disabled])"))
+      : document.body.classList.contains("is-zen") ? [zenExit] : [];
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (!focusables.includes(document.activeElement) ||
+        (e.shiftKey && document.activeElement === first) ||
+        (!e.shiftKey && document.activeElement === last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus({ preventScroll: true });
+    }
   }
 });
 
@@ -1338,6 +1489,7 @@ function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(W * dpr);
   canvas.height = Math.round(H * dpr);
+  if (!ctx) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (reduced) renderFrame();
 }
@@ -1367,7 +1519,7 @@ const petals = Array.from({ length: 14 }, () => ({
 
 const ripples = [];
 function spawnRipple(x, y, color) {
-  if (reduced) return;
+  if (reduced || !ctx) return;
   ripples.push({ x, y, r: 6, a: 0.28, color: color || "#1396e6" });
 }
 window.addEventListener("click", (e) => {
@@ -1384,6 +1536,7 @@ window.addEventListener("pointermove", (e) => {
 }, { passive: true });
 
 function renderFrame() {
+  if (!ctx) return;
   ctx.clearRect(0, 0, W, H);
   const night = document.body.dataset.theme === "night";
 
@@ -1457,7 +1610,7 @@ function renderStaticWater() {
 
 function draw() {
   renderFrame();
-  if (!reduced) requestAnimationFrame(draw);
+  if (ctx && !reduced) requestAnimationFrame(draw);
 }
 
 resize();

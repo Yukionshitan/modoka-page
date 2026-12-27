@@ -72,6 +72,7 @@
           class="menu-btn"
           id="menu-btn"
           aria-label="展开导航"
+          aria-controls="mobile-menu"
           aria-expanded="false"
         >
           <span></span><span></span>
@@ -565,7 +566,7 @@
             <span class="section-index mono">05 / DISCOGRAPHY</span>
             <h2 class="section-title">乐章与水晶碟片</h2>
             <p class="section-desc">
-              从《夢見鳥》到 2026 年第二首个人曲《ダミーガール》——切换曲目可联动封面与原创水波音景。
+              从《夢見鳥》到 2026 年第二首个人曲《ダミーガール》——选择曲目后可前往正版平台聆听，也可播放自己设备上的音频文件。
             </p>
           </div>
 
@@ -595,16 +596,26 @@
                 <p class="np-credits" id="np-credits"></p>
                 <p class="np-note" id="np-note"></p>
 
+                <div class="listen-actions">
+                  <a class="btn btn-crimson btn-sm" id="official-listen" href="https://www.youtube.com/watch?v=2hQEVSFaQV4" target="_blank" rel="noopener noreferrer">▶ 听正版歌曲 ↗</a>
+                  <button type="button" class="btn btn-glass btn-sm" id="local-audio-picker">选择本地音频</button>
+                  <input id="local-audio-file" type="file" accept="audio/*,.flac,.m4a,.aac,.opus,.ogg,.wav,.mp3" hidden />
+                </div>
+                <div id="local-audio-panel" class="local-audio-panel" hidden>
+                  <p id="local-audio-name" class="mono local-audio-name" aria-live="polite"></p>
+                  <audio id="local-audio" controls preload="metadata" aria-label="本地音频播放器"></audio>
+                  <button type="button" class="copy-ghost mono" id="local-audio-clear">清除音频</button>
+                </div>
                 <div class="disc-actions">
-                  <button type="button" class="btn btn-crimson btn-sm" id="disc-play-btn" aria-pressed="false">
+                  <button type="button" class="btn btn-glass btn-sm" id="disc-play-btn" aria-pressed="false">
                     <span id="disc-play-icon">▶</span>
-                    <span id="disc-play-label">微光试听</span>
+                    <span id="disc-play-label">水波音景</span>
                   </button>
                   <div class="water-eq" id="water-eq" aria-hidden="true">
                     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                   </div>
                 </div>
-                <p class="tiny-note">※ 「微光试听」为浏览器实时合成的水晶旋律与和弦音景（非官方原曲音频）；右上角与播放器声音按钮可随时开启/关闭全站音效与水下环境音。</p>
+                <p class="tiny-note">正版链接在新窗口打开对应音乐服务（存在地区或会员限制）；本地音频只在当前设备播放，不会上传。水波音景是独立背景音效，并非官方原曲。</p>
               </div>
             </article>
 
@@ -685,11 +696,11 @@
     </footer>
 
     <!-- 高清看图 Lightbox -->
-    <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
       <button type="button" class="lb-close" id="lb-close" aria-label="关闭大图">✕</button>
       <button type="button" class="lb-arrow lb-prev" id="lb-prev" aria-label="上一张">←</button>
       <figure class="lb-figure">
-        <img id="lb-img" src="" alt="" />
+        <img id="lb-img" alt="" />
         <figcaption>
           <strong id="lb-title"></strong>
           <span class="mono" id="lb-meta"></span>
