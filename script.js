@@ -3,9 +3,9 @@
    ============================================================ */
 
 const DOSSIER_IMAGE = {
-  src: "assets/madoka-underwater.jpg",
-  title: "水面与光 · アマテラス",
-  meta: "P-UR · 2025.07.08"
+  src: "assets/portraits/madoka-3.webp",
+  title: "樋口円香 · 官方立绘 03",
+  meta: "OFFICIAL ARTWORK"
 };
 
 const MEMBERS = {
@@ -670,6 +670,9 @@ function filterCards() {
   return filtered.sort(byNewest);
 }
 
+// Story cards are cached locally to avoid broken images caused by remote CDN referrer restrictions.
+const storyImageCache = new Map([...document.querySelectorAll("[data-story-card]")].map(button =>
+  [button.dataset.storyCard, button.querySelector("img").getAttribute("src")]));
 function showCardImage(img, fallback, card, lazy = true) {
   img.onload = () => { img.hidden = false; fallback.hidden = true; };
   img.onerror = () => { img.hidden = true; fallback.hidden = false; };
@@ -680,7 +683,7 @@ function showCardImage(img, fallback, card, lazy = true) {
   img.height = 640;
   img.loading = lazy ? "lazy" : "eager";
   img.decoding = "async";
-  img.src = card.img.endsWith("/1050210010.jpg") ? DOSSIER_IMAGE.src : card.img;
+  img.src = card.img.endsWith("/1050210010.jpg") ? "assets/madoka-underwater.jpg" : (storyImageCache.get(card.id) || card.img);
 }
 
 function openModal(card, collection = visibleCards) {
@@ -872,84 +875,13 @@ const filmCardLink = document.getElementById("featured-card");
 if (featured) filmCardLink.addEventListener("click", () => openModal(featured, [featured]));
 else filmCardLink.hidden = true;
 
-function setupStoryArt() {
-  const room = document.querySelector(".reading-room");
-  const stories = [...room.querySelectorAll(".story-side-card")];
-  const cards = stories.map(story => CARDS.find(card =>
-    card.title === "【" + story.querySelector("h4").textContent + "】"));
-  if (!cards.every(Boolean)) return;
-
-  const plate = room.querySelector(".plate");
-  const stack = plate.querySelector(".plate-view");
-  const [counter, caption] = plate.querySelectorAll(".plate-label span");
-  const wide = matchMedia("(min-width: 851px)");
-  let active = -1;
-  let frame = 0;
-
-  const frames = stories.map((story, i) => {
-    const card = cards[i];
-    const still = document.createElement("span");
-    still.className = "still";
-    const image = document.createElement("img");
-    const fallback = document.createElement("span");
-    fallback.className = "arch-image-fallback";
-    fallback.textContent = "查看 " + card.title + " 卡片资料 ↗";
-    still.append(image, fallback);
-    showCardImage(image, fallback, card);
-    const inline = document.createElement("button");
-    inline.type = "button";
-    inline.className = "compact-art";
-    inline.setAttribute("aria-label", "查看" + card.title + "卡面");
-    inline.addEventListener("click", () => openModal(card, cards));
-    story.prepend(inline);
-    return { still, inline };
-  });
-
-  function followReading() {
-    frame = 0;
-    if (!wide.matches) return;
-    const rect = plate.getBoundingClientRect();
-    const line = Math.min(innerHeight * 0.5, rect.top + rect.height * 0.46);
-    let index = 0;
-    for (let i = 1; i < stories.length; i++) {
-      if (stories[i].getBoundingClientRect().top <= line) index = i;
-    }
-    if (active === index) return;
-    active = index;
-    frames.forEach(({ still }, i) => {
-      still.classList.toggle("current", i === index);
-      stories[i].classList.toggle("current", i === index);
-    });
-    counter.textContent = [index + 1, cards.length].map(n => String(n).padStart(2, "0")).join(" / ");
-    caption.textContent = cards[index].title + "　↗";
-    plate.setAttribute("aria-label", "查看" + cards[index].title + "卡面");
-  }
-
-  function queueUpdate() {
-    if (!frame && wide.matches) frame = requestAnimationFrame(followReading);
-  }
-
-  function layout() {
-    plate.hidden = !wide.matches;
-    frames.forEach(({ still, inline }) => (wide.matches ? stack : inline).append(still));
-    queueUpdate();
-  }
-  layout();
-  wide.addEventListener("change", layout);
-  plate.addEventListener("click", () => {
-    if (active >= 0) openModal(cards[active], cards);
-  });
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      window.addEventListener("scroll", queueUpdate, { passive: true });
-      queueUpdate();
-    } else {
-      window.removeEventListener("scroll", queueUpdate);
-    }
-  }).observe(room);
-  window.addEventListener("resize", queueUpdate);
-}
-setupStoryArt();
+// Each story owns its own card; no shared scroll-dependent image.
+document.querySelectorAll("[data-story-card]").forEach(button => {
+  const card = CARDS.find(item => item.id === button.dataset.storyCard);
+  if (!card) { button.disabled = true; return; }
+  showCardImage(button.querySelector("img"), button.querySelector(".arch-image-fallback"), card);
+  button.addEventListener("click", () => openModal(card, [card]));
+});
 
 // ---------- 键盘快捷键 ----------
 document.addEventListener("keydown", (e) => {
