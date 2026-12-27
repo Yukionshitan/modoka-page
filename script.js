@@ -1,5 +1,5 @@
 /* ============================================================
-   HIGUCHI MADOKA — LIQUID DAYLIGHT EDITION (JS)
+   HIGUCHI MADOKA — CHARACTER ARCHIVE (JS)
    ============================================================ */
 
 const STILLS = [
@@ -28,64 +28,6 @@ const STILLS = [
     title: "伸手直视",
     meta: "精选静画 · 04",
   },
-];
-
-const QUOTES = [
-  {
-    "category": "solitude",
-    "source": "W.I.N.G. · 自我防卫 · 人物档案摘录",
-    "jp": "期待なんか背負いたくない",
-    "zh": "不想背负他人的期待。",
-    "context": "面对被寄予厚望的恐惧。",
-    "chapter": "#chapter-wing"
-  },
-  {
-    "category": "stance",
-    "source": "G.R.A.D. · 拒绝附和 · 人物档案摘录",
-    "jp": "無理です、笑えない",
-    "zh": "不行，我笑不出来。",
-    "context": "她不愿把别人的努力当作笑料。",
-    "chapter": "#chapter-grad"
-  },
-  {
-    "category": "stance",
-    "source": "Landing Point · 歌唱（短句节选） · 人物档案摘录",
-    "jp": "心で、聞くもの",
-    "zh": "用心去听的东西。",
-    "context": "她对歌唱与听众之间关系的理解。",
-    "chapter": "#chapter-landing"
-  },
-  {
-    "category": "producer",
-    "source": "偶像身份 · 人物主题（短句节选） · 人物档案摘录",
-    "jp": "生き様を見せるもの",
-    "zh": "让人看见自己如何活着。",
-    "context": "她对偶像身份的另一种理解。",
-    "chapter": "#chapter-continue"
-  }
-];
-
-const MR_ITEMS = [
-  {
-    "label": "ミスター・オールドタイプ",
-    "note": "讽刺制作人习惯用热情解释工作的态度。"
-  },
-  {
-    "label": "ミスター・好青年",
-    "note": "用表面礼貌的称呼保持距离。"
-  },
-  {
-    "label": "ミスター・不純物",
-    "note": "参考档案：制作人与浅仓透拍合照时的揶揄。"
-  },
-  {
-    "label": "ミスター・フェスティバル",
-    "note": "参考档案：夏祭出现时玩笑般的称呼。"
-  },
-  {
-    "label": "ミスター・ミュージカル",
-    "note": "参考档案：制作人边做点心边唱歌时的吐槽。"
-  }
 ];
 
 const MEMBERS = {
@@ -137,15 +79,8 @@ const TRACKS = [
     date: "2021.01.20",
     credits: "作詞：秋浦智裕 (onetrap) / 作曲：家原正樹・Jam9 / 編曲：家原正樹",
     note: "像浮在日光水面上的玻璃蝶，澄澈易碎，映照出樋口円香细腻摇曳的内心。",
-    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACA-15861.jpg",
+    cover: "assets/covers/LACA-15861.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/laca-15861/",
-    interval: 430,
-    chords: [
-      [261.63, 329.63, 392.0, 493.88],
-      [220.0, 261.63, 329.63, 392.0],
-      [174.61, 220.0, 261.63, 329.63],
-      [196.0, 246.94, 293.66, 392.0],
-    ],
   },
   {
     num: "02",
@@ -156,15 +91,8 @@ const TRACKS = [
     date: "2026.09.16",
     credits: "作詞・作曲・編曲：涼木シンジ (KEYTONE)",
     note: "2026 年 9 月发行的第二首个人曲，将冷静外壳与隐秘张力推向全新层次。",
-    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2026/08/LACA-25301.jpg",
+    cover: "assets/covers/LACA-25301.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/laca-25301/",
-    interval: 390,
-    chords: [
-      [220.0, 261.63, 329.63, 392.0],
-      [174.61, 220.0, 261.63, 349.23],
-      [246.94, 293.66, 369.99, 440.0],
-      [164.81, 246.94, 329.63, 392.0],
-    ],
   },
   {
     num: "03",
@@ -175,15 +103,8 @@ const TRACKS = [
     date: "2020.09.16",
     credits: "作詞・作曲・編曲：秋浦智裕 / 歌唱：noctchill",
     note: "noctchill 的出发之歌。仿佛踏着夏日余温与微风，四人的声音自然交织。",
-    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24005.jpg",
+    cover: "assets/covers/LACM-24005.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24005/",
-    interval: 410,
-    chords: [
-      [293.66, 369.99, 440.0, 554.37],
-      [246.94, 293.66, 369.99, 440.0],
-      [196.0, 246.94, 293.66, 369.99],
-      [220.0, 277.18, 329.63, 440.0],
-    ],
   },
   {
     num: "04",
@@ -194,15 +115,8 @@ const TRACKS = [
     date: "2020.09.16",
     credits: "作詞：きみコ / 作曲・編曲：Lantan / 歌唱：noctchill",
     note: "明明知道花朵与烟火终会消散，还是会想在水面下抬头多看一秒。",
-    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24005.jpg",
+    cover: "assets/covers/LACM-24005.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24005/",
-    interval: 460,
-    chords: [
-      [246.94, 293.66, 369.99, 440.0],
-      [196.0, 246.94, 293.66, 369.99],
-      [220.0, 277.18, 329.63, 493.88],
-      [185.0, 220.0, 293.66, 369.99],
-    ],
   },
   {
     num: "05",
@@ -213,15 +127,8 @@ const TRACKS = [
     date: "2022.10.12",
     credits: "作詞：秋浦智裕 / 作曲・編曲：鈴谷皆人 / 歌唱：noctchill",
     note: "轻快清透的节奏感，像雨过天晴后踩过水洼的清脆回响。",
-    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24257.jpg",
+    cover: "assets/covers/LACM-24257.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24257/",
-    interval: 360,
-    chords: [
-      [196.0, 246.94, 293.66, 369.99],
-      [261.63, 329.63, 392.0, 493.88],
-      [220.0, 261.63, 329.63, 392.0],
-      [293.66, 369.99, 440.0, 523.25],
-    ],
   },
   {
     num: "06",
@@ -232,60 +139,8 @@ const TRACKS = [
     date: "2022.10.12",
     credits: "歌唱：noctchill",
     note: "明亮轻盈的海风疾走感，将整个夏天的蓝天与波光收入耳畔。",
-    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24257.jpg",
+    cover: "assets/covers/LACM-24257.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24257/",
-    interval: 375,
-    chords: [
-      [174.61, 220.0, 261.63, 329.63],
-      [261.63, 329.63, 392.0, 440.0],
-      [220.0, 261.63, 329.63, 392.0],
-      [233.08, 293.66, 349.23, 440.0],
-    ],
-  },
-];
-
-const PROMPTS = [
-  {
-    label: "熬夜提交企划",
-    p: "円香，这是我通宵改好的企划，你看看怎么样？",
-    m: "「……顶着黑眼圈递过来，是打算让我夸您高油耗吗？先去休息，企划我会看的。」",
-    award: "授予称号：ミスター馬車馬 · 水温 19°C",
-    temp: "水温 19°C · 微微叹气",
-  },
-  {
-    label: "在泳池边说热血台词",
-    p: "看着这片水面和阳光，我觉得我们一定能闪耀全场！",
-    m: "「歯の浮くようなセリフ……！ ここは舞踏会ですか、王子様……？ 太阳很刺眼，别突然摆出那副表情了。」",
-    award: "授予称号：ミスター・オールドタイプ · 水温 16°C",
-    temp: "水温 16°C · 警戒上升",
-  },
-  {
-    label: "提议取消休假",
-    p: "大家状态很好，这周末要不要加一场自主练习？",
-    m: "「あなたと違って人間には休みが必要なんです。言葉……わかります？ 请把那张表收回去。」",
-    award: "授予称号：ミスター不純物 · 水温 8°C",
-    temp: "水温 8°C · 绝对零度",
-  },
-  {
-    label: "夸刚才的照片很漂亮",
-    p: "刚拍的水下那一组，円香看起来真的很透明漂亮啊。",
-    m: "「……无聊的奉承。摄影师怎么说我只是照做而已。……还有，别一直放大看。」",
-    award: "授予称号：ミスター好青年 · 水温 25°C",
-    temp: "水温 25°C · 视线移开",
-  },
-  {
-    label: "递来一杯冰汽水",
-    p: "天气这么热，先喝一口冰的吧。",
-    m: "「……谢谢。只是因为太晒了才接过来的，别想太多。」",
-    award: "特殊状态：静默接受 · 水温 27°C",
-    temp: "水温 27°C · 破例微暖",
-  },
-  {
-    label: "问兴趣和特技",
-    p: "档案表上写的都是「別にないです」，真的一点都没有吗？",
-    m: "「別にないです。——伝えたくないから、言葉にしないんです。」",
-    award: "授予称号：ミスタードリーマー · 水温 20°C",
-    temp: "水温 20°C · 沉默守卫",
   },
 ];
 
@@ -331,8 +186,8 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
   el.addEventListener("click", () => {
     const v = el.getAttribute("data-copy");
     copyText(v, `已复制色码 ${v}`);
-    spawnRipple(window.innerWidth / 2, window.innerHeight / 2, "#be1e3e");
-    playChime(783.99, { dur: 0.9, gain: 0.12 });
+
+
   });
 });
 
@@ -354,27 +209,27 @@ const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 function applyTheme(isNight) {
   document.body.dataset.theme = isNight ? "night" : "daylight";
   themeToggle.setAttribute("aria-pressed", String(isNight));
-  themeLabel.textContent = isNight ? "夜海" : "白昼";
-  if (themeColorMeta) themeColorMeta.setAttribute("content", isNight ? "#071628" : "#e6f6ff");
+  themeLabel.textContent = isNight ? "深色" : "浅色";
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isNight ? "#202026" : "#f5f3f0");
   try {
     localStorage.setItem("madoka-theme", isNight ? "night" : "daylight");
   } catch {}
-  if (typeof renderStaticWater === "function" && reduced) renderStaticWater();
+
 }
 
 try {
   if (localStorage.getItem("madoka-theme") === "night") {
     document.body.dataset.theme = "night";
     themeToggle.setAttribute("aria-pressed", "true");
-    themeLabel.textContent = "夜海";
-    if (themeColorMeta) themeColorMeta.setAttribute("content", "#071628");
+    themeLabel.textContent = "深色";
+    if (themeColorMeta) themeColorMeta.setAttribute("content", "#202026");
   }
 } catch {}
 
 themeToggle.addEventListener("click", () => {
   const nextNight = document.body.dataset.theme !== "night";
   applyTheme(nextNight);
-  playChime(nextNight ? 392.0 : 587.33, { sparkle: true });
+
 });
 
 const siteHeader = document.getElementById("site-header");
@@ -408,7 +263,7 @@ const navObs = new IntersectionObserver(
   },
   { rootMargin: "-40% 0px -50% 0px" }
 );
-navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean).forEach((s) => navObs.observe(s));
+[document.getElementById("hero"), ...navLinks.map(a => document.querySelector(a.getAttribute("href")))].filter(Boolean).forEach(section => navObs.observe(section));
 
 const revealObs = new IntersectionObserver(
   (entries) => {
@@ -422,91 +277,6 @@ const revealObs = new IntersectionObserver(
   { threshold: 0.12 }
 );
 document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
-
-// ---------- 首屏视频 / 静画 / 纯享 控制 ----------
-const heroVideo = document.getElementById("hero-video");
-const heroStill = document.getElementById("hero-still");
-const heroPlayBtn = document.getElementById("hero-play-btn");
-const heroPlayIcon = document.getElementById("hero-play-icon");
-const heroPlayLabel = document.getElementById("hero-play-label");
-const heroModeBtn = document.getElementById("hero-mode-btn");
-const heroModeLabel = document.getElementById("hero-mode-label");
-const zenToggle = document.getElementById("zen-toggle");
-const zenExit = document.getElementById("zen-exit");
-
-let heroIsStill = false;
-
-function syncHeroPlayUI() {
-  const playing = !heroVideo.paused && !heroIsStill;
-  heroPlayIcon.textContent = playing ? "❚❚" : "▶";
-  heroPlayLabel.textContent = playing ? "暂停" : "播放";
-  heroPlayBtn.setAttribute("aria-pressed", String(playing));
-}
-
-function setHeroStill(still) {
-  heroIsStill = still;
-  heroStill.classList.toggle("is-active", still);
-  heroVideo.classList.toggle("is-active", !still);
-  heroModeLabel.textContent = still ? "影片模式" : "静画模式";
-  if (still) heroVideo.pause();
-  syncHeroPlayUI();
-}
-
-function heroPlaybackFailed() {
-  setHeroStill(true);
-  showToast("背景影片暂无法播放，已切换静画");
-}
-
-let heroPlayAttempt = 0;
-async function playHero() {
-  const attempt = ++heroPlayAttempt;
-  if (heroVideo.error) heroVideo.load();
-  setHeroStill(false);
-  try {
-    await heroVideo.play();
-  } catch {
-    if (attempt === heroPlayAttempt && !heroIsStill) heroPlaybackFailed();
-  }
-}
-
-heroVideo.addEventListener("play", syncHeroPlayUI);
-heroVideo.addEventListener("pause", syncHeroPlayUI);
-heroVideo.addEventListener("error", heroPlaybackFailed);
-if (heroVideo.error) {
-  heroPlaybackFailed();
-} else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  heroVideo.autoplay = false;
-  setHeroStill(true);
-}
-syncHeroPlayUI();
-
-heroPlayBtn.addEventListener("click", () => {
-  if (heroIsStill || heroVideo.paused) playHero();
-  else {
-    heroPlayAttempt += 1;
-    heroVideo.pause();
-  }
-});
-
-heroModeBtn.addEventListener("click", () => {
-  if (heroIsStill) playHero();
-  else {
-    heroPlayAttempt += 1;
-    setHeroStill(true);
-  }
-  playDroplet(heroIsStill ? 520 : 680);
-});
-
-function setZen(on) {
-  if (on) closeMobileMenu();
-  document.body.classList.toggle("is-zen", on);
-  zenExit.hidden = !on;
-  syncBodyLock();
-  if (on) zenExit.focus({ preventScroll: true });
-  else zenToggle.focus({ preventScroll: true });
-}
-zenToggle.addEventListener("click", () => setZen(true));
-zenExit.addEventListener("click", () => setZen(false));
 
 // ---------- 主视觉 3D 轻微视差 ----------
 const tiltCard = document.querySelector(".tilt-card");
@@ -548,7 +318,7 @@ const portraitButtons = Array.from(document.querySelectorAll("[data-portrait]"))
 let activePortrait = 1;
 function showPortrait(index) {
   if (![1,2,3].includes(index)) return;
-  const src = `https://shinycolors.idolmaster-official.jp/assets/img/idol/noctchill/madoka/idol_main_${index}.png`;
+  const src = `assets/portraits/madoka-${index}.webp`;
   activePortrait = index;
   portraitButtons.forEach(btn => {
     const selected = Number(btn.dataset.portrait) === index;
@@ -568,7 +338,7 @@ function showPortrait(index) {
   portraitImage.src = src;
 }
 portraitImage.addEventListener("load", () => {
-  if (!portraitImage.getAttribute("src").endsWith(`idol_main_${activePortrait}.png`) || !portraitImage.naturalWidth) return;
+  if (!portraitImage.getAttribute("src").endsWith(`madoka-${activePortrait}.webp`) || !portraitImage.naturalWidth) return;
   portraitImage.hidden = false;
   portraitStatus.hidden = true;
 });
@@ -611,7 +381,7 @@ let lightboxTrigger = null;
 let modalTrigger = null;
 
 function syncBodyLock() {
-  const anyOpen = !lightbox.hidden || !cardModal.hidden || document.body.classList.contains("is-zen");
+  const anyOpen = !lightbox.hidden || !cardModal.hidden;
   document.body.style.overflow = anyOpen ? "hidden" : "";
   // Keep keyboard navigation inside the visible overlay, not behind it.
   [siteHeader, document.querySelector("main"), document.querySelector(".site-footer")].forEach((el) => {
@@ -626,7 +396,7 @@ STILLS.forEach((st, idx) => {
   card.innerHTML = `<img src="${st.src}" alt="${st.title}" loading="lazy" /><strong>${st.title}</strong><span class="mono">${st.meta}</span>`;
   card.addEventListener("click", () => {
     openLightbox(idx);
-    playDroplet(620 + idx * 45);
+
   });
   stillsGrid.appendChild(card);
 });
@@ -664,91 +434,6 @@ lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
 
-// ---------- 语录与称号 ----------
-let qFilter = "all";
-let qIdx = 0;
-let quoteTimer = null;
-const qInner = document.getElementById("quote-inner");
-const qSrc = document.getElementById("quote-src");
-const qJp = document.getElementById("quote-jp");
-const qZh = document.getElementById("quote-zh");
-const qCount = document.getElementById("quote-count");
-
-function filteredQuotes() {
-  return qFilter === "all" ? QUOTES : QUOTES.filter((q) => q.category === qFilter);
-}
-
-function renderQuote(anim = true) {
-  const list = filteredQuotes();
-  qIdx = ((qIdx % list.length) + list.length) % list.length;
-  const q = list[qIdx];
-  clearTimeout(quoteTimer);
-  const apply = () => {
-    qSrc.textContent = q.source;
-    qJp.textContent = q.jp;
-    qZh.textContent = q.zh;
-    document.getElementById("quote-context").textContent = q.context;
-    document.getElementById("quote-context-link").setAttribute("href", q.chapter);
-    qCount.textContent = `${String(qIdx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
-    qInner.classList.remove("is-fading");
-  };
-  if (anim) {
-    qInner.classList.add("is-fading");
-    quoteTimer = setTimeout(apply, 160);
-  } else {
-    apply();
-  }
-}
-
-document.querySelectorAll("[data-qfilter]").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-qfilter]").forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-      b.setAttribute("aria-selected", String(b === btn));
-    });
-    qFilter = btn.dataset.qfilter;
-    qIdx = 0;
-    renderQuote(true);
-    playDroplet(580);
-  })
-);
-document.getElementById("prev-quote").addEventListener("click", () => { qIdx -= 1; renderQuote(true); playDroplet(490); });
-document.getElementById("next-quote").addEventListener("click", () => { qIdx += 1; renderQuote(true); playDroplet(560); });
-document.getElementById("random-quote-btn").addEventListener("click", () => {
-  const list = filteredQuotes();
-  if (list.length <= 1) return;
-  let n = qIdx;
-  while (n === qIdx) n = Math.floor(Math.random() * list.length);
-  qIdx = n;
-  renderQuote(true);
-  playChime(659.25, { dur: 0.9, gain: 0.12 });
-});
-document.getElementById("copy-quote-btn").addEventListener("click", () => {
-  // The currently visible quote can lag the selected index during its fade.
-  copyText(`${qJp.textContent}\n${qZh.textContent}`, "已复制台词");
-  playChime(783.99, { dur: 0.85, gain: 0.11 });
-});
-renderQuote(false);
-
-const mrList = document.getElementById("mr-list");
-const mrDesc = document.getElementById("mr-desc");
-MR_ITEMS.forEach((item, idx) => {
-  const chip = document.createElement("button");
-  chip.type = "button";
-  chip.className = `mr-chip${idx === 0 ? " is-active" : ""}`;
-  chip.textContent = item.label;
-  const pick = (withSound) => {
-    mrList.querySelectorAll(".mr-chip").forEach((c) => c.classList.remove("is-active"));
-    chip.classList.add("is-active");
-    mrDesc.textContent = item.note;
-    if (withSound) playDroplet(500 + idx * 55);
-  };
-  chip.addEventListener("click", () => pick(true));
-  chip.addEventListener("mouseenter", () => pick(false));
-  mrList.appendChild(chip);
-});
-mrDesc.textContent = MR_ITEMS[0].note;
-
 // ---------- noctchill 星图 ----------
 const orbNodes = document.querySelectorAll(".orb-node");
 const orbLines = document.querySelectorAll(".orb-lines line");
@@ -776,26 +461,16 @@ orbNodes.forEach((n) =>
   n.addEventListener("click", () => {
     const key = n.dataset.member;
     pickMember(key);
-    playChime(MEMBERS[key]?.note || 523.25, { sparkle: true });
+
   })
 );
 pickMember("madoka");
 
-// ---------- 水晶碟片 & 水下微光 Web Audio 引擎 ----------
+// ---------- 音乐作品 / 本机文件播放 ----------
 const trackStack = document.getElementById("track-stack");
 const discCover = document.getElementById("disc-cover");
 const discCoverStatus = document.getElementById("disc-cover-status");
 const coverSource = document.getElementById("np-cover-source");
-const crystalDisc = document.getElementById("crystal-disc");
-const waterEq = document.getElementById("water-eq");
-const discPlayBtn = document.getElementById("disc-play-btn");
-const discPlayIcon = document.getElementById("disc-play-icon");
-const discPlayLabel = document.getElementById("disc-play-label");
-const soundToggle = document.getElementById("sound-toggle");
-const soundLabel = document.getElementById("sound-label");
-const heroSoundBtn = document.getElementById("hero-sound-btn");
-const heroSoundIcon = document.getElementById("hero-sound-icon");
-const heroSoundLabel = document.getElementById("hero-sound-label");
 const officialListen = document.getElementById("official-listen");
 const localAudio = document.getElementById("local-audio");
 const localAudioPicker = document.getElementById("local-audio-picker");
@@ -804,7 +479,7 @@ const localAudioPanel = document.getElementById("local-audio-panel");
 const localAudioName = document.getElementById("local-audio-name");
 const localAudioClear = document.getElementById("local-audio-clear");
 let localAudioUrl = null;
-
+let trackIdx = 0;
 function clearLocalAudio() {
   localAudio.pause();
   localAudio.removeAttribute("src");
@@ -815,483 +490,65 @@ function clearLocalAudio() {
   localAudioName.textContent = "";
   localAudioPanel.hidden = true;
 }
-
 localAudioPicker.addEventListener("click", () => localAudioFile.click());
 localAudioClear.addEventListener("click", clearLocalAudio);
-window.addEventListener("pagehide", (event) => {
-  if (!event.persisted && localAudioUrl) {
-    URL.revokeObjectURL(localAudioUrl);
-    localAudioUrl = null;
-  }
+window.addEventListener("pagehide", event => {
+  if (!event.persisted && localAudioUrl) { URL.revokeObjectURL(localAudioUrl); localAudioUrl = null; }
 });
 localAudioFile.addEventListener("change", () => {
   const file = localAudioFile.files[0];
   if (!file) return;
   clearLocalAudio();
-  if (!(file.type.startsWith("audio/") || /\.(mp3|m4a|aac|flac|wav|ogg|opus|webm)$/i.test(file.name))) {
-    showToast("请选择音频文件");
-    return;
-  }
-  try {
-    localAudioUrl = URL.createObjectURL(file);
-    localAudio.src = localAudioUrl;
-    localAudioName.textContent = file.name;
-    localAudioPanel.hidden = false;
-  } catch {
-    clearLocalAudio();
-    showToast("无法读取本地音频");
-  }
+  if (!(file.type.startsWith("audio/") || /\.(mp3|m4a|aac|flac|wav|ogg|opus|webm)$/i.test(file.name))) { showToast("请选择音频文件"); return; }
+  try { localAudioUrl = URL.createObjectURL(file); localAudio.src = localAudioUrl; localAudioName.textContent = file.name; localAudioPanel.hidden = false; }
+  catch { clearLocalAudio(); showToast("无法读取本地音频"); }
 });
-localAudio.addEventListener("play", () => {
-  if (isSoundOn) setSoundEnabled(false, { toast: false });
-});
-localAudio.addEventListener("error", () => {
-  if (localAudioUrl) {
-    clearLocalAudio();
-    showToast("无法播放该音频格式，请选择其他文件");
-  }
-});
-officialListen.addEventListener("click", () => {
-  localAudio.pause();
-  if (isSoundOn) setSoundEnabled(false, { toast: false });
-});
-
-let trackIdx = 0;
-let isDiscPlaying = false;
-let isSoundOn = false;
-let isAmbientOn = false;
-let audioCtx = null;
-let masterGain = null;
-let dryBus = null;
-let wetBus = null;
-let chordTimer = null;
-let ambientTimer = null;
-let ambientNodes = null;
+localAudio.addEventListener("error", () => { if (localAudioUrl) { clearLocalAudio(); showToast("无法播放该音频格式"); } });
+officialListen.addEventListener("click", () => localAudio.pause());
 let expectedCover = "";
 function updateDiscCover(track) {
   coverSource.href = track.coverSource;
-  coverSource.setAttribute("aria-label", `${track.album} · Lantis 官方发行信息`);
-  discCover.alt = `${track.album} 官方专辑封面`;
-  if (discCover.getAttribute("src") === track.cover && discCover.complete && discCover.naturalWidth > 0) {
-    expectedCover = track.cover;
-    discCover.hidden = false;
-    discCoverStatus.hidden = true;
-    return;
-  }
+  coverSource.setAttribute("aria-label", track.album + " · Lantis 官方发行信息");
+  discCover.alt = track.album + " 官方专辑封面";
   expectedCover = track.cover;
-  discCover.hidden = true;
-  discCoverStatus.textContent = "官方封面加载中…";
-  discCoverStatus.hidden = false;
-  discCover.src = track.cover;
-  if (discCover.complete) {
-    if (discCover.naturalWidth > 0) {
-      discCover.hidden = false;
-      discCoverStatus.hidden = true;
-    } else {
-      discCoverStatus.textContent = "官方封面暂未加载";
-    }
+  if (discCover.getAttribute("src") === track.cover && discCover.complete && discCover.naturalWidth > 0) {
+    discCover.hidden = false; discCoverStatus.hidden = true; return;
   }
+  discCover.hidden = true; discCoverStatus.textContent = "官方封面加载中…"; discCoverStatus.hidden = false;
+  if (discCover.getAttribute("src") === track.cover && discCover.complete) discCover.removeAttribute("src");
+  discCover.src = track.cover;
 }
 discCover.addEventListener("load", () => {
-  if (discCover.getAttribute("src") !== expectedCover || !discCover.naturalWidth) return;
-  discCover.hidden = false;
-  discCoverStatus.hidden = true;
+  if (discCover.getAttribute("src") === expectedCover && discCover.naturalWidth) { discCover.hidden = false; discCoverStatus.hidden = true; }
 });
 discCover.addEventListener("error", () => {
-  if (discCover.getAttribute("src") !== expectedCover) return;
-  discCover.hidden = true;
-  discCoverStatus.hidden = false;
-  discCoverStatus.textContent = "官方封面暂未加载";
+  if (discCover.getAttribute("src") === expectedCover) { discCover.hidden = true; discCoverStatus.hidden = false; discCoverStatus.textContent = "官方封面暂未加载"; }
 });
-
-function ensureAudio() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    try {
-      audioCtx = new Ctx();
-      const compressor = audioCtx.createDynamicsCompressor();
-      compressor.threshold.value = -16;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 4;
-      compressor.attack.value = 0.01;
-      compressor.release.value = 0.22;
-
-      masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0.72;
-
-      dryBus = audioCtx.createGain();
-      dryBus.gain.value = 0.92;
-
-      wetBus = audioCtx.createGain();
-      wetBus.gain.value = 0.3;
-      const delay = audioCtx.createDelay(1.0);
-      delay.delayTime.value = 0.34;
-      const lp = audioCtx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 2400;
-      const fb = audioCtx.createGain();
-      fb.gain.value = 0.36;
-
-      dryBus.connect(masterGain);
-      wetBus.connect(lp);
-      lp.connect(delay);
-      delay.connect(fb);
-      fb.connect(lp);
-      delay.connect(masterGain);
-
-      masterGain.connect(compressor);
-      compressor.connect(audioCtx.destination);
-    } catch {
-      audioCtx = null;
-      return null;
-    }
-  }
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
-  }
-  return audioCtx;
-}
-
-function playChime(freq, opts = {}) {
-  if (!isSoundOn && !opts.force) return;
-  const ctx = ensureAudio();
-  if (!ctx || !dryBus) return;
-  const t = ctx.currentTime;
-  const dur = opts.dur ?? 1.75;
-  const peak = opts.gain ?? 0.18;
-
-  const env = ctx.createGain();
-  env.gain.setValueAtTime(0.0001, t);
-  env.gain.linearRampToValueAtTime(peak, t + 0.018);
-  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-  const osc1 = ctx.createOscillator();
-  osc1.type = "sine";
-  osc1.frequency.setValueAtTime(freq, t);
-  osc1.connect(env);
-
-  const osc2 = ctx.createOscillator();
-  osc2.type = "triangle";
-  osc2.frequency.setValueAtTime(freq * 2, t);
-  const g2 = ctx.createGain();
-  g2.gain.value = 0.18;
-  osc2.connect(g2);
-  g2.connect(env);
-
-  let osc3 = null;
-  if (opts.sparkle) {
-    osc3 = ctx.createOscillator();
-    osc3.type = "sine";
-    osc3.frequency.setValueAtTime(freq * 3, t);
-    const g3 = ctx.createGain();
-    g3.gain.value = 0.09;
-    osc3.connect(g3);
-    g3.connect(env);
-  }
-
-  env.connect(dryBus);
-  env.connect(wetBus);
-
-  osc1.start(t);
-  osc2.start(t);
-  osc1.stop(t + dur + 0.06);
-  osc2.stop(t + dur + 0.06);
-  if (osc3) {
-    osc3.start(t);
-    osc3.stop(t + dur * 0.75);
-  }
-}
-
-function playDroplet(freq = 640) {
-  if (!isSoundOn) return;
-  const ctx = ensureAudio();
-  if (!ctx || !dryBus) return;
-  const t = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const g = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(freq * 0.74, t);
-  osc.frequency.exponentialRampToValueAtTime(freq * 1.16, t + 0.1);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(0.095, t + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
-  osc.connect(g);
-  g.connect(dryBus);
-  g.connect(wetBus);
-  osc.start(t);
-  osc.stop(t + 0.28);
-}
-
-function playPadChord(freqs, dur = 3.2, peak = 0.06) {
-  if (!isSoundOn) return;
-  const ctx = ensureAudio();
-  if (!ctx || !dryBus) return;
-  const t = ctx.currentTime;
-  const lp = ctx.createBiquadFilter();
-  lp.type = "lowpass";
-  lp.frequency.setValueAtTime(760, t);
-  const env = ctx.createGain();
-  env.gain.setValueAtTime(0.0001, t);
-  env.gain.linearRampToValueAtTime(peak, t + 0.35);
-  env.gain.setValueAtTime(peak * 0.85, t + Math.max(0.45, dur - 0.75));
-  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-  lp.connect(env);
-  env.connect(dryBus);
-  env.connect(wetBus);
-
-  freqs.forEach((f, idx) => {
-    const o = ctx.createOscillator();
-    o.type = idx === 0 ? "triangle" : "sine";
-    o.frequency.setValueAtTime(f, t);
-    o.connect(lp);
-    o.start(t);
-    o.stop(t + dur + 0.08);
-  });
-}
-
-function startAmbient() {
-  stopAmbient();
-  const ctx = ensureAudio();
-  if (!ctx || !dryBus) return;
-  isAmbientOn = true;
-
-  const t = ctx.currentTime;
-  const ambGain = ctx.createGain();
-  ambGain.gain.setValueAtTime(0.0001, t);
-  ambGain.gain.linearRampToValueAtTime(0.11, t + 0.9);
-
-  const lp = ctx.createBiquadFilter();
-  lp.type = "lowpass";
-  lp.frequency.setValueAtTime(480, t);
-  lp.Q.value = 1.2;
-
-  const lfo = ctx.createOscillator();
-  const lfoGain = ctx.createGain();
-  lfo.frequency.value = 0.09;
-  lfoGain.gain.value = 180;
-  lfo.connect(lfoGain);
-  lfoGain.connect(lp.frequency);
-
-  const oscNodes = [146.83, 220.0, 293.66, 329.63].map((freq, idx) => {
-    const o = ctx.createOscillator();
-    o.type = idx < 2 ? "sine" : "triangle";
-    o.frequency.value = freq;
-    o.detune.value = (idx - 1.5) * 3.5;
-    const og = ctx.createGain();
-    og.gain.value = idx < 2 ? 0.34 : 0.16;
-    o.connect(og);
-    og.connect(lp);
-    o.start(t);
-    return o;
-  });
-
-  // 柔和海浪/水下呼吸粉噪
-  const bufLen = ctx.sampleRate * 2;
-  const noiseBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-  const data = noiseBuf.getChannelData(0);
-  let last = 0;
-  for (let i = 0; i < bufLen; i++) {
-    const white = Math.random() * 2 - 1;
-    last = (last + 0.028 * white) / 1.028;
-    data[i] = last * 2.2;
-  }
-  const noise = ctx.createBufferSource();
-  noise.buffer = noiseBuf;
-  noise.loop = true;
-  const nLp = ctx.createBiquadFilter();
-  nLp.type = "lowpass";
-  nLp.frequency.value = 340;
-  const nGain = ctx.createGain();
-  nGain.gain.value = 0.24;
-  noise.connect(nLp);
-  nLp.connect(nGain);
-  nGain.connect(ambGain);
-  noise.start(t);
-
-  lp.connect(ambGain);
-  ambGain.connect(dryBus);
-  ambGain.connect(wetBus);
-  lfo.start(t);
-
-  ambientNodes = { ambGain, lfo, oscNodes, noise };
-
-  const sparkleNotes = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77];
-  ambientTimer = setInterval(() => {
-    if (!isSoundOn || isDiscPlaying || !isAmbientOn) return;
-    const note = sparkleNotes[Math.floor(Math.random() * sparkleNotes.length)];
-    playChime(note, { dur: 2.2, gain: 0.1, sparkle: true });
-  }, 2400);
-}
-
-function stopAmbient() {
-  isAmbientOn = false;
-  clearInterval(ambientTimer);
-  ambientTimer = null;
-  if (!ambientNodes || !audioCtx) {
-    ambientNodes = null;
-    return;
-  }
-  const { ambGain, lfo, oscNodes, noise } = ambientNodes;
-  ambientNodes = null;
-  try {
-    const t = audioCtx.currentTime;
-    ambGain.gain.cancelScheduledValues(t);
-    ambGain.gain.setValueAtTime(Math.max(0.0001, ambGain.gain.value), t);
-    ambGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-    setTimeout(() => {
-      try {
-        lfo.stop();
-        noise.stop();
-        oscNodes.forEach((o) => o.stop());
-        ambGain.disconnect();
-      } catch {}
-    }, 420);
-  } catch {}
-}
-
-function startTrackAudio() {
-  stopAmbient();
-  clearInterval(chordTimer);
-  const pattern = [0, 1, 2, 3, 2, 1, 3, 2];
-  let step = 0;
-  const track = TRACKS[trackIdx];
-  const tick = () => {
-    if (!isDiscPlaying) return;
-    const bar = Math.floor(step / 8) % track.chords.length;
-    const c = track.chords[bar];
-    const pat = pattern[step % pattern.length];
-    if (step % 8 === 0) {
-      playPadChord([c[0] * 0.5, c[0], c[2]], (track.interval * 8) / 1000 + 0.5, 0.085);
-    }
-    const oct = step % 8 === 6 ? 2 : 1;
-    playChime(c[pat] * oct, { dur: 1.85, gain: step % 4 === 0 ? 0.19 : 0.145, sparkle: step % 4 === 0 });
-    step += 1;
-  };
-  tick();
-  chordTimer = setInterval(tick, track.interval);
-}
-
-function stopTrackAudio() {
-  clearInterval(chordTimer);
-  chordTimer = null;
-}
-
-function syncSoundUI() {
-  soundToggle.setAttribute("aria-pressed", String(isSoundOn));
-  soundLabel.textContent = isSoundOn ? "微光音" : "静音";
-
-  heroSoundBtn.setAttribute("aria-pressed", String(isSoundOn));
-  heroSoundIcon.textContent = isSoundOn ? "🔊" : "🔇";
-  heroSoundLabel.textContent = isSoundOn ? "音效开" : "静音";
-
-  heroVideo.muted = !isSoundOn;
-}
-
-function setSoundEnabled(on, opts = {}) {
-  if (on) {
-    const ctx = ensureAudio();
-    if (!ctx) {
-      showToast("当前浏览器不支持 Web Audio 音效");
-      return false;
-    }
-    localAudio.pause();
-    isSoundOn = true;
-    if (masterGain) masterGain.gain.setValueAtTime(0.72, ctx.currentTime);
-    syncSoundUI();
-    if (!opts.skipGreeting) {
-      playChime(523.25, { force: true, dur: 1.4, gain: 0.15 });
-      setTimeout(() => playChime(659.25, { dur: 1.5, gain: 0.15 }), 75);
-      setTimeout(() => playChime(783.99, { dur: 1.8, gain: 0.16, sparkle: true }), 150);
-    }
-    if (!opts.skipAmbient && !isDiscPlaying) startAmbient();
-    if (opts.toast !== false) showToast("已开启水下微光音效与环境音");
-  } else {
-    isSoundOn = false;
-    // Also silence already scheduled tones and delay tails.
-    if (masterGain && audioCtx) {
-      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-      masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
-    }
-    stopAmbient();
-    if (isDiscPlaying) setDiscPlaying(false);
-    syncSoundUI();
-    if (opts.toast !== false) showToast("已静音");
-  }
-  return true;
-}
-
-function toggleGlobalSound() {
-  setSoundEnabled(!isSoundOn);
-}
-
-soundToggle.addEventListener("click", toggleGlobalSound);
-heroSoundBtn.addEventListener("click", toggleGlobalSound);
-
-function setDiscPlaying(flag) {
-  if (flag && !isSoundOn && !setSoundEnabled(true, { skipGreeting: true, skipAmbient: true, toast: false })) {
-    return;
-  }
-  isDiscPlaying = flag;
-  crystalDisc.classList.toggle("is-spin", flag);
-  waterEq.classList.toggle("is-playing", flag);
-  discPlayBtn.setAttribute("aria-pressed", String(flag));
-  discPlayIcon.textContent = flag ? "❚❚" : "▶";
-  discPlayLabel.textContent = flag ? "暂停音景" : "水波音景";
-  if (flag) {
-    startTrackAudio();
-    showToast(`正在播放《${TRACKS[trackIdx].title}》微光音景`);
-  } else {
-    stopTrackAudio();
-    if (isSoundOn && !isAmbientOn) startAmbient();
-  }
-}
-
-discPlayBtn.addEventListener("click", () => setDiscPlaying(!isDiscPlaying));
-
-function selectTrack(idx, immediate = false) {
+function selectTrack(idx) {
   if (trackIdx !== idx && localAudioUrl) clearLocalAudio();
   trackIdx = idx;
   const t = TRACKS[idx];
   officialListen.href = t.listenUrl;
-  officialListen.textContent = idx === 1 ? "▶ 正版专辑 · 第7曲 ↗" : "▶ 听正版歌曲 ↗";
-  officialListen.setAttribute("aria-label", `前往正版音乐服务聆听《${t.title}》`);
-  document.getElementById("np-type").textContent = t.type;
-  document.getElementById("np-date").textContent = t.date;
-  document.getElementById("np-title").textContent = t.title;
-  document.getElementById("np-album").textContent = t.album;
-  document.getElementById("np-credits").textContent = t.credits;
-  document.getElementById("np-note").textContent = t.note;
-
-  updateDiscCover(t);
-
-  trackStack.querySelectorAll(".track-btn").forEach((el, i) => {
-    el.classList.toggle("is-active", i === idx);
-    el.setAttribute("aria-selected", String(i === idx));
-  });
-  if (isDiscPlaying) {
-    startTrackAudio();
-  } else if (!immediate) {
-    playChime(t.chords[0][2], { dur: 1.1, gain: 0.13 });
+  officialListen.textContent = idx === 1 ? "正版专辑 · 第7曲 ↗" : "听正版歌曲 ↗";
+  officialListen.setAttribute("aria-label", "前往正版音乐服务聆听《" + t.title + "》");
+  for (const [id,value] of [["np-type",t.type],["np-date",t.date],["np-title",t.title],["np-album",t.album],["np-credits",t.credits],["np-note",t.note]]) {
+    document.getElementById(id).textContent = value;
   }
+  updateDiscCover(t);
+  trackStack.querySelectorAll(".track-btn").forEach((el,i) => {
+    el.classList.toggle("is-active",i===idx);
+    el.setAttribute("aria-selected",String(i===idx));
+  });
 }
-
-TRACKS.forEach((t, i) => {
+TRACKS.forEach((t,i) => {
   const b = document.createElement("button");
-  b.type = "button";
-  b.className = `track-btn${i === 0 ? " is-active" : ""}`;
-  b.setAttribute("role", "option");
-  b.setAttribute("aria-selected", String(i === 0));
-  b.innerHTML = `<span class="mono num">${t.num}</span><span class="track-label"><span class="track-cover-thumb"><img alt="" width="42" height="42" loading="lazy" decoding="async" /></span><span class="track-label-text"><strong>${t.title}</strong><small>${t.date}</small></span></span><span class="mono track-badge">${t.type}</span>`;
-  const thumb = b.querySelector("img");
-  thumb.addEventListener("error", () => { thumb.hidden = true; });
-  thumb.src = t.cover;
-  b.addEventListener("click", () => selectTrack(i, false));
+  b.type = "button"; b.className = "track-btn"; b.setAttribute("role","option");
+  b.innerHTML = `<span class="mono num">${t.num}</span><span class="track-label"><span class="track-cover-thumb"><img alt="" width="48" height="48" decoding="async"></span><span class="track-label-text"><strong>${t.title}</strong><small>${t.date}</small></span></span><span class="mono track-badge">${t.type}</span>`;
+  b.querySelector("img").src=t.cover;
+  b.addEventListener("click",()=>selectTrack(i));
   trackStack.appendChild(b);
 });
-selectTrack(0, true);
-syncSoundUI();
+selectTrack(0);
 
 // ---------- 全卡面图鉴与详情 ----------
 const archiveGrid = document.getElementById("archive-grid");
@@ -1413,7 +670,7 @@ function openModal(card) {
   syncBodyLock();
   renderCardDetail();
   document.getElementById("md-close").focus({ preventScroll: true });
-  playDroplet(560);
+
 }
 
 function renderCardDetail() {
@@ -1570,66 +827,11 @@ document.getElementById("archive-empty-reset").addEventListener("click", () => {
 updateArchiveCounts();
 renderArchive();
 
-// ---------- 互动终端 ----------
-const termPrompts = document.getElementById("term-prompts");
-const termLog = document.getElementById("term-log");
-const termTemp = document.getElementById("term-temp");
-let typeTimer = null;
-
-PROMPTS.forEach((sc) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "prompt-btn";
-  b.textContent = `↗ ${sc.label}`;
-  b.addEventListener("click", () => {
-    termPrompts.querySelectorAll(".prompt-btn").forEach((x) => x.classList.toggle("is-active", x === b));
-    clearInterval(typeTimer);
-    termTemp.textContent = sc.temp;
-    termLog.innerHTML = "";
-
-    const lp = document.createElement("p");
-    lp.className = "log-p";
-    lp.innerHTML = `<span class="mono">[PRODUCER]</span> ${sc.p}`;
-
-    const lm = document.createElement("p");
-    lm.className = "log-m";
-    const tag = document.createElement("span");
-    tag.className = "mono";
-    tag.style.color = "#be1e3e";
-    tag.style.marginRight = "8px";
-    tag.textContent = "[MADOKA]";
-    const txt = document.createElement("span");
-    lm.append(tag, txt);
-
-    const la = document.createElement("p");
-    la.className = "log-award mono";
-    la.style.opacity = "0";
-    la.textContent = `> ${sc.award}`;
-
-    termLog.append(lp, lm, la);
-    const chars = Array.from(sc.m);
-    let i = 0;
-    typeTimer = setInterval(() => {
-      txt.textContent += chars[i++];
-      if (i % 5 === 0) playDroplet(520 + (i % 3) * 65);
-      if (i >= chars.length) {
-        clearInterval(typeTimer);
-        la.style.transition = "opacity 0.3s ease";
-        la.style.opacity = "1";
-        playChime(587.33, { dur: 0.9, gain: 0.1 });
-      }
-    }, 22);
-    playChime(440, { dur: 1.0, gain: 0.12 });
-  });
-  termPrompts.appendChild(b);
-});
-
 // ---------- 键盘快捷键 ----------
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!lightbox.hidden) closeLightbox();
     else if (!cardModal.hidden) closeModal();
-    else if (document.body.classList.contains("is-zen")) setZen(false);
     else if (!mobileMenu.hidden) {
       closeMobileMenu();
       menuBtn.focus({ preventScroll: true });
@@ -1646,7 +848,7 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "Tab") {
     const overlay = !lightbox.hidden ? lightbox : !cardModal.hidden ? cardModal : null;
     const focusables = overlay ? Array.from(overlay.querySelectorAll("button:not([disabled]), a[href]"))
-      : document.body.classList.contains("is-zen") ? [zenExit] : [];
+      : [];
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
@@ -1658,145 +860,3 @@ document.addEventListener("keydown", (e) => {
     }
   }
 });
-
-// ---------- 水下气泡、漂浮花瓣与水波纹 Canvas (HiDPI) ----------
-const canvas = document.getElementById("water-canvas");
-const ctx = canvas.getContext("2d");
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let W = 0;
-let H = 0;
-let dpr = 1;
-
-function resize() {
-  W = window.innerWidth;
-  H = window.innerHeight;
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(W * dpr);
-  canvas.height = Math.round(H * dpr);
-  if (!ctx) return;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (reduced) renderFrame();
-}
-
-const bubbles = Array.from({ length: Math.min(44, Math.max(18, Math.floor(window.innerWidth / 34))) }, () => ({
-  x: Math.random() * window.innerWidth,
-  y: Math.random() * window.innerHeight,
-  r: Math.random() * 5.2 + 1.5,
-  vy: Math.random() * 0.48 + 0.16,
-  vx: (Math.random() - 0.5) * 0.2,
-  a: Math.random() * 0.45 + 0.16,
-}));
-
-const petalPalette = ["#be1e3e", "#f48aa4", "#36c2d2", "#f0ab3c", "#ffffff"];
-const petals = Array.from({ length: 14 }, () => ({
-  x: Math.random() * window.innerWidth,
-  y: Math.random() * window.innerHeight,
-  rx: Math.random() * 5.5 + 3.2,
-  ry: Math.random() * 2.8 + 1.6,
-  rot: Math.random() * Math.PI,
-  vr: (Math.random() - 0.5) * 0.009,
-  vx: (Math.random() - 0.5) * 0.28,
-  vy: Math.random() * 0.24 + 0.06,
-  color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
-  a: Math.random() * 0.32 + 0.12,
-}));
-
-const ripples = [];
-function spawnRipple(x, y, color) {
-  if (reduced || !ctx) return;
-  ripples.push({ x, y, r: 6, a: 0.28, color: color || "#1396e6" });
-}
-window.addEventListener("click", (e) => {
-  spawnRipple(e.clientX, e.clientY);
-  if (isSoundOn && !e.target.closest("button, a, input, [role='button'], .modal-box, .lb-figure")) {
-    playDroplet(520 + (1 - Math.min(1, e.clientY / Math.max(1, H))) * 320);
-  }
-});
-
-const pointer = { x: -999, y: -999 };
-window.addEventListener("pointermove", (e) => {
-  pointer.x = e.clientX;
-  pointer.y = e.clientY;
-}, { passive: true });
-
-function renderFrame() {
-  if (!ctx) return;
-  ctx.clearRect(0, 0, W, H);
-  const night = document.body.dataset.theme === "night";
-
-  for (const b of bubbles) {
-    if (!reduced) {
-      b.y -= b.vy;
-      b.x += b.vx;
-      const dx = b.x - pointer.x;
-      const dy = b.y - pointer.y;
-      const d = Math.hypot(dx, dy);
-      if (d > 0 && d < 100) {
-        const p = (100 - d) / 100;
-        b.x += (dx / d) * p * 0.7;
-        b.y += (dy / d) * p * 0.5;
-      }
-      if (b.y < -18) { b.y = H + 18; b.x = Math.random() * W; }
-      if (b.x < -18) b.x = W + 18;
-      if (b.x > W + 18) b.x = -18;
-    }
-
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.strokeStyle = night ? `rgba(140, 226, 255, ${b.a})` : `rgba(255, 255, 255, ${b.a + 0.25})`;
-    ctx.lineWidth = 1.1;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.28, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.9, b.a + 0.35)})`;
-    ctx.fill();
-  }
-
-  for (const p of petals) {
-    if (!reduced) {
-      p.y += p.vy;
-      p.x += p.vx + Math.sin(p.rot * 2) * 0.14;
-      p.rot += p.vr;
-      if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
-      if (p.x < -20) p.x = W + 20;
-      if (p.x > W + 20) p.x = -20;
-    }
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.globalAlpha = p.a;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  for (let i = ripples.length - 1; i >= 0; i--) {
-    const rp = ripples[i];
-    rp.r += 2.4;
-    rp.a *= 0.955;
-    ctx.beginPath();
-    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-    ctx.strokeStyle = rp.color;
-    ctx.globalAlpha = rp.a;
-    ctx.lineWidth = 1.25;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    if (rp.a < 0.02 || rp.r > 96) ripples.splice(i, 1);
-  }
-}
-
-function renderStaticWater() {
-  renderFrame();
-}
-
-function draw() {
-  renderFrame();
-  if (ctx && !reduced) requestAnimationFrame(draw);
-}
-
-resize();
-window.addEventListener("resize", resize);
-draw();

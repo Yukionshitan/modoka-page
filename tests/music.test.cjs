@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const script = fs.readFileSync(path.join(__dirname,'..','script.js'),'utf8');
 const html = fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-const tracks = vm.runInNewContext(script.match(/const TRACKS = (\[[\s\S]*?\]);\s*const PROMPTS/)[1]);
+const tracks = vm.runInNewContext(script.match(/const TRACKS = (\[[\s\S]*?\]);\s*\/\/ ---------- Toast/)[1]);
 const official = {
   '夢見鳥':'LACA-15861', 'ダミーガール':'LACA-25301',
   'いつだって僕らは':'LACM-24005', 'あの花のように':'LACM-24005',
@@ -17,14 +17,17 @@ test('all six tracks map to their correct official Lantis release jacket', () =>
   for (const t of tracks) {
     const code=official[t.title];
     assert.ok(code,t.title);
-    assert.equal(new URL(t.cover).origin,'https://shinycolors.lantis.jp');
+    assert.equal(t.cover,'assets/covers/'+code+'.jpg');
+    const bytes=fs.readFileSync(path.join(__dirname,'..', t.cover));
+    assert.ok(bytes.length>1000 && bytes[0]===0xff && bytes[1]===0xd8);
     assert.ok(t.cover.endsWith('/'+code+'.jpg'),t.title);
     assert.equal(t.coverSource,'https://shinycolors.lantis.jp/releaseinfo/'+code.toLowerCase()+'/');
   }
 });
-test('only hero video remains; static gallery and music entry points are intact', () => {
-  assert.equal((html.match(/<video\b/g)||[]).length,1);
-  assert.match(html,/id="hero-video"/);
+test('no videos or synthesized music remain; static gallery and music entry points are intact', () => {
+  assert.equal((html.match(/<video\b/g)||[]).length,0);
+  assert.doesNotMatch(html,/id="hero-video"|id="water-canvas"|id="disc-play-btn"/);
+  assert.doesNotMatch(script,/\b(?:AudioContext|playChime|playDroplet)\b/);
   assert.match(html,/id="stills-grid"/);
   assert.match(html,/id="official-listen"/);
   assert.match(html,/id="local-audio"/);
@@ -52,4 +55,13 @@ test('five character chapters, spoiler controls and original reading plan', () =
   assert.match(html,/id="story-library"/);
   assert.match(html,/https:\/\/qzymz\.github\.io\/imas-story\//);
   assert.match(html,/https:\/\/www\.bilibili\.com\/video\/BV1dy4y1W7pw\//);
+});
+
+test('gallery is the final section; deleted UI has no dangling scripts or links', () => {
+  const main=html.match(/<main>[\s\S]*?<\/main>/)[0];
+  const sections=[...main.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(sections.at(-1),'gallery');
+  assert.doesNotMatch(html,/id="(?:quotes|terminal)"|href="#(?:quotes|terminal)"/);
+  assert.doesNotMatch(script,/\b(?:QUOTES|MR_ITEMS|PROMPTS|renderQuote|termPrompts)\b/);
+  assert.match(html,/id="disc-cover" src="assets\/covers\/LACA-15861.jpg"/);
 });

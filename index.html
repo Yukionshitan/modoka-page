@@ -8,179 +8,42 @@
       name="description"
       content="樋口円香（ひぐち まどか）非官方角色专题：从最初的怀疑，到对偶像身份、信任、歌唱与自我的重新理解。另附人物关系、官方发行音乐、52张卡片图鉴与资料来源。"
     />
-    <meta name="theme-color" content="#e6f6ff" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="theme-color" content="#f5f3f0" />
+    <link rel="stylesheet" href="styles.css?v=20261227-editorial" />
   </head>
   <body data-theme="daylight">
-    <!-- 背景水波焦散、Rising Bubbles 与漂浮花瓣 -->
-    <div class="caustic-layer" aria-hidden="true"></div>
-    <canvas id="water-canvas" aria-hidden="true"></canvas>
-    <div class="scroll-line-top" id="scroll-line-top" aria-hidden="true"></div>
-
-    <!-- 顶部液态玻璃悬浮导航 -->
-    <header class="site-header" id="site-header">
+    <a class="skip-link" href="#profile">跳转至人物介绍</a>
+    <div id="scroll-line-top" class="scroll-line-top" aria-hidden="true"></div>
+    <header id="site-header" class="site-header">
       <div class="header-pill">
-        <a href="#hero" class="brand" aria-label="返回顶部">
-          <span class="brand-swatch" aria-hidden="true"></span>
-          <span class="mono brand-text">MADOKA</span>
-          <span class="mono brand-hex">#be1e3e</span>
-        </a>
-
+        <a href="#hero" class="brand"><span class="brand-mark">円</span><span><strong>MADOKA</strong><small>CHARACTER ARCHIVE</small></span></a>
         <nav class="main-nav" aria-label="主导航">
-          <a href="#profile">认识她</a>
-          <a href="#journey">人物成长</a>
-          <a href="#unit">羁绊</a>
-          <a href="#dossier">档案</a>
-          <a href="#music">音乐</a>
-          <a href="#archive">图鉴</a>
+          <a href="#profile">人物</a><a href="#journey">成长</a><a href="#unit">关系</a><a href="#dossier">档案</a><a href="#music">音乐</a><a href="#archive">卡片</a><a href="#gallery">画廊</a>
         </nav>
-
-        <div class="header-tools">
-          <button
-            type="button"
-            class="tool-chip"
-            id="theme-toggle"
-            title="切换 白昼水面 / 夜海微光"
-            aria-label="切换白昼或夜海主题"
-            aria-pressed="false"
-          >
-            <span class="chip-dot" aria-hidden="true"></span>
-            <span id="theme-label">白昼</span>
-          </button>
-          <button
-            type="button"
-            class="tool-chip"
-            id="sound-toggle"
-            title="开启或关闭水下微光音效与环境音"
-            aria-label="开启或关闭声音"
-            aria-pressed="false"
-          >
-            <span class="mini-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="sound-label">静音</span>
-          </button>
-        </div>
-
-        <button
-          type="button"
-          class="menu-btn"
-          id="menu-btn"
-          aria-label="展开导航"
-          aria-controls="mobile-menu"
-          aria-expanded="false"
-        >
-          <span></span><span></span>
-        </button>
+        <div class="header-tools"><button type="button" class="tool-chip" id="theme-toggle" aria-label="切换浅色或深色主题" aria-pressed="false">◐ <span id="theme-label">浅色</span></button><button type="button" class="menu-btn" id="menu-btn" aria-label="展开导航" aria-controls="mobile-menu" aria-expanded="false">☰</button></div>
       </div>
-
-      <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#profile">01 · 认识她 / PROFILE</a>
-        <a href="#journey">02 · 人物成长 / JOURNEY</a>
-        <a href="#unit">03 · 羁绊 / RELATIONSHIPS</a>
-        <a href="#dossier">04 · 档案 / DOSSIER</a>
-        <a href="#music">05 · 音乐 / DISCOGRAPHY</a>
-        <a href="#archive">06 · 图鉴 / CARD ARCHIVE</a>
-        <a href="#gallery">07 · 画廊 / GALLERY</a>
-        <a href="#quotes">08 · 语录 / MONOLOGUE</a>
-        <a href="#terminal">09 · 终端 / P-DESK</a>
-      </div>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden><a href="#profile">人物介绍</a><a href="#journey">人物成长</a><a href="#unit">人物关系</a><a href="#dossier">角色档案</a><a href="#music">音乐作品</a><a href="#archive">卡片图鉴</a><a href="#gallery">高清插画</a></nav>
     </header>
-
-    <!-- 纯享观赏模式退出提示 -->
-    <button type="button" class="zen-exit" id="zen-exit" hidden>
-      退出纯享模式 · Esc
-    </button>
-
     <main>
-      <!-- ====================================================
-           HERO — 全屏日光水下动态影像舞台
-           ==================================================== -->
-      <section class="hero" id="hero">
-        <div class="hero-stage">
-          <video
-            id="hero-video"
-            class="hero-media is-active"
-            src="assets/hero-movie.mp4"
-            poster="assets/madoka-underwater.jpg"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-          ></video>
-          <img
-            id="hero-still"
-            class="hero-media"
-            src="assets/madoka-underwater.jpg"
-            alt="樋口円香 水下日光浮花插画"
-          />
-          <div class="hero-sun-veil" aria-hidden="true"></div>
-          <div class="hero-bottom-fade" aria-hidden="true"></div>
-        </div>
-
-        <!-- 左下角轻盈液态玻璃标题卡：完全不遮挡人物主体 -->
-        <div class="hero-overlay">
-          <div class="hero-card reveal">
-            <div class="hero-eyebrow">
-              <span class="pulse-gem" aria-hidden="true"></span>
-              <span class="mono">283 PRODUCTION · noctchill · CHARACTER STUDY</span>
-            </div>
-
-            <p class="hero-kana">ひぐち　まどか</p>
-            <h1 class="hero-title">樋口円香</h1>
-            <p class="hero-en">HIGUCHI MADOKA</p>
-            <p class="hero-interpretation">一个并不向往成为偶像的人，<br class="hero-copy-break" />为什么选择继续站在舞台上？</p>
-
-            <div class="hero-meta-row">
-              <button type="button" class="color-pill" data-copy="#be1e3e" title="点击复制代表色">
-                <span class="color-sq" style="--c: #be1e3e"></span>
-                <span class="mono">#be1e3e</span>
-              </button>
-              <span class="meta-pill">10/27 · 蠍座</span>
-              <span class="meta-pill">CV 土屋 李央</span>
-            </div>
-
-            <div class="hero-cta-row">
-              <a href="#journey" class="btn btn-crimson">阅读人物故事 ↓</a>
-              <a href="#profile" class="btn btn-glass">初识円香</a>
-            </div>
+      <section id="hero" class="hero">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="hero-eyebrow"><span class="small-dot"></span> THE IDOLM@STER SHINY COLORS <span class="eyebrow-divider"></span> noctchill</p>
+            <p class="hero-kana" lang="ja">ひぐち まどか</p>
+            <h1 class="hero-title" lang="ja">樋口円香<span class="hero-name-en">Madoka Higuchi</span></h1>
+            <p class="hero-interpretation">并不向往偶像的人，<br>为什么选择继续站在舞台上？</p>
+            <p class="hero-description">她冷静、尖锐，也比外表更认真。从初遇制作人的怀疑，到独自面对歌唱与自我，本专题循着她的故事，重新认识这个人。</p>
+            <div class="hero-cta-row"><a class="btn btn-crimson" href="#journey">阅读人物故事 <span>↓</span></a><a class="btn btn-glass" href="#profile">了解她</a></div>
+            <dl class="hero-facts"><div><dt>AGE</dt><dd>17</dd></div><div><dt>BIRTHDAY</dt><dd>10.27</dd></div><div><dt>VOICE</dt><dd>土屋李央</dd></div></dl>
           </div>
-
-          <!-- 右下角影像控制胶囊 -->
-          <div class="hero-controls reveal" aria-label="首屏媒体控制">
-            <button type="button" class="ctrl-btn" id="hero-play-btn" title="暂停/播放背景影像">
-              <span id="hero-play-icon">❚❚</span>
-              <span id="hero-play-label">暂停</span>
-            </button>
-            <div class="ctrl-divider" aria-hidden="true"></div>
-            <button type="button" class="ctrl-btn" id="hero-mode-btn" title="切换动态影片与高清静画">
-              <span id="hero-mode-label">静画模式</span>
-            </button>
-            <div class="ctrl-divider" aria-hidden="true"></div>
-            <button
-              type="button"
-              class="ctrl-btn"
-              id="hero-sound-btn"
-              title="开启或关闭水下微光环境音"
-              aria-label="开启或关闭声音"
-              aria-pressed="false"
-            >
-              <span id="hero-sound-icon" aria-hidden="true">🔇</span>
-              <span id="hero-sound-label">静音</span>
-            </button>
-            <div class="ctrl-divider" aria-hidden="true"></div>
-            <button type="button" class="ctrl-btn" id="zen-toggle" title="隐藏文字，纯享全屏画面">
-              <span>纯享</span>
-            </button>
-          </div>
+          <figure class="hero-visual">
+            <span class="hero-visual-label">283 PRODUCTION <b>02</b></span><span class="hero-wordmark" aria-hidden="true">MADOKA</span>
+            <img src="assets/portraits/madoka-1.webp" alt="樋口円香官方角色立绘" width="600" height="944" fetchpriority="high">
+            <figcaption><span>HIGUCHI MADOKA<span class="hero-color">#BE1E3E</span></span><a href="https://shinycolors.idolmaster-official.jp/idol/noctchill/madoka/" target="_blank" rel="noopener noreferrer">OFFICIAL VISUAL ↗</a></figcaption>
+          </figure>
         </div>
+        <div class="container hero-bottom"><span>非官方人物专题 · FAN ARCHIVE</span><a href="#profile">向下探索 ↓</a></div>
       </section>
-
       <!-- ====================================================
            01 / PROFILE — 角色档案（1:1 对应素材字段）
            ==================================================== -->
@@ -203,7 +66,7 @@
               </div>
               <div class="portrait-stage">
                 <span class="portrait-watermark" aria-hidden="true">樋</span>
-                <img id="portrait-image" src="https://shinycolors.idolmaster-official.jp/assets/img/idol/noctchill/madoka/idol_main_1.png" loading="eager" decoding="async" alt="樋口円香官方立绘 01" />
+                <img id="portrait-image" src="assets/portraits/madoka-1.webp" loading="eager" decoding="async" alt="樋口円香官方立绘 01" />
                 <div id="portrait-status" class="portrait-status" hidden>官方立绘暂未加载</div>
               </div>
               <div class="portrait-switch" role="group" aria-label="官方立绘切换">
@@ -457,7 +320,7 @@
            ==================================================== -->
       <section class="section" id="dossier">
         <div class="container">
-          <div class="section-head reveal"><span class="section-index mono">04 / DOSSIER</span><h2 class="section-title">个人资料</h2><p class="section-desc">官方档案、印象色与视觉形象。基础信息只是一切故事的起点。</p></div>
+          <div class="section-head reveal"><span class="section-index mono">04 / DOSSIER</span><h2 class="section-title">个人资料</h2><p class="section-desc">官方档案、印象色与基础设定与角色印象色。</p></div>
           <div class="profile-layout">
             <!-- 左侧：高清主视觉画框 + 色谱摘要卡（平衡双栏高度） -->
             <div class="profile-left-col reveal">
@@ -500,11 +363,11 @@
                   </button>
                   <button type="button" class="mini-swatch" data-copy="#1396e6" style="--c: #1396e6">
                     <strong>#1396e6</strong>
-                    <span>日光水波</span>
+                    <span>主题辅色</span>
                   </button>
                   <button type="button" class="mini-swatch is-light" data-copy="#f0ab3c" style="--c: #f0ab3c">
                     <strong>#f0ab3c</strong>
-                    <span>浮花微光</span>
+                    <span>主题点缀</span>
                   </button>
                 </div>
                 <p class="palette-quote">
@@ -608,13 +471,13 @@
       </section>
 
       <!-- ====================================================
-           05 / DISCOGRAPHY — 水晶透明碟片播放器
+           05 / DISCOGRAPHY — 音乐作品与聆听入口
            ==================================================== -->
       <section class="section" id="music">
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index mono">05 / DISCOGRAPHY</span>
-            <h2 class="section-title">乐章与水晶碟片</h2>
+            <h2 class="section-title">音乐作品</h2>
             <p class="section-desc">
               从《夢見鳥》到 2026 年第二首个人曲《ダミーガール》——选择曲目后可前往正版平台聆听，也可播放自己设备上的音频文件。
             </p>
@@ -624,16 +487,8 @@
             <article class="glass-panel disc-card">
               <div class="disc-stage">
                 <div class="disc-sleeve">
-                  <img id="disc-cover" src="https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACA-15861.jpg" alt="COLORFUL FE@THERS -Stella- 官方专辑封面" width="204" height="204" />
+                  <img id="disc-cover" src="assets/covers/LACA-15861.jpg" alt="COLORFUL FE@THERS -Stella- 官方专辑封面" width="204" height="204" />
                   <div class="disc-cover-status" id="disc-cover-status" hidden>官方封面暂未加载</div>
-                  <div class="disc-gloss" aria-hidden="true"></div>
-                </div>
-                <div class="crystal-disc" id="crystal-disc" aria-hidden="true">
-                  <div class="disc-rings"></div>
-                  <div class="disc-core">
-                    <span class="mono">noctchill</span>
-                    <i></i>
-                  </div>
                 </div>
               </div>
 
@@ -658,16 +513,7 @@
                   <audio id="local-audio" controls preload="metadata" aria-label="本地音频播放器"></audio>
                   <button type="button" class="copy-ghost mono" id="local-audio-clear">清除音频</button>
                 </div>
-                <div class="disc-actions">
-                  <button type="button" class="btn btn-glass btn-sm" id="disc-play-btn" aria-pressed="false">
-                    <span id="disc-play-icon">▶</span>
-                    <span id="disc-play-label">水波音景</span>
-                  </button>
-                  <div class="water-eq" id="water-eq" aria-hidden="true">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                </div>
-                <p class="tiny-note">封面取自 Lantis 官方发行页。正版链接在新窗口打开对应音乐服务（存在地区或会员限制）；本地音频不上传。水波音景是独立背景音效，并非官方原曲。</p>
+                <p class="tiny-note">封面取自 Lantis 官方发行页。正版链接在新窗口打开对应音乐服务（存在地区或会员限制）；本地音频不上传。本站不存放或模拟官方歌曲。</p>
               </div>
             </article>
 
@@ -752,85 +598,6 @@
         </div>
       </section>
 
-      <!-- ====================================================
-           08 / MONOLOGUE — 语录与「ミスター」词典
-           ==================================================== -->
-      <section class="section" id="quotes">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index mono">08 / MONOLOGUE</span>
-            <h2 class="section-title">番外 · 台词选读与「ミスター」</h2>
-            <p class="section-desc">
-              仅收录人物档案中有出处的短句节选。中文为本站译意，详细语境见人物成长线；未逐话核对游戏脚本。
-            </p>
-          </div>
-
-          <div class="quote-toolbar reveal">
-            <div class="pill-group" role="tablist" aria-label="台词分类">
-              <button type="button" class="seg-pill is-active" data-qfilter="all" role="tab" aria-selected="true">全部</button>
-              <button type="button" class="seg-pill" data-qfilter="producer" role="tab" aria-selected="false">偶像身份</button>
-              <button type="button" class="seg-pill" data-qfilter="solitude" role="tab" aria-selected="false">内心</button>
-              <button type="button" class="seg-pill" data-qfilter="stance" role="tab" aria-selected="false">自我表达</button>
-            </div>
-            <button type="button" class="btn btn-glass btn-sm" id="random-quote-btn">随机一句 ↻</button>
-          </div>
-
-          <article class="glass-panel quote-stage reveal" aria-live="polite">
-            <span class="quote-glyph" aria-hidden="true">“</span>
-            <div class="quote-inner" id="quote-inner">
-              <p class="quote-src mono" id="quote-src">—</p>
-              <blockquote class="quote-jp" id="quote-jp"></blockquote>
-              <p class="quote-zh" id="quote-zh"></p><p class="quote-context" id="quote-context"></p><a class="quote-context-link" id="quote-context-link" href="#journey">阅读对应人物篇章 ↗</a>
-            </div>
-            <div class="quote-foot">
-              <div class="quote-nav">
-                <button type="button" class="icon-circle" id="prev-quote" aria-label="上一句">←</button>
-                <span class="mono quote-count" id="quote-count">01 / 04</span>
-                <button type="button" class="icon-circle" id="next-quote" aria-label="下一句">→</button>
-              </div>
-              <button type="button" class="copy-ghost mono" id="copy-quote-btn">复制台词</button>
-            </div>
-          </article>
-
-          <div class="glass-panel mr-box reveal">
-            <div class="mr-head">
-              <span class="mono profile-kicker">THE "MR." LEXICON</span>
-              <span class="mr-sub">参考人物档案，点击或悬停称号查看语境</span>
-            </div>
-            <div class="mr-list" id="mr-list"></div>
-            <p class="mr-desc" id="mr-desc"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           09 / P-DESK TERMINAL — 「ミスター」互动窗口
-           ==================================================== -->
-      <section class="section" id="terminal">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index mono">09 / P-DESK</span>
-            <h2 class="section-title">「ミスター」互动终端</h2>
-            <p class="section-desc">
-              非官方情景模拟 · 选择一个预设的制作人提案，看看会得到什么回应；本模块为固定脚本，不是官方语音或 AI 自由对话。
-            </p>
-          </div>
-
-          <div class="glass-panel terminal-card reveal">
-            <div class="term-top">
-              <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span class="mono term-path">noctchill://higuchi_madoka/memo.log</span>
-              <span class="mono term-temp" id="term-temp">水温 24°C · 常规距离</span>
-            </div>
-
-            <div class="term-prompts" id="term-prompts"></div>
-
-            <div class="term-log" id="term-log" aria-live="polite">
-              <p class="log-sys"><span class="mono">[SYSTEM]</span> 请选择上方的一项提案。</p>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- 页脚 -->
@@ -846,7 +613,7 @@
             BANDAI NAMCO Entertainment Inc. / 『アイドルマスター シャイニーカラーズ』官方。
           </p>
         </div>
-        <nav class="footer-extras" aria-label="补充内容"><a href="#gallery">画廊</a><a href="#quotes">语录</a><a href="#terminal">制作人终端</a><a href="#hero" class="btn btn-glass btn-sm mono">↑ TOP</a></nav>
+        <nav class="footer-extras" aria-label="补充内容"><a href="#gallery">画廊</a><a href="#hero" class="btn btn-glass btn-sm mono">↑ TOP</a></nav>
       </div>
     </footer>
 
@@ -899,6 +666,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="cards-data.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261227-editorial"></script>
   </body>
 </html>
