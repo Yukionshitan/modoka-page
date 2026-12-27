@@ -311,15 +311,14 @@ body[data-theme=night] .read { background: #b71c3f; }
     transition: transform .45s var(--ease);
   }
   .main-nav a:is(:hover, .is-active):before { transform-origin: 0 50%; transform: scaleX(1); }
-  .section-head.is-visible, .reveal.is-visible, .chapter-title.is-visible, .mobile-menu:not([hidden]) {
+  .reveal.is-visible:not(.section-head), .mobile-menu:not([hidden]) {
     animation: soft-in .69s var(--ease) backwards;
   }
   .chapter-quote.is-visible blockquote { animation: ink-in 1s var(--ease) backwards; }
   .chapter-quote.is-visible figcaption { animation: soft-in .78s .15s var(--ease) backwards; }
-  .story-spoiler[open] .chapter-detail, .story-glossary[open] dl, .modal-mask:not([hidden]) .modal-box {
+  .story-spoiler[open] .chapter-detail, .story-glossary[open] dl {
     animation: soft-in .46s var(--ease) backwards;
   }
-  #portrait-image:not([hidden]), .disc-sleeve img { animation: ink-in .5s var(--ease) backwards; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   ::view-transition-old(root) { z-index: 1; }
   ::view-transition-new(root) { z-index: 2; animation: daybreak .73s cubic-bezier(.55, .07, .22, 1) both; }

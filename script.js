@@ -250,7 +250,7 @@ document.addEventListener("click", (e) => {
 });
 
 // Distant links can cross dozens of screens. Keep native history and focus,
-// but replace the long scroll with a brief fade into the destination.
+// but cut directly to the destination behind a moving title.
 document.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
       event.altKey || event.shiftKey || reducedMotion.matches) return;
@@ -261,7 +261,7 @@ document.addEventListener("click", (event) => {
   root.style.scrollBehavior = "auto";
   requestAnimationFrame(() => {
     root.style.removeProperty("scroll-behavior");
-    target.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
+    window.MadokaMotion?.cut(target);
   });
 });
 
@@ -279,23 +279,11 @@ const navObs = new IntersectionObserver(
 );
 [document.getElementById("hero"), ...navLinks.map(a => document.querySelector(a.getAttribute("href")))].filter(Boolean).forEach(section => navObs.observe(section));
 
-const revealObs = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("is-visible");
-        revealObs.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-document.querySelectorAll(".reveal, .chapter-title, .chapter-quote, .chapter-still, .section-head").forEach((el) => revealObs.observe(el));
-
 // ---------- 主视觉 3D 轻微视差 ----------
 const tiltCard = document.querySelector(".tilt-card");
-if (tiltCard && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (tiltCard) {
   tiltCard.addEventListener("pointermove", (e) => {
+    if (reducedMotion.matches || e.pointerType !== "mouse") return;
     const r = tiltCard.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
@@ -345,6 +333,7 @@ function showPortrait(index) {
     portraitStatus.hidden = true;
     return;
   }
+  window.MadokaMotion?.holdPortrait(portraitImage);
   portraitImage.hidden = true;
   portraitStatus.hidden = false;
   portraitStatus.textContent = "官方立绘加载中…";
@@ -355,8 +344,10 @@ portraitImage.addEventListener("load", () => {
   if (!portraitImage.getAttribute("src").endsWith(`madoka-${activePortrait}.webp`) || !portraitImage.naturalWidth) return;
   portraitImage.hidden = false;
   portraitStatus.hidden = true;
+  window.MadokaMotion?.showPortrait(activePortrait);
 });
 portraitImage.addEventListener("error", () => {
+  window.MadokaMotion?.clearPortrait();
   portraitImage.hidden = true;
   portraitStatus.hidden = false;
   portraitStatus.textContent = "官方立绘暂未加载，请查看官方角色页";
@@ -436,7 +427,7 @@ lightbox.addEventListener("click", (e) => {
 
 // ---------- noctchill 星图 ----------
 const orbNodes = document.querySelectorAll(".orb-node");
-const orbLines = document.querySelectorAll(".orb-lines line");
+const orbLines = document.querySelectorAll(".orb-lines [data-pair]");
 
 function pickMember(key) {
   const m = MEMBERS[key];
@@ -464,7 +455,7 @@ orbNodes.forEach((n) =>
   n.addEventListener("click", () => {
     const key = n.dataset.member;
     pickMember(key);
-    revealChange(document.querySelector(".m-note-box"));
+    window.MadokaMotion?.connect(n, MEMBERS[key].hex);
   })
 );
 pickMember("madoka");
@@ -543,6 +534,7 @@ function selectTrack(idx) {
     document.getElementById(id).textContent = value;
   }
   updateDiscCover(t);
+  window.MadokaMotion?.tune(idx);
   trackStack.querySelectorAll(".track-btn").forEach((el,i) => {
     el.classList.toggle("is-active",i===idx);
     el.setAttribute("aria-pressed",String(i===idx));
@@ -561,13 +553,6 @@ TRACKS.forEach((t,i) => {
     if (trackIdx === i) return;
     selectTrack(i);
     revealChange(info);
-    revealChange(discCover);
-    if (!reducedMotion.matches) {
-      document.querySelector(".record").animate(
-        [{ translate: "0" }, { translate: "44%" }],
-        { duration: 780, easing: "cubic-bezier(.2,.72,.18,1)" }
-      );
-    }
   });
   trackStack.appendChild(b);
 });
@@ -694,8 +679,8 @@ function openModal(card, collection = visibleCards) {
   cardModal.hidden = false;
   syncBodyLock();
   renderCardDetail();
+  window.MadokaMotion?.enlarge(modalTrigger);
   document.getElementById("md-close").focus({ preventScroll: true });
-
 }
 
 function renderCardDetail() {
@@ -729,6 +714,7 @@ function stepCardDetail(offset) {
   if (modalCards.length < 2) return;
   modalIndex = (modalIndex + offset + modalCards.length) % modalCards.length;
   renderCardDetail();
+  window.MadokaMotion?.flip(offset);
 }
 
 function closeModal() {
@@ -772,7 +758,6 @@ function renderArchive() {
   const nodes = visibleCards.map((card, index) => {
     const item = document.createElement("article");
     item.className = `arch-card arch-${card.rarity.split("_")[1].toLowerCase()}`;
-    item.style.setProperty("--card-delay", `${Math.min(index, 9) * 28}ms`);
     item.dataset.cardId = card.id;
     const open = document.createElement("button");
     open.className = "arch-open";
@@ -808,14 +793,14 @@ function renderArchive() {
     body.append(title, meta);
     open.append(visual, body);
     open.addEventListener("click", () => openModal(card));
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (matchMedia("(any-hover: hover)").matches) {
       item.addEventListener("pointermove", event => {
-        if (event.pointerType !== "mouse") return;
+        if (reducedMotion.matches || event.pointerType !== "mouse") return;
         const rect = item.getBoundingClientRect();
         const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
         const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-        item.style.setProperty("--tilt-x", `${(0.5 - y) * 5}deg`);
-        item.style.setProperty("--tilt-y", `${(x - 0.5) * 6}deg`);
+        item.style.setProperty("--tilt-x", `${(0.5 - y) * 12}deg`);
+        item.style.setProperty("--tilt-y", `${(x - 0.5) * 14}deg`);
         item.style.setProperty("--glint-x", `${x * 100}%`);
         item.style.setProperty("--glint-y", `${y * 100}%`);
       }, { passive: true });
@@ -833,6 +818,7 @@ function renderArchive() {
     return item;
   });
   archiveGrid.replaceChildren(...nodes);
+  window.MadokaMotion?.watchCards(nodes);
 }
 
 const archiveTabs = [...document.querySelectorAll("[data-cfilter]")];

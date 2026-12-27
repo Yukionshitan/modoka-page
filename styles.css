@@ -161,7 +161,6 @@ p { overflow-wrap: break-word; }
   background: linear-gradient(140deg, var(--accent-soft), var(--surface));
   border-radius: 18px;
 }
-.portrait-watermark { position: absolute; font: 700 10rem var(--serif); color: var(--accent); opacity: .07; }
 .portrait-stage img { position: relative; height: 100%; width: 100%; object-fit: contain; }
 .portrait-status { position: absolute; text-align: center; padding: 14px; font-size: .8rem; color: var(--muted); }
 .portrait-switch { display: flex; gap: 6px; }
@@ -543,8 +542,6 @@ p { overflow-wrap: break-word; }
   border-radius: 18px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  animation: enter .25s ease-out both;
-  animation-delay: var(--card-delay, 0ms);
   transform: perspective(850px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform .17s, border-color .2s;
 }
@@ -687,11 +684,6 @@ p { overflow-wrap: break-word; }
   text-align: center;
 }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
-
-@keyframes enter {
-  from { opacity: .65; translate: 0 5px; }
-  to { opacity: 1; translate: 0 0; }
-}
 
 @media (max-width:950px) {
   .main-nav { display: none; }
@@ -1044,15 +1036,6 @@ p { overflow-wrap: break-word; }
 .chapter-still .chapter-quote { padding: 0; margin: 18px 0 0; border: 0; }
 .chapter-still .chapter-quote blockquote { margin: 0; font-size: clamp(18px, 1.5vw, 23px); }
 .chapter-still .chapter-quote figcaption { margin: 4px 0 0 9px; }
-
-@media (prefers-reduced-motion:no-preference) {
-  .chapter-still.is-visible img { animation: develop .95s var(--ease) backwards; }
-
-  @keyframes develop {
-    from { opacity: .3; clip-path: inset(32% 0 32%); }
-    to { opacity: 1; clip-path: inset(0); }
-  }
-}
 
 @media (max-width:850px) {
   .chapter-still { margin: 26px 0 16px; }
