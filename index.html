@@ -28,15 +28,15 @@
       <div class="header-pill">
         <a href="#hero" class="brand" aria-label="返回顶部">
           <span class="brand-swatch" aria-hidden="true"></span>
-          <span class="mono brand-text">noctchill</span>
+          <span class="mono brand-text">MADOKA</span>
           <span class="mono brand-hex">#be1e3e</span>
         </a>
 
         <nav class="main-nav" aria-label="主导航">
-          <a href="#profile">档案</a>
-          <a href="#gallery">映像</a>
+          <a href="#profile">认识円香</a>
+          <a href="#unit">人物关系</a>
+          <a href="#gallery">画廊</a>
           <a href="#quotes">语录</a>
-          <a href="#unit">星图</a>
           <a href="#music">乐章</a>
           <a href="#archive">图鉴</a>
           <a href="#terminal">终端</a>
@@ -58,7 +58,7 @@
             type="button"
             class="tool-chip"
             id="sound-toggle"
-            title="开启或关闭水下微光音效与环境音（原短片无配乐）"
+            title="开启或关闭水下微光音效与环境音"
             aria-label="开启或关闭声音"
             aria-pressed="false"
           >
@@ -80,10 +80,10 @@
       </div>
 
       <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#profile">01 · 档案 / PROFILE</a>
-        <a href="#gallery">02 · 映像 / FILM &amp; STILLS</a>
-        <a href="#quotes">03 · 语录 / MONOLOGUE</a>
-        <a href="#unit">04 · 星图 / NOCTCHILL</a>
+        <a href="#profile">01 · 认识円香 / PROFILE</a>
+        <a href="#unit">02 · 人物关系 / NOCTCHILL</a>
+        <a href="#gallery">03 · 画廊 / GALLERY</a>
+        <a href="#quotes">04 · 语录 / MONOLOGUE</a>
         <a href="#music">05 · 乐章 / DISCOGRAPHY</a>
         <a href="#archive">06 · 图鉴 / CARD ARCHIVE</a>
         <a href="#terminal">07 · 终端 / P-DESK</a>
@@ -127,7 +127,7 @@
           <div class="hero-card reveal">
             <div class="hero-eyebrow">
               <span class="pulse-gem" aria-hidden="true"></span>
-              <span class="mono">283 PRODUCTION · noctchill</span>
+              <span class="mono">283 PRODUCTION · noctchill · FAN PAGE</span>
             </div>
 
             <p class="hero-kana">ひぐち　まどか</p>
@@ -144,8 +144,8 @@
             </div>
 
             <div class="hero-cta-row">
-              <a href="#profile" class="btn btn-crimson">查看档案</a>
-              <a href="#gallery" class="btn btn-glass">映像赏析</a>
+              <a href="#profile" class="btn btn-crimson">认识円香</a>
+              <a href="#archive" class="btn btn-glass">卡片图鉴</a>
             </div>
           </div>
 
@@ -164,7 +164,7 @@
               type="button"
               class="ctrl-btn"
               id="hero-sound-btn"
-              title="开启或关闭水下微光环境音（原短片音轨为静音）"
+              title="开启或关闭水下微光环境音"
               aria-label="开启或关闭声音"
               aria-pressed="false"
             >
@@ -186,10 +186,47 @@
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index mono">01 / PROFILE</span>
-            <h2 class="section-title">角色档案</h2>
+            <h2 class="section-title">她是谁？</h2>
             <p class="section-desc">
-              以你提供的官方档案表为基准重新排印，搭配日光水面插画与清透毛玻璃材质呈现。
+              《偶像大师 闪耀色彩》中的樋口円香。从她的性格、选择和羁绊开始认识她。
             </p>
+          </div>
+
+          <!-- 官方人物介绍与立绘，人物资料与粉丝解读分开呈现 -->
+          <div class="profile-editorial reveal" id="about-madoka">
+            <article class="glass-panel portrait-card">
+              <div class="portrait-header">
+                <span class="mono profile-kicker">OFFICIAL VISUAL</span>
+                <a href="https://shinycolors.idolmaster-official.jp/idol/noctchill/madoka/" target="_blank" rel="noopener noreferrer">官方角色页 ↗</a>
+              </div>
+              <div class="portrait-stage">
+                <span class="portrait-watermark" aria-hidden="true">樋</span>
+                <img id="portrait-image" src="https://shinycolors.idolmaster-official.jp/assets/img/idol/noctchill/madoka/idol_main_1.png" loading="eager" decoding="async" alt="樋口円香官方立绘 01" />
+                <div id="portrait-status" class="portrait-status" hidden>官方立绘暂未加载</div>
+              </div>
+              <div class="portrait-switch" role="group" aria-label="官方立绘切换">
+                <button class="is-active" data-portrait="1" type="button" aria-pressed="true">造型 01</button>
+                <button data-portrait="2" type="button" aria-pressed="false">造型 02</button>
+                <button data-portrait="3" type="button" aria-pressed="false">造型 03</button>
+              </div>
+              <p class="portrait-caption mono">MADOKA HIGUCHI · OFFICIAL ARTWORK</p>
+            </article>
+
+            <article class="glass-panel character-story">
+              <span class="mono profile-kicker">ABOUT MADOKA</span>
+              <h3>冷静之外，仍然认真。</h3>
+              <p class="story-lead">17 岁的高中二年级生，隶属于 283 PRODUCTION 的 noctchill。清冷的眼神、泪痣和带着讽刺意味的言辞，是她令人印象深刻的特征。</p>
+              <div class="story-cards">
+                <div class="story-fact"><span class="mono">01 / BEGINNING</span><h4>成为偶像的理由</h4><p>浅仓透先一步踏入偶像界。円香担心好友轻信陌生人，主动了解事务所，随后也成为了偶像。</p></div>
+                <div class="story-fact"><span class="mono">02 / CHARACTER</span><h4>对评价保持距离</h4><p>她不喜欢被他人随意衡量，无论评价是褒是贬；面对制作人的热情，往往用克制与讽刺回应。</p></div>
+                <div class="story-fact"><span class="mono">03 / CONTRAST</span><h4>不轻易示人的努力</h4><p>剧情中，她做事踏实可靠，也曾私下借用练习室继续训练。态度上的疏离与对工作的认真形成了反差。</p></div>
+              </div>
+              <div class="story-aside">
+                <span class="mono">粉丝百科整理 · 小细节</span>
+                <div class="story-chips"><span>怕虫子</span><span>有熬夜习惯</span><span>房间摆有干花</span></div>
+              </div>
+              <p class="story-sources">角色设定：<a href="https://shinycolors.idolmaster-official.jp/idol/noctchill/madoka/" target="_blank" rel="noopener noreferrer">游戏官方 ↗</a> · <a href="https://shinycolors-anime2nd.idolmaster-official.jp/character/madoka/" target="_blank" rel="noopener noreferrer">动画官方 ↗</a>；剧情细节参考 <a href="https://moegirl.icu/%E6%A8%8B%E5%8F%A3%E5%9C%86%E9%A6%99" target="_blank" rel="noopener noreferrer">萌娘百科条目镜像 ↗</a>，本站重新整理，非官方剧情原文。</p>
+            </article>
           </div>
 
           <div class="profile-layout">
@@ -338,155 +375,27 @@
               </div>
             </article>
           </div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           02 / FILM & STILLS — 专属视频播放器 & 关键帧画廊
-           ==================================================== -->
-      <section class="section" id="gallery">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index mono">02 / FILM &amp; STILLS</span>
-            <h2 class="section-title">映像赏析与画廊</h2>
-            <p class="section-desc">
-              完整收录 <code>1050210010.mp4</code> 动画短片（17.17s），支持慢镜赏析、节点跳转与高清截帧大图预览（原始短片音轨为静音，点击声音按钮可开启水下微光环境音）。
-            </p>
-          </div>
-
-          <div class="cinema-shell glass-panel reveal" id="cinema-shell">
-            <div class="cinema-screen">
-              <video
-                id="cinema-video"
-                src="assets/hero-movie.mp4"
-                poster="assets/madoka-underwater.jpg"
-                loop
-                muted
-                playsinline
-                preload="metadata"
-              ></video>
-              <button
-                type="button"
-                class="cinema-big-play"
-                id="cinema-big-play"
-                aria-label="播放影片"
-              >
-                <span>▶</span>
-              </button>
+          <article class="glass-panel fan-guide reveal">
+            <div class="fan-guide-title"><span class="mono profile-kicker">FIRST STEPS</span><h3>第一次认识円香，从这里开始</h3><p>粉丝向无剧透阅读路线，不包含剧情全文。</p></div>
+            <div class="fan-guide-grid">
+              <div><span class="mono">01 · W.I.N.G.</span><strong>初见円香</strong><p>从个人培育剧情了解她与制作人的最初关系。</p></div>
+              <div><span class="mono">02 · NOCTCHILL</span><strong>天塵</strong><p>通过组合剧情了解四人的相处与成长。</p></div>
+              <div><span class="mono">03 · DISCOGRAPHY</span><strong>夢見鳥</strong><p>回到音乐，感受她作为偶像的另一面。</p><a href="#music">前往乐章 ↗</a></div>
+              <div><span class="mono">04 · CARD ARCHIVE</span><strong>从カラカラカラ到现在</strong><p>沿着完整卡片图鉴，回顾各阶段的视觉与履历。</p><a href="#archive">查看图鉴 ↗</a></div>
             </div>
-
-            <div class="cinema-bar">
-              <button type="button" class="icon-circle" id="cinema-play-btn" aria-label="播放或暂停">▶</button>
-
-              <div class="scrubber-wrap">
-                <input
-                  type="range"
-                  id="cinema-seek"
-                  min="0"
-                  max="17.17"
-                  step="0.05"
-                  value="0"
-                  aria-label="影片进度条"
-                />
-                <span class="mono time-readout" id="cinema-time">00:00 / 00:17</span>
-              </div>
-
-              <button
-                type="button"
-                class="icon-circle"
-                id="cinema-mute-btn"
-                aria-label="开启或关闭声音"
-                aria-pressed="false"
-                title="开启或关闭声音（原短片为静音轨，开启后伴随水下微光环境音）"
-              >🔇</button>
-              <button type="button" class="speed-pill mono" id="cinema-speed-btn" title="切换播放速度">1.0×</button>
-              <button type="button" class="icon-circle" id="cinema-full-btn" aria-label="全屏观看" title="全屏">⛶</button>
-            </div>
-
-            <div class="chapter-strip" aria-label="关键帧节点跳转">
-              <button type="button" class="chapter-btn is-active" data-seek="0.8">
-                <span class="mono">00:00.8</span>
-                <strong>水面波光</strong>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="5.6">
-                <span class="mono">00:05.6</span>
-                <strong>抬手蔽光</strong>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="12.5">
-                <span class="mono">00:12.5</span>
-                <strong>浮花凝眸</strong>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="14.5">
-                <span class="mono">00:14.5</span>
-                <strong>伸手直视</strong>
-              </button>
-            </div>
-          </div>
-
-          <!-- 5 张高清静画 / 视频精选截帧画廊 -->
-          <div class="stills-grid reveal" id="stills-grid"></div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           03 / MONOLOGUE — 语录与「ミスター」词典
-           ==================================================== -->
-      <section class="section" id="quotes">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index mono">03 / MONOLOGUE</span>
-            <h2 class="section-title">名台词与「ミスター」词典</h2>
-            <p class="section-desc">
-              阳光越明亮，她的语气越冷静克制——越是不肯说出口的话，越像沉在水底的光。
-            </p>
-          </div>
-
-          <div class="quote-toolbar reveal">
-            <div class="pill-group" role="tablist" aria-label="台词分类">
-              <button type="button" class="seg-pill is-active" data-qfilter="all" role="tab" aria-selected="true">全部</button>
-              <button type="button" class="seg-pill" data-qfilter="producer" role="tab" aria-selected="false">対プロデューサー</button>
-              <button type="button" class="seg-pill" data-qfilter="solitude" role="tab" aria-selected="false">独白</button>
-              <button type="button" class="seg-pill" data-qfilter="stance" role="tab" aria-selected="false">态度</button>
-            </div>
-            <button type="button" class="btn btn-glass btn-sm" id="random-quote-btn">随机一句 ↻</button>
-          </div>
-
-          <article class="glass-panel quote-stage reveal" aria-live="polite">
-            <span class="quote-glyph" aria-hidden="true">“</span>
-            <div class="quote-inner" id="quote-inner">
-              <p class="quote-src mono" id="quote-src">—</p>
-              <blockquote class="quote-jp" id="quote-jp"></blockquote>
-              <p class="quote-zh" id="quote-zh"></p>
-            </div>
-            <div class="quote-foot">
-              <div class="quote-nav">
-                <button type="button" class="icon-circle" id="prev-quote" aria-label="上一句">←</button>
-                <span class="mono quote-count" id="quote-count">01 / 06</span>
-                <button type="button" class="icon-circle" id="next-quote" aria-label="下一句">→</button>
-              </div>
-              <button type="button" class="copy-ghost mono" id="copy-quote-btn">复制台词</button>
-            </div>
+            <p class="story-sources">推荐顺序为本站粉丝向整理；游戏资料、卡片与剧情索引（粉丝数据库）：<a href="https://shinycolors.moe/idolinfo?idolid=21" target="_blank" rel="noopener noreferrer">ShinyColorsDB ↗</a></p>
           </article>
-
-          <div class="glass-panel mr-box reveal">
-            <div class="mr-head">
-              <span class="mono profile-kicker">THE "MR." LEXICON</span>
-              <span class="mr-sub">点击或悬停称号查看语境</span>
-            </div>
-            <div class="mr-list" id="mr-list"></div>
-            <p class="mr-desc" id="mr-desc"></p>
-          </div>
         </div>
       </section>
 
       <!-- ====================================================
-           04 / NOCTCHILL — 幼馴染星座
+           02 / NOCTCHILL — 幼馴染星座
            ==================================================== -->
       <section class="section" id="unit">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">04 / NOCTCHILL</span>
-            <h2 class="section-title">幼馴染の星图</h2>
+            <span class="section-index mono">02 / NOCTCHILL</span>
+            <h2 class="section-title">她与 noctchill 的关系</h2>
             <p class="section-desc">
               「さよなら、透明だった僕たち」——四个从小一起长大的孩子，像四束折射在水底的不同颜色的光。
             </p>
@@ -558,6 +467,75 @@
       </section>
 
       <!-- ====================================================
+           03 / GALLERY — 高清静画
+           ==================================================== -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-index mono">03 / GALLERY</span>
+            <h2 class="section-title">高清插画画廊</h2>
+            <p class="section-desc">
+              水下主视觉与四张精选静画，点击图片进入全屏式大图浏览。
+            </p>
+          </div>
+
+          <!-- 5 张高清静画 -->
+          <div class="stills-grid reveal" id="stills-grid"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           04 / MONOLOGUE — 语录与「ミスター」词典
+           ==================================================== -->
+      <section class="section" id="quotes">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-index mono">04 / MONOLOGUE</span>
+            <h2 class="section-title">名台词与「ミスター」词典</h2>
+            <p class="section-desc">
+              本站收录的台词选读、语境与译写，尚未逐句核对官方文本；非官方翻译，剧情以游戏为准。
+            </p>
+          </div>
+
+          <div class="quote-toolbar reveal">
+            <div class="pill-group" role="tablist" aria-label="台词分类">
+              <button type="button" class="seg-pill is-active" data-qfilter="all" role="tab" aria-selected="true">全部</button>
+              <button type="button" class="seg-pill" data-qfilter="producer" role="tab" aria-selected="false">対プロデューサー</button>
+              <button type="button" class="seg-pill" data-qfilter="solitude" role="tab" aria-selected="false">独白</button>
+              <button type="button" class="seg-pill" data-qfilter="stance" role="tab" aria-selected="false">态度</button>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" id="random-quote-btn">随机一句 ↻</button>
+          </div>
+
+          <article class="glass-panel quote-stage reveal" aria-live="polite">
+            <span class="quote-glyph" aria-hidden="true">“</span>
+            <div class="quote-inner" id="quote-inner">
+              <p class="quote-src mono" id="quote-src">—</p>
+              <blockquote class="quote-jp" id="quote-jp"></blockquote>
+              <p class="quote-zh" id="quote-zh"></p>
+            </div>
+            <div class="quote-foot">
+              <div class="quote-nav">
+                <button type="button" class="icon-circle" id="prev-quote" aria-label="上一句">←</button>
+                <span class="mono quote-count" id="quote-count">01 / 06</span>
+                <button type="button" class="icon-circle" id="next-quote" aria-label="下一句">→</button>
+              </div>
+              <button type="button" class="copy-ghost mono" id="copy-quote-btn">复制台词</button>
+            </div>
+          </article>
+
+          <div class="glass-panel mr-box reveal">
+            <div class="mr-head">
+              <span class="mono profile-kicker">THE "MR." LEXICON</span>
+              <span class="mr-sub">点击或悬停称号查看语境</span>
+            </div>
+            <div class="mr-list" id="mr-list"></div>
+            <p class="mr-desc" id="mr-desc"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
            05 / DISCOGRAPHY — 水晶透明碟片播放器
            ==================================================== -->
       <section class="section" id="music">
@@ -574,7 +552,8 @@
             <article class="glass-panel disc-card">
               <div class="disc-stage">
                 <div class="disc-sleeve">
-                  <img id="disc-cover" src="assets/madoka-underwater.jpg" alt="当前曲目封面视觉" />
+                  <img id="disc-cover" src="https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACA-15861.jpg" alt="COLORFUL FE@THERS -Stella- 官方专辑封面" width="204" height="204" />
+                  <div class="disc-cover-status" id="disc-cover-status" hidden>官方封面暂未加载</div>
                   <div class="disc-gloss" aria-hidden="true"></div>
                 </div>
                 <div class="crystal-disc" id="crystal-disc" aria-hidden="true">
@@ -593,6 +572,7 @@
                 </div>
                 <h3 class="np-title" id="np-title">夢見鳥</h3>
                 <p class="np-album" id="np-album"></p>
+                <a class="np-cover-source" id="np-cover-source" href="https://shinycolors.lantis.jp/releaseinfo/laca-15861/" target="_blank" rel="noopener noreferrer">Lantis 官方发行信息 ↗</a>
                 <p class="np-credits" id="np-credits"></p>
                 <p class="np-note" id="np-note"></p>
 
@@ -615,7 +595,7 @@
                     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                   </div>
                 </div>
-                <p class="tiny-note">正版链接在新窗口打开对应音乐服务（存在地区或会员限制）；本地音频只在当前设备播放，不会上传。水波音景是独立背景音效，并非官方原曲。</p>
+                <p class="tiny-note">封面取自 Lantis 官方发行页。正版链接在新窗口打开对应音乐服务（存在地区或会员限制）；本地音频不上传。水波音景是独立背景音效，并非官方原曲。</p>
               </div>
             </article>
 
@@ -691,7 +671,7 @@
             <span class="section-index mono">07 / P-DESK</span>
             <h2 class="section-title">「ミスター」互动终端</h2>
             <p class="section-desc">
-              选一个制作人日常提案，看看今天会被授予什么称号。
+              非官方情景模拟 · 选择一个预设的制作人提案，看看会得到什么回应；本模块为固定脚本，不是官方语音或 AI 自由对话。
             </p>
           </div>
 

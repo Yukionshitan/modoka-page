@@ -11,22 +11,22 @@ const STILLS = [
   {
     src: "assets/frame-caustics.jpg",
     title: "水面波光与浮花",
-    meta: "1050210010.mp4 · 00:00.8",
+    meta: "精选静画 · 01",
   },
   {
     src: "assets/frame-wink.jpg",
     title: "抬手蔽光・微睁",
-    meta: "1050210010.mp4 · 00:05.6",
+    meta: "精选静画 · 02",
   },
   {
     src: "assets/frame-close.jpg",
     title: "浮花凝眸",
-    meta: "1050210010.mp4 · 00:12.5",
+    meta: "精选静画 · 03",
   },
   {
     src: "assets/frame-gaze.jpg",
     title: "伸手直视",
-    meta: "1050210010.mp4 · 00:14.5",
+    meta: "精选静画 · 04",
   },
 ];
 
@@ -83,8 +83,8 @@ const MEMBERS = {
     hex: "#50d0d0",
     jp: "浅倉 透",
     en: "ASAKURA TORU · CV: 和久井 優",
-    desc: "仿佛能透过日光与空气的透明存在。住在円香隔壁，说话跳跃随性，却天然吸引着所有人的目光。",
-    rel: "离円香最近、也最让她放心不下的人。嘴上嫌麻烦，行动上却始终记挂着透的脚步。",
+    desc: "四人组合 noctchill 的成员之一，性格随性，与円香从小相识。",
+    rel: "两人既是青梅竹马也是邻居。円香最初因担心透而接触偶像事务所，平日也常为她的小状况善后。",
     note: 587.33,
   },
   madoka: {
@@ -102,7 +102,7 @@ const MEMBERS = {
     jp: "福丸 小糸",
     en: "FUKUMARU KOITO · CV: 田嶌 紗蘭",
     desc: "认真努力又爱逞强的青梅竹马。即使担心自己跟不上大家的节奏，也一直踮起脚尖向前跑。",
-    rel: "对容易焦虑的小糸会直言提醒，却也会悄悄留意她的不安与努力。",
+    rel: "幼时便相识，两人在高中再次成为同伴。圆香会关心小糸，也会肯定她为目标付出的努力。",
     note: 659.25,
   },
   hinana: {
@@ -111,7 +111,7 @@ const MEMBERS = {
     jp: "市川 雛菜",
     en: "ICHIKAWA HINANA · CV: 岡咲 美保",
     desc: "把「幸せな自分」放在首位的自由派。看似飘忽随意，其实非常通透，总能以最轻盈的方式选择自己。",
-    rel: "面对游刃有余的雏菜，円香常常在心里微微叹气，却也认可她那份清醒。",
+    rel: "自小学起就相识，雏菜与円香有自己独特的相处节奏；她们经常互相吐槽，也是亲近的幼时玩伴。",
     note: 783.99,
   },
 };
@@ -126,7 +126,8 @@ const TRACKS = [
     date: "2021.01.20",
     credits: "作詞：秋浦智裕 (onetrap) / 作曲：家原正樹・Jam9 / 編曲：家原正樹",
     note: "像浮在日光水面上的玻璃蝶，澄澈易碎，映照出樋口円香细腻摇曳的内心。",
-    cover: "assets/frame-caustics.jpg",
+    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACA-15861.jpg",
+    coverSource: "https://shinycolors.lantis.jp/releaseinfo/laca-15861/",
     interval: 430,
     chords: [
       [261.63, 329.63, 392.0, 493.88],
@@ -144,7 +145,8 @@ const TRACKS = [
     date: "2026.09.16",
     credits: "作詞・作曲・編曲：涼木シンジ (KEYTONE)",
     note: "2026 年 9 月发行的第二首个人曲，将冷静外壳与隐秘张力推向全新层次。",
-    cover: "assets/frame-gaze.jpg",
+    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2026/08/LACA-25301.jpg",
+    coverSource: "https://shinycolors.lantis.jp/releaseinfo/laca-25301/",
     interval: 390,
     chords: [
       [220.0, 261.63, 329.63, 392.0],
@@ -162,7 +164,8 @@ const TRACKS = [
     date: "2020.09.16",
     credits: "作詞・作曲・編曲：秋浦智裕 / 歌唱：noctchill",
     note: "noctchill 的出发之歌。仿佛踏着夏日余温与微风，四人的声音自然交织。",
-    cover: "assets/madoka-underwater.jpg",
+    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24005.jpg",
+    coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24005/",
     interval: 410,
     chords: [
       [293.66, 369.99, 440.0, 554.37],
@@ -180,7 +183,8 @@ const TRACKS = [
     date: "2020.09.16",
     credits: "作詞：きみコ / 作曲・編曲：Lantan / 歌唱：noctchill",
     note: "明明知道花朵与烟火终会消散，还是会想在水面下抬头多看一秒。",
-    cover: "assets/frame-close.jpg",
+    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24005.jpg",
+    coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24005/",
     interval: 460,
     chords: [
       [246.94, 293.66, 369.99, 440.0],
@@ -198,7 +202,8 @@ const TRACKS = [
     date: "2022.10.12",
     credits: "作詞：秋浦智裕 / 作曲・編曲：鈴谷皆人 / 歌唱：noctchill",
     note: "轻快清透的节奏感，像雨过天晴后踩过水洼的清脆回响。",
-    cover: "assets/frame-wink.jpg",
+    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24257.jpg",
+    coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24257/",
     interval: 360,
     chords: [
       [196.0, 246.94, 293.66, 369.99],
@@ -216,7 +221,8 @@ const TRACKS = [
     date: "2022.10.12",
     credits: "歌唱：noctchill",
     note: "明亮轻盈的海风疾走感，将整个夏天的蓝天与波光收入耳畔。",
-    cover: "assets/madoka-underwater.jpg",
+    cover: "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24257.jpg",
+    coverSource: "https://shinycolors.lantis.jp/releaseinfo/lacm-24257/",
     interval: 375,
     chords: [
       [174.61, 220.0, 261.63, 329.63],
@@ -524,129 +530,48 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 30000);
 
-// ---------- 专属影院播放器 & 节点跳转 ----------
-const cShell = document.getElementById("cinema-shell");
-const cVideo = document.getElementById("cinema-video");
-const cBigPlay = document.getElementById("cinema-big-play");
-const cPlayBtn = document.getElementById("cinema-play-btn");
-const cMuteBtn = document.getElementById("cinema-mute-btn");
-const cSeek = document.getElementById("cinema-seek");
-const cTime = document.getElementById("cinema-time");
-const cSpeed = document.getElementById("cinema-speed-btn");
-const cFull = document.getElementById("cinema-full-btn");
-const chapterBtns = Array.from(document.querySelectorAll(".chapter-btn"));
-const chapterTimes = chapterBtns.map((b) => Number(b.dataset.seek));
-
-function fmtTime(sec) {
-  const s = Math.max(0, Math.floor(sec || 0));
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-}
-
-function syncCinemaMeta() {
-  const dur = Number.isFinite(cVideo.duration) && cVideo.duration > 0 ? cVideo.duration : 17.17;
-  cSeek.max = dur.toFixed(2);
-  cTime.textContent = `${fmtTime(cVideo.currentTime)} / ${fmtTime(dur)}`;
-}
-
-function syncCinemaChapter(time) {
-  let activeIdx = 0;
-  chapterTimes.forEach((t, i) => {
-    if (time >= t - 0.15) activeIdx = i;
+// ---------- 官方立绘切换 ----------
+const portraitImage = document.getElementById("portrait-image");
+const portraitStatus = document.getElementById("portrait-status");
+const portraitButtons = Array.from(document.querySelectorAll("[data-portrait]"));
+let activePortrait = 1;
+function showPortrait(index) {
+  if (![1,2,3].includes(index)) return;
+  const src = `https://shinycolors.idolmaster-official.jp/assets/img/idol/noctchill/madoka/idol_main_${index}.png`;
+  activePortrait = index;
+  portraitButtons.forEach(btn => {
+    const selected = Number(btn.dataset.portrait) === index;
+    btn.classList.toggle("is-active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
   });
-  chapterBtns.forEach((b, i) => b.classList.toggle("is-active", i === activeIdx));
-}
-
-function toggleCinema() {
-  if (cVideo.paused) {
-    cVideo.play().catch(() => showToast("影片未能播放，请稍后重试"));
-  } else {
-    cVideo.pause();
+  portraitImage.alt = `樋口円香官方立绘 0${index}`;
+  if (portraitImage.getAttribute("src") === src && portraitImage.complete && portraitImage.naturalWidth > 0) {
+    portraitImage.hidden = false;
+    portraitStatus.hidden = true;
+    return;
   }
+  portraitImage.hidden = true;
+  portraitStatus.hidden = false;
+  portraitStatus.textContent = "官方立绘加载中…";
+  if (portraitImage.getAttribute("src") === src && portraitImage.complete) portraitImage.removeAttribute("src");
+  portraitImage.src = src;
 }
-
-cBigPlay.addEventListener("click", toggleCinema);
-cPlayBtn.addEventListener("click", toggleCinema);
-cVideo.addEventListener("click", toggleCinema);
-
-cVideo.addEventListener("play", () => {
-  cBigPlay.classList.add("is-hidden");
-  cPlayBtn.textContent = "❚❚";
-  cPlayBtn.setAttribute("aria-label", "暂停影片");
-  heroVideo.muted = true;
-  if (isSoundOn && !isDiscPlaying && !isAmbientOn) startAmbient();
+portraitImage.addEventListener("load", () => {
+  if (!portraitImage.getAttribute("src").endsWith(`idol_main_${activePortrait}.png`) || !portraitImage.naturalWidth) return;
+  portraitImage.hidden = false;
+  portraitStatus.hidden = true;
 });
-cVideo.addEventListener("pause", () => {
-  cBigPlay.classList.remove("is-hidden");
-  cPlayBtn.textContent = "▶";
-  cPlayBtn.setAttribute("aria-label", "播放影片");
-  heroVideo.muted = !isSoundOn;
+portraitImage.addEventListener("error", () => {
+  portraitImage.hidden = true;
+  portraitStatus.hidden = false;
+  portraitStatus.textContent = "官方立绘暂未加载，请查看官方角色页";
 });
-cVideo.addEventListener("loadedmetadata", syncCinemaMeta);
-if (cVideo.readyState >= 1) syncCinemaMeta();
-cVideo.addEventListener("error", () => showToast("影片加载失败，请检查 assets/hero-movie.mp4"));
-
-cVideo.addEventListener("timeupdate", () => {
-  const dur = Number.isFinite(cVideo.duration) && cVideo.duration > 0 ? cVideo.duration : 17.17;
-  cSeek.value = Math.min(dur, cVideo.currentTime).toFixed(2);
-  cTime.textContent = `${fmtTime(cVideo.currentTime)} / ${fmtTime(dur)}`;
-  syncCinemaChapter(cVideo.currentTime);
-});
-cSeek.addEventListener("input", () => {
-  const t = Number(cSeek.value);
-  cVideo.currentTime = t;
-  syncCinemaChapter(t);
-});
-
-const speeds = [1.0, 0.5, 0.75];
-let speedIdx = 0;
-cSpeed.addEventListener("click", () => {
-  speedIdx = (speedIdx + 1) % speeds.length;
-  cVideo.playbackRate = speeds[speedIdx];
-  cSpeed.textContent = `${speeds[speedIdx].toFixed(speeds[speedIdx] === 0.75 ? 2 : 1)}×`;
-  playDroplet(460 + speedIdx * 110);
-});
-
-function syncFullscreenUI() {
-  const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || cVideo.webkitDisplayingFullscreen);
-  cFull.textContent = isFs ? "✕" : "⛶";
-  cFull.title = isFs ? "退出全屏" : "全屏";
-  cFull.setAttribute("aria-label", isFs ? "退出全屏" : "全屏观看");
+portraitButtons.forEach(btn => btn.addEventListener("click", () => showPortrait(Number(btn.dataset.portrait))));
+if (portraitImage.complete && !portraitImage.naturalWidth) {
+  portraitImage.hidden = true;
+  portraitStatus.hidden = false;
+  portraitStatus.textContent = "官方立绘暂未加载，请查看官方角色页";
 }
-document.addEventListener("fullscreenchange", syncFullscreenUI);
-document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
-cVideo.addEventListener("webkitbeginfullscreen", syncFullscreenUI);
-cVideo.addEventListener("webkitendfullscreen", syncFullscreenUI);
-
-cFull.addEventListener("click", async () => {
-  try {
-    if (document.fullscreenElement || document.webkitFullscreenElement) {
-      const exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exit) await exit.call(document);
-    } else if (cVideo.webkitDisplayingFullscreen && cVideo.webkitExitFullscreen) {
-      cVideo.webkitExitFullscreen();
-    } else if (cShell.requestFullscreen) {
-      await cShell.requestFullscreen();
-    } else if (cShell.webkitRequestFullscreen) {
-      await cShell.webkitRequestFullscreen();
-    } else if (cVideo.webkitEnterFullscreen) {
-      cVideo.webkitEnterFullscreen();
-    } else {
-      showToast("当前浏览器不支持全屏");
-    }
-  } catch {
-    showToast("无法切换全屏，请重试");
-  }
-  syncFullscreenUI();
-});
-
-chapterBtns.forEach((btn, idx) => {
-  btn.addEventListener("click", () => {
-    chapterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-    cVideo.currentTime = Number(btn.dataset.seek);
-    cVideo.play().catch(() => {});
-    playChime([440, 523.25, 587.33, 659.25][idx] || 523.25, { dur: 1.0, gain: 0.12 });
-  });
-});
 
 // ---------- 5 张画廊 & Lightbox ----------
 const stillsGrid = document.getElementById("stills-grid");
@@ -830,6 +755,8 @@ pickMember("madoka");
 // ---------- 水晶碟片 & 水下微光 Web Audio 引擎 ----------
 const trackStack = document.getElementById("track-stack");
 const discCover = document.getElementById("disc-cover");
+const discCoverStatus = document.getElementById("disc-cover-status");
+const coverSource = document.getElementById("np-cover-source");
 const crystalDisc = document.getElementById("crystal-disc");
 const waterEq = document.getElementById("water-eq");
 const discPlayBtn = document.getElementById("disc-play-btn");
@@ -911,7 +838,42 @@ let wetBus = null;
 let chordTimer = null;
 let ambientTimer = null;
 let ambientNodes = null;
-let coverTimer = null;
+let expectedCover = "";
+function updateDiscCover(track) {
+  coverSource.href = track.coverSource;
+  coverSource.setAttribute("aria-label", `${track.album} · Lantis 官方发行信息`);
+  discCover.alt = `${track.album} 官方专辑封面`;
+  if (discCover.getAttribute("src") === track.cover && discCover.complete && discCover.naturalWidth > 0) {
+    expectedCover = track.cover;
+    discCover.hidden = false;
+    discCoverStatus.hidden = true;
+    return;
+  }
+  expectedCover = track.cover;
+  discCover.hidden = true;
+  discCoverStatus.textContent = "官方封面加载中…";
+  discCoverStatus.hidden = false;
+  discCover.src = track.cover;
+  if (discCover.complete) {
+    if (discCover.naturalWidth > 0) {
+      discCover.hidden = false;
+      discCoverStatus.hidden = true;
+    } else {
+      discCoverStatus.textContent = "官方封面暂未加载";
+    }
+  }
+}
+discCover.addEventListener("load", () => {
+  if (discCover.getAttribute("src") !== expectedCover || !discCover.naturalWidth) return;
+  discCover.hidden = false;
+  discCoverStatus.hidden = true;
+});
+discCover.addEventListener("error", () => {
+  if (discCover.getAttribute("src") !== expectedCover) return;
+  discCover.hidden = true;
+  discCoverStatus.hidden = false;
+  discCoverStatus.textContent = "官方封面暂未加载";
+});
 
 function ensureAudio() {
   if (!audioCtx) {
@@ -1195,11 +1157,7 @@ function syncSoundUI() {
   heroSoundIcon.textContent = isSoundOn ? "🔊" : "🔇";
   heroSoundLabel.textContent = isSoundOn ? "音效开" : "静音";
 
-  cMuteBtn.setAttribute("aria-pressed", String(isSoundOn));
-  cMuteBtn.textContent = isSoundOn ? "🔊" : "🔇";
-
-  heroVideo.muted = !isSoundOn || !cVideo.paused;
-  cVideo.muted = !isSoundOn;
+  heroVideo.muted = !isSoundOn;
 }
 
 function setSoundEnabled(on, opts = {}) {
@@ -1241,7 +1199,6 @@ function toggleGlobalSound() {
 
 soundToggle.addEventListener("click", toggleGlobalSound);
 heroSoundBtn.addEventListener("click", toggleGlobalSound);
-cMuteBtn.addEventListener("click", toggleGlobalSound);
 
 function setDiscPlaying(flag) {
   if (flag && !isSoundOn && !setSoundEnabled(true, { skipGreeting: true, skipAmbient: true, toast: false })) {
@@ -1278,17 +1235,7 @@ function selectTrack(idx, immediate = false) {
   document.getElementById("np-credits").textContent = t.credits;
   document.getElementById("np-note").textContent = t.note;
 
-  clearTimeout(coverTimer);
-  if (immediate || discCover.getAttribute("src") === t.cover) {
-    discCover.src = t.cover;
-    discCover.style.opacity = "1";
-  } else {
-    discCover.style.opacity = "0.3";
-    coverTimer = setTimeout(() => {
-      discCover.src = t.cover;
-      discCover.style.opacity = "1";
-    }, 140);
-  }
+  updateDiscCover(t);
 
   trackStack.querySelectorAll(".track-btn").forEach((el, i) => {
     el.classList.toggle("is-active", i === idx);
@@ -1307,7 +1254,10 @@ TRACKS.forEach((t, i) => {
   b.className = `track-btn${i === 0 ? " is-active" : ""}`;
   b.setAttribute("role", "option");
   b.setAttribute("aria-selected", String(i === 0));
-  b.innerHTML = `<span class="mono num">${t.num}</span><span><strong>${t.title}</strong><small>${t.date}</small></span><span class="mono track-badge">${t.type}</span>`;
+  b.innerHTML = `<span class="mono num">${t.num}</span><span class="track-label"><span class="track-cover-thumb"><img alt="" width="42" height="42" loading="lazy" decoding="async" /></span><span class="track-label-text"><strong>${t.title}</strong><small>${t.date}</small></span></span><span class="mono track-badge">${t.type}</span>`;
+  const thumb = b.querySelector("img");
+  thumb.addEventListener("error", () => { thumb.hidden = true; });
+  thumb.src = t.cover;
   b.addEventListener("click", () => selectTrack(i, false));
   trackStack.appendChild(b);
 });
