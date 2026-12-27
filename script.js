@@ -32,49 +32,60 @@ const STILLS = [
 
 const QUOTES = [
   {
-    category: "solitude",
-    source: "【カラカラカラ】 · 象征语句",
-    jp: "すべてが泡となる世界だから　－沈黙だけがそれを守る",
-    zh: "正因这是一个万物皆化为泡沫的世界——唯有沉默能守护它。",
+    "category": "solitude",
+    "source": "W.I.N.G. · 自我防卫 · 人物档案摘录",
+    "jp": "期待なんか背負いたくない",
+    "zh": "不想背负他人的期待。",
+    "context": "面对被寄予厚望的恐惧。",
+    "chapter": "#chapter-wing"
   },
   {
-    category: "producer",
-    source: "日常・プロデュース · 经典台词",
-    jp: "ミスター・オールドタイプ。いちいち情熱を燃やさないと、まともに仕事できないんですか？ 高燃費、ご苦労様です。",
-    zh: "老派先生。不每次都燃起热情，就没法好好工作了吗？高油耗，真是辛苦您了。",
+    "category": "stance",
+    "source": "G.R.A.D. · 拒绝附和 · 人物档案摘录",
+    "jp": "無理です、笑えない",
+    "zh": "不行，我笑不出来。",
+    "context": "她不愿把别人的努力当作笑料。",
+    "chapter": "#chapter-grad"
   },
   {
-    category: "solitude",
-    source: "【カラカラカラ】 · 独白",
-    jp: "あなたは、愚直で、スーツも、折り目正しく、美しい。ああ、ぐちゃぐちゃに引き裂かれてしまえばいいのに。",
-    zh: "您啊，愚直、西装也折痕规整、美丽得不可思议。啊啊，要是能被撕得乱七八糟就好了。",
+    "category": "stance",
+    "source": "Landing Point · 歌唱（短句节选） · 人物档案摘录",
+    "jp": "心で、聞くもの",
+    "zh": "用心去听的东西。",
+    "context": "她对歌唱与听众之间关系的理解。",
+    "chapter": "#chapter-landing"
   },
   {
-    category: "stance",
-    source: "代表态度 · 语录",
-    jp: "伝えたくないから、言葉にしないんです。",
-    zh: "正因为不想传达出去，才不诉诸于言语。",
-  },
-  {
-    category: "producer",
-    source: "プロデュース · 吐槽名言",
-    jp: "歯の浮くようなセリフ……！ ここは舞踏会ですか、王子様……？",
-    zh: "让人肉麻到发酸的台词……！这里是舞会吗，王子殿下……？",
-  },
-  {
-    category: "producer",
-    source: "休假提案 · 锐利回击",
-    jp: "あなたと違って人間には休みが必要なんです。言葉……わかります？",
-    zh: "和您不同，人类是需要休息的。「休息」这个词……听得懂吗？",
-  },
+    "category": "producer",
+    "source": "偶像身份 · 人物主题（短句节选） · 人物档案摘录",
+    "jp": "生き様を見せるもの",
+    "zh": "让人看见自己如何活着。",
+    "context": "她对偶像身份的另一种理解。",
+    "chapter": "#chapter-continue"
+  }
 ];
 
 const MR_ITEMS = [
-  { label: "ミスター・オールドタイプ", note: "献给每次工作都要燃起不必要热情、堪称「高油耗」的制作人。" },
-  { label: "ミスター好青年", note: "看似礼貌的称呼底下，藏着清醒的距离感与审视。" },
-  { label: "ミスタードリーマー", note: "送给总爱描绘璀璨愿景与梦想的大人的冷淡评语。" },
-  { label: "ミスター不純物", note: "当外界试图闯入四人原本透明的日常时，会收到的防备标签。" },
-  { label: "ミスター馬車馬", note: "吐槽制作人不知疲倦、完全不懂得给自己放假的工作习惯。" },
+  {
+    "label": "ミスター・オールドタイプ",
+    "note": "讽刺制作人习惯用热情解释工作的态度。"
+  },
+  {
+    "label": "ミスター・好青年",
+    "note": "用表面礼貌的称呼保持距离。"
+  },
+  {
+    "label": "ミスター・不純物",
+    "note": "参考档案：制作人与浅仓透拍合照时的揶揄。"
+  },
+  {
+    "label": "ミスター・フェスティバル",
+    "note": "参考档案：夏祭出现时玩笑般的称呼。"
+  },
+  {
+    "label": "ミスター・ミュージカル",
+    "note": "参考档案：制作人边做点心边唱歌时的吐槽。"
+  }
 ];
 
 const MEMBERS = {
@@ -573,6 +584,22 @@ if (portraitImage.complete && !portraitImage.naturalWidth) {
   portraitStatus.textContent = "官方立绘暂未加载，请查看官方角色页";
 }
 
+// ---------- 人物线：原生 details，单章展开与统一切换 ----------
+const storyDetails = Array.from(document.querySelectorAll(".story-spoiler"));
+const storyToggleAll = document.getElementById("story-toggle-all");
+function updateStoryToggle() {
+  const allOpen = storyDetails.length > 0 && storyDetails.every(section => section.open);
+  storyToggleAll.setAttribute("aria-expanded", String(allOpen));
+  storyToggleAll.textContent = allOpen ? "收起全部剧透" : "展开全部剧透";
+}
+storyDetails.forEach(section => section.addEventListener("toggle", updateStoryToggle));
+storyToggleAll.addEventListener("click", () => {
+  const shouldOpen = !storyDetails.every(section => section.open);
+  storyDetails.forEach(section => { section.open = shouldOpen; });
+  updateStoryToggle();
+});
+updateStoryToggle();
+
 // ---------- 5 张画廊 & Lightbox ----------
 const stillsGrid = document.getElementById("stills-grid");
 const lightbox = document.getElementById("lightbox");
@@ -660,6 +687,8 @@ function renderQuote(anim = true) {
     qSrc.textContent = q.source;
     qJp.textContent = q.jp;
     qZh.textContent = q.zh;
+    document.getElementById("quote-context").textContent = q.context;
+    document.getElementById("quote-context-link").setAttribute("href", q.chapter);
     qCount.textContent = `${String(qIdx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
     qInner.classList.remove("is-fading");
   };
