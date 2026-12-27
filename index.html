@@ -3,39 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>樋口円香 | HIGUCHI MADOKA — noctchill // 02</title>
+    <title>樋口円香 | ひぐち まどか — noctchill</title>
     <meta
       name="description"
-      content="樋口円香（HIGUCHI MADOKA）非官方致敬个人主页。283 Production · noctchill 成员档案、名台词、乐章、纪念履历与互动终端。"
+      content="樋口円香（ひぐち まどか）非官方粉丝致敬个人主页。以日光水波、浮花气泡与 #be1e3e 深绯色为主轴，完整收录角色档案、动画影像、画廊、名台词、noctchill 星图与乐章。"
     />
-    <meta name="theme-color" content="#060913" />
+    <meta name="theme-color" content="#e6f6ff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body data-mood="twilight">
-    <!-- 背景动态气泡与微光水波画布 -->
-    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-    <div class="film-grain" aria-hidden="true"></div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <body data-theme="daylight">
+    <!-- 背景水波焦散、Rising Bubbles 与漂浮花瓣 -->
+    <div class="caustic-layer" aria-hidden="true"></div>
+    <canvas id="water-canvas" aria-hidden="true"></canvas>
+    <div class="scroll-line-top" id="scroll-line-top" aria-hidden="true"></div>
 
-    <!-- 顶部毛玻璃导航栏 -->
+    <!-- 顶部液态玻璃悬浮导航 -->
     <header class="site-header" id="site-header">
-      <div class="header-inner">
+      <div class="header-pill">
         <a href="#hero" class="brand" aria-label="返回顶部">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="brand-code">NOCTCHILL</span>
-          <span class="brand-sep">//</span>
-          <span class="brand-num">02</span>
+          <span class="brand-swatch" aria-hidden="true"></span>
+          <span class="mono brand-text">noctchill</span>
+          <span class="mono brand-hex">#be1e3e</span>
         </a>
 
         <nav class="main-nav" aria-label="主导航">
           <a href="#profile">档案</a>
+          <a href="#gallery">映像</a>
           <a href="#quotes">语录</a>
           <a href="#unit">星图</a>
           <a href="#music">乐章</a>
@@ -43,372 +42,438 @@
           <a href="#terminal">终端</a>
         </nav>
 
-        <div class="header-actions">
+        <div class="header-tools">
           <button
             type="button"
-            class="pill-btn"
-            id="mood-toggle"
-            title="切换页面光影氛围"
+            class="tool-chip"
+            id="theme-toggle"
+            title="切换 白昼水面 / 夜海微光"
             aria-pressed="false"
           >
-            <span class="pill-indicator" aria-hidden="true"></span>
-            <span id="mood-label">静寂</span>
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span id="theme-label">白昼</span>
           </button>
           <button
             type="button"
-            class="pill-btn icon-pill"
+            class="tool-chip"
             id="sound-toggle"
-            title="开启/关闭原创微光环境音（非原曲音频）"
+            title="开启或关闭原创水晶环境音（非原曲音频）"
             aria-pressed="false"
           >
-            <span class="eq-mini" aria-hidden="true">
-              <i></i><i></i><i></i>
-            </span>
+            <span class="mini-wave" aria-hidden="true"><i></i><i></i><i></i></span>
             <span id="sound-label">静音</span>
           </button>
         </div>
 
         <button
           type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="展开导航菜单"
+          class="menu-btn"
+          id="menu-btn"
+          aria-label="展开导航"
           aria-expanded="false"
         >
-          <span></span>
-          <span></span>
+          <span></span><span></span>
         </button>
       </div>
 
-      <div class="mobile-drawer" id="mobile-drawer" hidden>
-        <a href="#profile">01 · 档案 / DOSSIER</a>
-        <a href="#quotes">02 · 语录 / MONOLOGUE</a>
-        <a href="#unit">03 · 星图 / NOCTCHILL</a>
-        <a href="#music">04 · 乐章 / DISCOGRAPHY</a>
-        <a href="#archive">05 · 履历 / ARCHIVE</a>
-        <a href="#terminal">06 · 终端 / P-DESK</a>
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#profile">01 · 档案 / PROFILE</a>
+        <a href="#gallery">02 · 映像 / FILM &amp; STILLS</a>
+        <a href="#quotes">03 · 语录 / MONOLOGUE</a>
+        <a href="#unit">04 · 星图 / NOCTCHILL</a>
+        <a href="#music">05 · 乐章 / DISCOGRAPHY</a>
+        <a href="#archive">06 · 履历 / ARCHIVE</a>
+        <a href="#terminal">07 · 终端 / P-DESK</a>
       </div>
     </header>
 
+    <!-- 纯享观赏模式退出提示 -->
+    <button type="button" class="zen-exit" id="zen-exit" hidden>
+      退出纯享模式 · Esc
+    </button>
+
     <main>
-      <!-- HERO 首屏视觉区 -->
+      <!-- ====================================================
+           HERO — 全屏日光水下动态影像舞台
+           ==================================================== -->
       <section class="hero" id="hero">
-        <div class="hero-media" id="hero-media">
+        <div class="hero-stage">
+          <video
+            id="hero-video"
+            class="hero-media is-active"
+            src="assets/hero-movie.mp4"
+            poster="assets/madoka-underwater.jpg"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          ></video>
           <img
-            src="assets/hero-visual.jpg"
-            alt="暮色海岸落地窗前的暗调剪影视觉"
-            class="hero-img"
-            id="hero-img"
-            fetchpriority="high"
+            id="hero-still"
+            class="hero-media"
+            src="assets/madoka-underwater.jpg"
+            alt="樋口円香 水下日光浮花插画"
           />
-          <div class="hero-vignette" aria-hidden="true"></div>
-          <div class="hero-prism-line" aria-hidden="true"></div>
+          <div class="hero-sun-veil" aria-hidden="true"></div>
+          <div class="hero-bottom-fade" aria-hidden="true"></div>
         </div>
 
-        <div class="hero-content">
-          <div class="hero-kicker reveal">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span class="mono">283 PRODUCTION · NOCTCHILL / FILE 02</span>
+        <!-- 左下角轻盈液态玻璃标题卡：完全不遮挡人物主体 -->
+        <div class="hero-overlay">
+          <div class="hero-card reveal">
+            <div class="hero-eyebrow">
+              <span class="pulse-gem" aria-hidden="true"></span>
+              <span class="mono">283 PRODUCTION · noctchill</span>
+            </div>
+
+            <p class="hero-kana">ひぐち　まどか</p>
+            <h1 class="hero-title">樋口円香</h1>
+            <p class="hero-en">HIGUCHI MADOKA</p>
+
+            <div class="hero-meta-row">
+              <button type="button" class="color-pill" data-copy="#be1e3e" title="点击复制代表色">
+                <span class="color-sq" style="--c: #be1e3e"></span>
+                <span class="mono">#be1e3e</span>
+              </button>
+              <span class="meta-pill">10/27 · 蠍座</span>
+              <span class="meta-pill">CV 土屋 李央</span>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#profile" class="btn btn-crimson">查看档案</a>
+              <a href="#gallery" class="btn btn-glass">映像赏析</a>
+            </div>
           </div>
 
-          <h1 class="hero-title reveal">
-            <span class="jp-title">樋口円香</span>
-            <span class="en-title">HIGUCHI&nbsp;&nbsp;MADOKA</span>
-          </h1>
-
-          <p class="hero-tagline reveal">
-            <span class="tagline-jp">「すべてが泡となる世界だから　－沈黙だけがそれを守る」</span>
-            <span class="tagline-zh">正因这是一个万物皆化为泡沫的世界——唯有沉默能守护它。</span>
-          </p>
-
-          <p class="hero-subquote reveal">
-            「我并不奢望成为顶级偶像。嘛，差不多就好。」
-          </p>
-
-          <div class="hero-actions reveal">
-            <a href="#profile" class="btn btn-primary">
-              <span>浏览档案</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="#terminal" class="btn btn-ghost">
-              <span>打开「ミスター」终端</span>
-            </a>
-          </div>
-
-          <div class="dna-strip reveal" aria-label="代表色系">
-            <button type="button" class="swatch-chip" data-copy="#BE1E3E" title="点击复制色号">
-              <span class="swatch-dot" style="--c: #be1e3e"></span>
-              <span class="mono">#BE1E3E</span>
+          <!-- 右下角影像控制胶囊 -->
+          <div class="hero-controls reveal" aria-label="首屏媒体控制">
+            <button type="button" class="ctrl-btn" id="hero-play-btn" title="暂停/播放背景影像">
+              <span id="hero-play-icon">❚❚</span>
+              <span id="hero-play-label">暂停</span>
             </button>
-            <button type="button" class="swatch-chip" data-copy="#384D98" title="点击复制色号">
-              <span class="swatch-dot" style="--c: #384d98"></span>
-              <span class="mono">#384D98</span>
+            <div class="ctrl-divider" aria-hidden="true"></div>
+            <button type="button" class="ctrl-btn" id="hero-mode-btn" title="切换动态影片与高清静画">
+              <span id="hero-mode-label">静画模式</span>
             </button>
-            <button type="button" class="swatch-chip" data-copy="#50D0D0" title="点击复制色号">
-              <span class="swatch-dot" style="--c: #50d0d0"></span>
-              <span class="mono">#50D0D0</span>
+            <div class="ctrl-divider" aria-hidden="true"></div>
+            <button type="button" class="ctrl-btn" id="zen-toggle" title="隐藏文字，纯享全屏画面">
+              <span>纯享</span>
             </button>
           </div>
-        </div>
-
-        <aside class="hero-floating-card reveal" aria-label="基础情报摘要">
-          <div class="floating-row">
-            <span class="mono label">BIRTHDAY</span>
-            <span class="value">10.27 · SCORPIO</span>
-          </div>
-          <div class="floating-row">
-            <span class="mono label">STATURE</span>
-            <span class="value">159 cm · 47 kg</span>
-          </div>
-          <div class="floating-row">
-            <span class="mono label">VOICE</span>
-            <span class="value">土屋李央</span>
-          </div>
-          <div class="floating-row countdown-row">
-            <span class="mono label">NEXT 10.27</span>
-            <span class="value mono" id="birthday-countdown">—</span>
-          </div>
-        </aside>
-
-        <div class="scroll-cue" aria-hidden="true">
-          <span class="mono">SCROLL</span>
-          <span class="scroll-line"></span>
         </div>
       </section>
 
-      <!-- SECTION 01: 个人档案 / DOSSIER -->
+      <!-- ====================================================
+           01 / PROFILE — 角色档案（1:1 对应素材字段）
+           ==================================================== -->
       <section class="section" id="profile">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">01 / DOSSIER</span>
-            <h2 class="section-title">个人档案</h2>
+            <span class="section-index mono">01 / PROFILE</span>
+            <h2 class="section-title">角色档案</h2>
             <p class="section-desc">
-              冷静、锐利，总与世界保持半步透明距离的 17 岁高中二年级生。不屑廉价的热血口号，却始终以自己的方式注视着身边的三名青梅竹马。
+              以你提供的官方档案表为基准重新排印，搭配日光水面插画与清透毛玻璃材质呈现。
             </p>
           </div>
 
-          <div class="bento-grid">
-            <!-- 完整资料卡片 -->
-            <article class="glass-card spotlight bento-span-2 reveal">
-              <div class="card-head">
-                <span class="mono card-tag">IDENTITY RECORD</span>
-                <span class="mono card-code">ID-283-NCT-02</span>
+          <div class="profile-layout">
+            <!-- 左侧：高清主视觉画框 + 色谱摘要卡（平衡双栏高度） -->
+            <div class="profile-left-col reveal">
+              <button
+                type="button"
+                class="art-frame glass-panel tilt-card"
+                data-lightbox="0"
+                aria-label="放大查看水下主视觉插画"
+              >
+                <div class="art-frame-inner">
+                  <img
+                    src="assets/madoka-underwater.jpg"
+                    alt="樋口円香 水下日光浮花高清插画"
+                  />
+                  <div class="art-sheen" aria-hidden="true"></div>
+                  <span class="art-zoom-badge mono">↗ ZOOM IN</span>
+                </div>
+                <div class="art-caption">
+                  <div>
+                    <strong>水面与光</strong>
+                    <span class="mono">Key Visual · 1136×640+</span>
+                  </div>
+                  <span class="caption-swatch" style="--c: #be1e3e" title="#be1e3e"></span>
+                </div>
+              </button>
+
+              <article class="glass-panel profile-palette-card">
+                <div class="palette-head">
+                  <span class="mono profile-kicker">COLOR &amp; MOTIF DNA</span>
+                  <span class="mono m-hex">CLICK TO COPY</span>
+                </div>
+                <div class="mini-swatches">
+                  <button type="button" class="mini-swatch" data-copy="#be1e3e" style="--c: #be1e3e">
+                    <strong>#be1e3e</strong>
+                    <span>樋口円香</span>
+                  </button>
+                  <button type="button" class="mini-swatch" data-copy="#384d98" style="--c: #384d98">
+                    <strong>#384d98</strong>
+                    <span>noctchill</span>
+                  </button>
+                  <button type="button" class="mini-swatch" data-copy="#1396e6" style="--c: #1396e6">
+                    <strong>#1396e6</strong>
+                    <span>日光水波</span>
+                  </button>
+                  <button type="button" class="mini-swatch is-light" data-copy="#f0ab3c" style="--c: #f0ab3c">
+                    <strong>#f0ab3c</strong>
+                    <span>浮花微光</span>
+                  </button>
+                </div>
+                <p class="palette-quote">
+                  「トップアイドルなんて高望みしませんので　まあ、それなりに。」
+                </p>
+              </article>
+            </div>
+
+            <!-- 右侧：严格忠于上传截图的档案表 -->
+            <article class="profile-card glass-panel reveal">
+              <div class="profile-head">
+                <div>
+                  <span class="mono profile-kicker">IDENTITY SHEET</span>
+                  <p class="profile-kana">ひぐち　まどか</p>
+                </div>
+                <div class="countdown-chip" title="距离下次 10/27 生日">
+                  <span class="mono chip-sub">NEXT 10/27</span>
+                  <strong class="mono" id="birthday-countdown">—</strong>
+                </div>
               </div>
-              <dl class="dossier-grid">
-                <div class="dossier-item">
-                  <dt>姓名</dt>
-                  <dd>樋口 円香 <span class="sub-jp">ひぐち まどか</span></dd>
+
+              <div class="profile-table" role="table" aria-label="樋口円香个人资料">
+                <div class="pt-row pt-full" role="row">
+                  <span class="pt-label" role="rowheader">姓名</span>
+                  <span class="pt-val pt-name" role="cell">樋口円香</span>
                 </div>
-                <div class="dossier-item">
-                  <dt>所属组合</dt>
-                  <dd>noctchill（ノクチル）</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>年龄 / 学年</dt>
-                  <dd>17 岁（高校 2 年级）</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>生日 / 星座</dt>
-                  <dd>10 月 27 日 · 天蝎座</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>身高 / 体重</dt>
-                  <dd>159 cm / 47 kg</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>三围</dt>
-                  <dd class="mono">B79 / W55 / H79</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>血型 / 惯用手</dt>
-                  <dd>B 型 / 右手</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>出身地</dt>
-                  <dd>东京都</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>声优（CV）</dt>
-                  <dd>土屋李央</dd>
-                </div>
-                <div class="dossier-item">
-                  <dt>应援色</dt>
-                  <dd>
-                    <button type="button" class="inline-color-btn" data-copy="#BE1E3E">
-                      <span class="swatch-dot" style="--c: #be1e3e"></span>
-                      <span>深绯红 · #BE1E3E</span>
+
+                <div class="pt-row pt-full" role="row">
+                  <span class="pt-label" role="rowheader">色碼</span>
+                  <span class="pt-val" role="cell">
+                    <button type="button" class="hex-copy-inline" data-copy="#be1e3e">
+                      <span class="hex-sq" aria-hidden="true"></span>
+                      <span class="mono">#be1e3e</span>
+                      <span class="copy-hint">点击复制</span>
                     </button>
-                  </dd>
+                  </span>
                 </div>
-              </dl>
-            </article>
 
-            <!-- 趣味特技梗卡片 -->
-            <article class="glass-card spotlight hobby-card reveal">
-              <div class="card-head">
-                <span class="mono card-tag">HOBBY &amp; SKILL</span>
-                <span class="mono card-code">N/A</span>
-              </div>
-              <div class="hobby-body">
-                <p class="hobby-jp">別にないです。</p>
-                <p class="hobby-zh">「没什么特别的。」</p>
-              </div>
-              <p class="hobby-note">
-                ※ 表面上对一切兴趣缺缺，实际上观察力极敏锐，也能把不经意的日常细节悄悄记很久。
-              </p>
-            </article>
+                <div class="pt-row pt-full" role="row">
+                  <span class="pt-label" role="rowheader">所屬</span>
+                  <span class="pt-val" role="cell">
+                    <span class="unit-tag">noctchill</span>
+                  </span>
+                </div>
 
-            <!-- 印象光谱雷达图 -->
-            <article class="glass-card spotlight radar-card reveal">
-              <div class="card-head">
-                <span class="mono card-tag">IMPRESSION SPECTRUM</span>
-                <span class="mono card-code">EDITORIAL</span>
-              </div>
-              <div class="radar-wrap">
-                <svg viewBox="0 0 280 250" class="radar-svg" role="img" aria-label="樋口円香视觉印象维度图（非官方）">
-                  <g transform="translate(140,126)">
-                    <!-- 六边形网格 -->
-                    <polygon class="radar-ring" points="0,-84 72.7,-42 72.7,42 0,84 -72.7,42 -72.7,-42" />
-                    <polygon class="radar-ring" points="0,-56 48.5,-28 48.5,28 0,56 -48.5,28 -48.5,-28" />
-                    <polygon class="radar-ring" points="0,-28 24.2,-14 24.2,14 0,28 -24.2,14 -24.2,-14" />
-                    <!-- 轴线 -->
-                    <line class="radar-axis" x1="0" y1="0" x2="0" y2="-84" />
-                    <line class="radar-axis" x1="0" y1="0" x2="72.7" y2="-42" />
-                    <line class="radar-axis" x1="0" y1="0" x2="72.7" y2="42" />
-                    <line class="radar-axis" x1="0" y1="0" x2="0" y2="84" />
-                    <line class="radar-axis" x1="0" y1="0" x2="-72.7" y2="42" />
-                    <line class="radar-axis" x1="0" y1="0" x2="-72.7" y2="-42" />
-                    <!-- 数值多边形: 冷静96, 毒舌92, 护短88, 激情85, 审视94, 透明感90 -->
-                    <polygon
-                      class="radar-area"
-                      points="0,-80.6 66.9,-38.6 64.0,37.0 0,71.4 -68.4,39.5 -65.5,-37.8"
-                    />
-                    <circle class="radar-pt" cx="0" cy="-80.6" r="3.5" />
-                    <circle class="radar-pt" cx="66.9" cy="-38.6" r="3.5" />
-                    <circle class="radar-pt" cx="64.0" cy="37.0" r="3.5" />
-                    <circle class="radar-pt" cx="0" cy="71.4" r="3.5" />
-                    <circle class="radar-pt" cx="-68.4" cy="39.5" r="3.5" />
-                    <circle class="radar-pt" cx="-65.5" cy="-37.8" r="3.5" />
-                    <!-- 标签 -->
-                    <text class="radar-label" x="0" y="-96" text-anchor="middle">冷静</text>
-                    <text class="radar-label" x="84" y="-42" text-anchor="start">锋芒</text>
-                    <text class="radar-label" x="84" y="47" text-anchor="start">护短</text>
-                    <text class="radar-label" x="0" y="102" text-anchor="middle">内敛激情</text>
-                    <text class="radar-label" x="-84" y="47" text-anchor="end">审视力</text>
-                    <text class="radar-label" x="-84" y="-42" text-anchor="end">透明感</text>
-                  </g>
-                </svg>
-              </div>
-              <p class="tiny-disclaimer">※ 本图为粉丝视觉印象维度，非官方属性数值。</p>
-            </article>
+                <div class="pt-row pt-pair" role="row">
+                  <span class="pt-label" role="rowheader">年齡</span>
+                  <span class="pt-val mono" role="cell">17</span>
+                  <span class="pt-label" role="rowheader">血型</span>
+                  <span class="pt-val mono" role="cell">B</span>
+                </div>
 
-            <!-- 色谱互动卡 -->
-            <article class="glass-card spotlight color-card bento-span-2 reveal">
-              <div class="card-head">
-                <span class="mono card-tag">COLOR PALETTE</span>
-                <span class="mono card-code">CLICK TO COPY</span>
-              </div>
-              <div class="palette-bars">
-                <button type="button" class="palette-bar" style="--bar: #be1e3e" data-copy="#BE1E3E">
-                  <span class="bar-name">Crimson / 樋口円香</span>
-                  <span class="mono bar-hex">#BE1E3E</span>
-                </button>
-                <button type="button" class="palette-bar" style="--bar: #384d98" data-copy="#384D98">
-                  <span class="bar-name">Ultramarine / noctchill</span>
-                  <span class="mono bar-hex">#384D98</span>
-                </button>
-                <button type="button" class="palette-bar" style="--bar: #50d0d0" data-copy="#50D0D0">
-                  <span class="bar-name">Cyan / 透明感</span>
-                  <span class="mono bar-hex">#50D0D0</span>
-                </button>
-                <button type="button" class="palette-bar dark-bar" style="--bar: #0a1020" data-copy="#0A1020">
-                  <span class="bar-name">Abyss / 静寂夜海</span>
-                  <span class="mono bar-hex">#0A1020</span>
-                </button>
+                <div class="pt-row pt-pair" role="row">
+                  <span class="pt-label" role="rowheader">生日</span>
+                  <span class="pt-val mono" role="cell">10/27</span>
+                  <span class="pt-label" role="rowheader">星座</span>
+                  <span class="pt-val" role="cell">蠍座</span>
+                </div>
+
+                <div class="pt-row pt-pair" role="row">
+                  <span class="pt-label" role="rowheader">身高</span>
+                  <span class="pt-val mono" role="cell">159</span>
+                  <span class="pt-label" role="rowheader">體重</span>
+                  <span class="pt-val mono" role="cell">47</span>
+                </div>
+
+                <div class="pt-row pt-full" role="row">
+                  <span class="pt-label" role="rowheader">三圍</span>
+                  <span class="pt-val mono" role="cell">79/55/79</span>
+                </div>
+
+                <div class="pt-row pt-full" role="row">
+                  <span class="pt-label" role="rowheader">出身</span>
+                  <span class="pt-val" role="cell">東京都</span>
+                </div>
+
+                <div class="pt-row pt-full pt-deadpan" role="row" title="没什么特别的。">
+                  <span class="pt-label" role="rowheader">興趣</span>
+                  <span class="pt-val" role="cell">
+                    別にないです
+                    <small class="pt-whisper">（没什么特别的）</small>
+                  </span>
+                </div>
+
+                <div class="pt-row pt-full pt-deadpan" role="row" title="没什么特别的。">
+                  <span class="pt-label" role="rowheader">特技</span>
+                  <span class="pt-val" role="cell">
+                    別にないです
+                    <small class="pt-whisper">（但观察力其实格外敏锐）</small>
+                  </span>
+                </div>
+
+                <div class="pt-row pt-full pt-last" role="row">
+                  <span class="pt-label" role="rowheader">聲優</span>
+                  <span class="pt-val" role="cell">土屋 李央</span>
+                </div>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 02: 语录与「ミスター」词典 -->
+      <!-- ====================================================
+           02 / FILM & STILLS — 专属视频播放器 & 关键帧画廊
+           ==================================================== -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-index mono">02 / FILM &amp; STILLS</span>
+            <h2 class="section-title">映像赏析与画廊</h2>
+            <p class="section-desc">
+              完整收录 <code>1050210010.mp4</code> 动画短片（17.17s），支持慢镜赏析、节点跳转与高清截帧大图预览。
+            </p>
+          </div>
+
+          <div class="cinema-shell glass-panel reveal">
+            <div class="cinema-screen">
+              <video
+                id="cinema-video"
+                src="assets/hero-movie.mp4"
+                poster="assets/madoka-underwater.jpg"
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <button
+                type="button"
+                class="cinema-big-play"
+                id="cinema-big-play"
+                aria-label="播放影片"
+              >
+                <span>▶</span>
+              </button>
+            </div>
+
+            <div class="cinema-bar">
+              <button type="button" class="icon-circle" id="cinema-play-btn" aria-label="播放或暂停">▶</button>
+
+              <div class="scrubber-wrap">
+                <input
+                  type="range"
+                  id="cinema-seek"
+                  min="0"
+                  max="17.17"
+                  step="0.05"
+                  value="0"
+                  aria-label="影片进度条"
+                />
+                <span class="mono time-readout" id="cinema-time">00:00 / 00:17</span>
+              </div>
+
+              <button type="button" class="speed-pill mono" id="cinema-speed-btn" title="切换播放速度">1.0×</button>
+              <button type="button" class="icon-circle" id="cinema-full-btn" aria-label="全屏观看" title="全屏">⛶</button>
+            </div>
+
+            <div class="chapter-strip" aria-label="关键帧节点跳转">
+              <button type="button" class="chapter-btn is-active" data-seek="0.8">
+                <span class="mono">00:00.8</span>
+                <strong>水面波光</strong>
+              </button>
+              <button type="button" class="chapter-btn" data-seek="5.6">
+                <span class="mono">00:05.6</span>
+                <strong>抬手蔽光</strong>
+              </button>
+              <button type="button" class="chapter-btn" data-seek="12.5">
+                <span class="mono">00:12.5</span>
+                <strong>浮花凝眸</strong>
+              </button>
+              <button type="button" class="chapter-btn" data-seek="14.5">
+                <span class="mono">00:14.5</span>
+                <strong>伸手直视</strong>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5 张高清静画 / 视频精选截帧画廊 -->
+          <div class="stills-grid reveal" id="stills-grid"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           03 / MONOLOGUE — 语录与「ミスター」词典
+           ==================================================== -->
       <section class="section" id="quotes">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">02 / MONOLOGUE</span>
+            <span class="section-index mono">03 / MONOLOGUE</span>
             <h2 class="section-title">名台词与「ミスター」词典</h2>
             <p class="section-desc">
-              拒绝多余修饰的冷冽词句——越是不肯轻易说出口的情感，越藏在看似尖锐的沉默缝隙里。
+              阳光越明亮，她的语气越冷静克制——越是不肯说出口的话，越像沉在水底的光。
             </p>
           </div>
 
-          <div class="quote-controls reveal">
-            <div class="filter-pills" role="tablist" aria-label="语录分类">
-              <button type="button" class="filter-pill is-active" data-quote-filter="all" role="tab" aria-selected="true">全部</button>
-              <button type="button" class="filter-pill" data-quote-filter="producer" role="tab" aria-selected="false">対プロデューサー</button>
-              <button type="button" class="filter-pill" data-quote-filter="solitude" role="tab" aria-selected="false">沉思独白</button>
-              <button type="button" class="filter-pill" data-quote-filter="stance" role="tab" aria-selected="false">处世态度</button>
+          <div class="quote-toolbar reveal">
+            <div class="pill-group" role="tablist" aria-label="台词分类">
+              <button type="button" class="seg-pill is-active" data-qfilter="all" role="tab" aria-selected="true">全部</button>
+              <button type="button" class="seg-pill" data-qfilter="producer" role="tab" aria-selected="false">対プロデューサー</button>
+              <button type="button" class="seg-pill" data-qfilter="solitude" role="tab" aria-selected="false">独白</button>
+              <button type="button" class="seg-pill" data-qfilter="stance" role="tab" aria-selected="false">态度</button>
             </div>
-            <button type="button" class="btn btn-subtle" id="random-quote-btn">
-              <span>随机一句</span>
-              <span class="mono">↻</span>
-            </button>
+            <button type="button" class="btn btn-glass btn-sm" id="random-quote-btn">随机一句 ↻</button>
           </div>
 
-          <article class="glass-card quote-stage reveal" id="quote-stage" aria-live="polite">
-            <div class="quote-mark" aria-hidden="true">“</div>
-            <div class="quote-body">
-              <p class="quote-source mono" id="quote-source">—</p>
+          <article class="glass-panel quote-stage reveal" aria-live="polite">
+            <span class="quote-glyph" aria-hidden="true">“</span>
+            <div class="quote-inner" id="quote-inner">
+              <p class="quote-src mono" id="quote-src">—</p>
               <blockquote class="quote-jp" id="quote-jp"></blockquote>
               <p class="quote-zh" id="quote-zh"></p>
             </div>
-            <div class="quote-footer">
+            <div class="quote-foot">
               <div class="quote-nav">
-                <button type="button" class="circle-btn" id="prev-quote" aria-label="上一句">←</button>
-                <span class="mono quote-counter" id="quote-counter">01 / 06</span>
-                <button type="button" class="circle-btn" id="next-quote" aria-label="下一句">→</button>
+                <button type="button" class="icon-circle" id="prev-quote" aria-label="上一句">←</button>
+                <span class="mono quote-count" id="quote-count">01 / 06</span>
+                <button type="button" class="icon-circle" id="next-quote" aria-label="下一句">→</button>
               </div>
-              <button type="button" class="mono copy-link-btn" id="copy-quote-btn">复制此句</button>
+              <button type="button" class="copy-ghost mono" id="copy-quote-btn">复制台词</button>
             </div>
           </article>
 
-          <!-- 「ミスター」称号墙 -->
-          <div class="mr-wall reveal">
-            <div class="mr-wall-head">
-              <span class="mono card-tag">LEXICON // THE "MR." COLLECTION</span>
-              <span class="mr-hint">悬停或点击查看语境</span>
+          <div class="glass-panel mr-box reveal">
+            <div class="mr-head">
+              <span class="mono profile-kicker">THE "MR." LEXICON</span>
+              <span class="mr-sub">点击或悬停称号查看语境</span>
             </div>
-            <div class="mr-chips" id="mr-chips"></div>
+            <div class="mr-list" id="mr-list"></div>
+            <p class="mr-desc" id="mr-desc"></p>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 03: ノクチル星图 / NOCTCHILL -->
+      <!-- ====================================================
+           04 / NOCTCHILL — 幼馴染星座
+           ==================================================== -->
       <section class="section" id="unit">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">03 / NOCTCHILL</span>
+            <span class="section-index mono">04 / NOCTCHILL</span>
             <h2 class="section-title">幼馴染の星图</h2>
             <p class="section-desc">
-              「さよなら、透明だった僕たち」——四个从小一起长大的孩子，以截然不同的光线与颜色，在名为青春的暮色水面彼此折射。
+              「さよなら、透明だった僕たち」——四个从小一起长大的孩子，像四束折射在水底的不同颜色的光。
             </p>
           </div>
 
-          <div class="unit-layout reveal">
-            <div class="glass-card constellation-card">
-              <svg viewBox="0 0 460 360" class="constellation-svg" aria-hidden="true">
-                <defs>
-                  <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#384D98" stop-opacity="0.32" />
-                    <stop offset="100%" stop-color="#384D98" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <circle cx="230" cy="180" r="150" fill="url(#haloGrad)" />
-                <circle class="orbit-ring" cx="230" cy="180" r="118" />
-                <circle class="orbit-ring dashed" cx="230" cy="180" r="152" />
-                <g class="constellation-lines">
+          <div class="unit-grid reveal">
+            <div class="glass-panel orbit-card">
+              <svg viewBox="0 0 460 360" class="orbit-svg" aria-hidden="true">
+                <circle class="orb-ring" cx="230" cy="180" r="118" />
+                <circle class="orb-ring orb-dash" cx="230" cy="180" r="154" />
+                <g class="orb-lines">
                   <line data-pair="toru-madoka" x1="115" y1="108" x2="335" y2="122" />
                   <line data-pair="madoka-koito" x1="335" y1="122" x2="148" y2="262" />
                   <line data-pair="madoka-hinana" x1="335" y1="122" x2="330" y2="258" />
@@ -418,206 +483,159 @@
                 </g>
               </svg>
 
-              <button
-                type="button"
-                class="star-node"
-                style="--x: 25%; --y: 30%; --mc: #50d0d0"
-                data-member="toru"
-              >
-                <span class="star-core"></span>
-                <span class="star-meta">
-                  <strong>浅倉 透</strong>
-                  <span class="mono">#50D0D0</span>
-                </span>
+              <button type="button" class="orb-node" style="--x: 25%; --y: 30%; --mc: #50d0d0" data-member="toru">
+                <span class="orb-dot"></span>
+                <span class="orb-tag"><strong>浅倉 透</strong><small class="mono">#50d0d0</small></span>
               </button>
 
-              <button
-                type="button"
-                class="star-node is-active"
-                style="--x: 72.8%; --y: 33.8%; --mc: #be1e3e"
-                data-member="madoka"
-              >
-                <span class="star-core"></span>
-                <span class="star-meta">
-                  <strong>樋口 円香</strong>
-                  <span class="mono">#BE1E3E</span>
-                </span>
+              <button type="button" class="orb-node is-active" style="--x: 72.8%; --y: 33.8%; --mc: #be1e3e" data-member="madoka">
+                <span class="orb-dot"></span>
+                <span class="orb-tag"><strong>樋口 円香</strong><small class="mono">#be1e3e</small></span>
               </button>
 
-              <button
-                type="button"
-                class="star-node"
-                style="--x: 32.2%; --y: 72.8%; --mc: #7967c3"
-                data-member="koito"
-              >
-                <span class="star-core"></span>
-                <span class="star-meta">
-                  <strong>福丸 小糸</strong>
-                  <span class="mono">#7967C3</span>
-                </span>
+              <button type="button" class="orb-node" style="--x: 32.2%; --y: 72.8%; --mc: #7967c3" data-member="koito">
+                <span class="orb-dot"></span>
+                <span class="orb-tag"><strong>福丸 小糸</strong><small class="mono">#7967c3</small></span>
               </button>
 
-              <button
-                type="button"
-                class="star-node"
-                style="--x: 71.7%; --y: 71.7%; --mc: #ffc639"
-                data-member="hinana"
-              >
-                <span class="star-core"></span>
-                <span class="star-meta">
-                  <strong>市川 雛菜</strong>
-                  <span class="mono">#FFC639</span>
-                </span>
+              <button type="button" class="orb-node" style="--x: 71.7%; --y: 71.7%; --mc: #ffc639" data-member="hinana">
+                <span class="orb-dot"></span>
+                <span class="orb-tag"><strong>市川 雛菜</strong><small class="mono">#ffc639</small></span>
               </button>
 
-              <div class="constellation-center mono" aria-hidden="true">
+              <div class="orb-center mono" aria-hidden="true">
                 <span>noctchill</span>
-                <small>#384D98</small>
+                <small>#384d98</small>
               </div>
             </div>
 
-            <article class="glass-card spotlight member-detail" id="member-detail" aria-live="polite">
-              <div class="card-head">
-                <span class="mono card-tag" id="member-role">NOCTCHILL · 02</span>
-                <span class="mono card-code" id="member-hex">#BE1E3E</span>
+            <article class="glass-panel member-panel" aria-live="polite">
+              <div class="panel-top">
+                <span class="mono profile-kicker" id="m-role">NOCTCHILL · 02</span>
+                <span class="mono m-hex" id="m-hex">#be1e3e</span>
               </div>
-              <div class="member-name-row">
-                <span class="member-accent-bar" id="member-bar"></span>
+              <div class="m-header">
+                <span class="m-bar" id="m-bar"></span>
                 <div>
-                  <h3 class="member-jp" id="member-jp">樋口 円香</h3>
-                  <p class="member-en mono" id="member-en">HIGUCHI MADOKA · CV: 土屋李央</p>
+                  <h3 id="m-jp">樋口 円香</h3>
+                  <p class="mono m-en" id="m-en">HIGUCHI MADOKA · CV: 土屋 李央</p>
                 </div>
               </div>
-              <p class="member-desc" id="member-desc"></p>
-              <div class="member-relation-box">
-                <span class="mono rel-label">円香视角 · RELATIONSHIP NOTE</span>
-                <p id="member-rel"></p>
+              <p class="m-desc" id="m-desc"></p>
+              <div class="m-note-box">
+                <span class="mono m-note-label">円香视角 · NOTE</span>
+                <p id="m-rel"></p>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 04: 乐章与唱片 / DISCOGRAPHY -->
+      <!-- ====================================================
+           05 / DISCOGRAPHY — 水晶透明碟片播放器
+           ==================================================== -->
       <section class="section" id="music">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">04 / DISCOGRAPHY</span>
-            <h2 class="section-title">乐章与唱片</h2>
+            <span class="section-index mono">05 / DISCOGRAPHY</span>
+            <h2 class="section-title">乐章与水晶碟片</h2>
             <p class="section-desc">
-              从透明易碎的蝶翼《夢見鳥》，到 2026 年全新个人曲《ダミーガール》——点击曲目切换视觉黑胶唱盘与原创微光音景。
+              从《夢見鳥》到 2026 年第二首个人曲《ダミーガール》——切换曲目可联动封面与原创水波音景。
             </p>
           </div>
 
-          <div class="music-layout reveal">
-            <article class="glass-card vinyl-stage">
-              <div class="vinyl-visual">
-                <div class="vinyl-sleeve">
-                  <img
-                    src="assets/motif-yumemidori.jpg"
-                    alt="当前曲目氛围封面视觉"
-                    id="vinyl-cover"
-                  />
-                  <div class="sleeve-gloss" aria-hidden="true"></div>
+          <div class="music-grid reveal">
+            <article class="glass-panel disc-card">
+              <div class="disc-stage">
+                <div class="disc-sleeve">
+                  <img id="disc-cover" src="assets/madoka-underwater.jpg" alt="当前曲目封面视觉" />
+                  <div class="disc-gloss" aria-hidden="true"></div>
                 </div>
-                <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
-                  <div class="vinyl-grooves"></div>
-                  <div class="vinyl-label" id="vinyl-label">
-                    <span class="mono">NCT</span>
-                    <span class="label-dot"></span>
+                <div class="crystal-disc" id="crystal-disc" aria-hidden="true">
+                  <div class="disc-rings"></div>
+                  <div class="disc-core">
+                    <span class="mono">noctchill</span>
+                    <i></i>
                   </div>
                 </div>
               </div>
 
-              <div class="now-playing">
-                <div class="np-meta">
-                  <span class="mono card-tag" id="np-type">SOLO 01</span>
-                  <span class="mono card-code" id="np-date">2021.01.20</span>
+              <div class="disc-info">
+                <div class="panel-top">
+                  <span class="mono profile-kicker" id="np-type">SOLO 1ST</span>
+                  <span class="mono m-hex" id="np-date">2021.01.20</span>
                 </div>
                 <h3 class="np-title" id="np-title">夢見鳥</h3>
-                <p class="np-album" id="np-album">COLORFUL FE@THERS -Stella-</p>
+                <p class="np-album" id="np-album"></p>
                 <p class="np-credits" id="np-credits"></p>
                 <p class="np-note" id="np-note"></p>
 
-                <div class="player-bar">
-                  <button type="button" class="play-btn" id="play-toggle" aria-pressed="false">
-                    <span id="play-icon">▶</span>
-                    <span id="play-text">氛围试听</span>
+                <div class="disc-actions">
+                  <button type="button" class="btn btn-crimson btn-sm" id="disc-play-btn" aria-pressed="false">
+                    <span id="disc-play-icon">▶</span>
+                    <span id="disc-play-label">微光试听</span>
                   </button>
-                  <div class="eq-bars" id="eq-bars" aria-hidden="true">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <div class="water-eq" id="water-eq" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                   </div>
                 </div>
-                <p class="tiny-disclaimer">
-                  ※ 点击「氛围试听」将播放浏览器实时合成的原创微光和弦音景（非官方原曲音频）。
-                </p>
+                <p class="tiny-note">※ 「微光试听」为浏览器实时合成的水晶和弦环境音（非官方原曲音频）。</p>
               </div>
             </article>
 
-            <div class="track-list" id="track-list" role="listbox" aria-label="曲目列表"></div>
+            <div class="track-stack" id="track-stack" role="listbox" aria-label="曲目列表"></div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 05: 纪念卡面履历 / ARCHIVE TIMELINE -->
+      <!-- ====================================================
+           06 / ARCHIVE — 2020–2026 纪念履历
+           ==================================================== -->
       <section class="section" id="archive">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">05 / ARCHIVE</span>
+            <span class="section-index mono">06 / ARCHIVE</span>
             <h2 class="section-title">纪念履历</h2>
             <p class="section-desc">
-              2020 至 2026，从最初的《カラカラカラ》到《Hug？》，见证那些被封存在透明玻璃壳里的每一次瞬间。
+              2020 至 2026，点击任意卡片查看主题与实装信息。
             </p>
           </div>
 
-          <div class="archive-banner glass-card reveal">
-            <img src="assets/motif-ginkgo.jpg" alt="雨夜柏油路与银杏叶氛围意象" />
-            <div class="archive-banner-overlay">
-              <span class="mono">FEATURED MOTIF · 2020.10.21</span>
-              <h3>【ギンコ・ビローバ】与雨夜的倒影</h3>
-              <p>银杏学名 Ginkgo biloba——微凉秋意、沥青路面与折射出的深绯微光。</p>
-            </div>
+          <div class="pill-group archive-filters reveal" role="tablist" aria-label="卡面筛选">
+            <button type="button" class="seg-pill is-active" data-cfilter="all" role="tab" aria-selected="true">全部记录</button>
+            <button type="button" class="seg-pill" data-cfilter="P-SSR" role="tab" aria-selected="false">P-SSR</button>
+            <button type="button" class="seg-pill" data-cfilter="UR" role="tab" aria-selected="false">UR</button>
+            <button type="button" class="seg-pill" data-cfilter="limited" role="tab" aria-selected="false">限定 / 特殊</button>
           </div>
 
-          <div class="filter-pills archive-filters reveal" role="tablist" aria-label="卡面筛选">
-            <button type="button" class="filter-pill is-active" data-card-filter="all" role="tab" aria-selected="true">全部记录</button>
-            <button type="button" class="filter-pill" data-card-filter="P-SSR" role="tab" aria-selected="false">P-SSR</button>
-            <button type="button" class="filter-pill" data-card-filter="UR" role="tab" aria-selected="false">UR</button>
-            <button type="button" class="filter-pill" data-card-filter="limited" role="tab" aria-selected="false">限定 / 特殊卡池</button>
-          </div>
-
-          <div class="timeline" id="timeline"></div>
+          <div class="archive-grid reveal" id="archive-grid"></div>
         </div>
       </section>
 
-      <!-- SECTION 06: 互动终端 / P-DESK TERMINAL -->
+      <!-- ====================================================
+           07 / P-DESK TERMINAL — 「ミスター」互动窗口
+           ==================================================== -->
       <section class="section" id="terminal">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">06 / P-DESK TERMINAL</span>
+            <span class="section-index mono">07 / P-DESK</span>
             <h2 class="section-title">「ミスター」互动终端</h2>
             <p class="section-desc">
-              如果你是 283 事务所的制作人，试着向她递交一项提案——看今天会收获怎样的冷淡回击。
+              选一个制作人日常提案，看看今天会被授予什么称号。
             </p>
           </div>
 
-          <div class="glass-card terminal-shell reveal">
-            <div class="terminal-topbar">
-              <div class="win-dots" aria-hidden="true">
-                <i></i><i></i><i></i>
-              </div>
-              <span class="mono terminal-path">283pro://noctchill/higuchi_madoka.log</span>
-              <span class="mono temp-badge" id="temp-badge">室温: 18°C · 距离感: 常规</span>
+          <div class="glass-panel terminal-card reveal">
+            <div class="term-top">
+              <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="mono term-path">noctchill://higuchi_madoka/memo.log</span>
+              <span class="mono term-temp" id="term-temp">水温 24°C · 常规距离</span>
             </div>
 
-            <div class="terminal-body">
-              <div class="prompt-grid" id="prompt-grid"></div>
+            <div class="term-prompts" id="term-prompts"></div>
 
-              <div class="terminal-output" id="terminal-output" aria-live="polite">
-                <div class="log-line system">
-                  <span class="mono">[SYSTEM]</span> 请在上方选择一项制作人提案，等待樋口円香的回复。
-                </div>
-              </div>
+            <div class="term-log" id="term-log" aria-live="polite">
+              <p class="log-sys"><span class="mono">[SYSTEM]</span> 请选择上方的一项提案。</p>
             </div>
           </div>
         </div>
@@ -626,38 +644,52 @@
 
     <!-- 页脚 -->
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container footer-row">
         <div>
-          <p class="footer-brand">
-            <span class="jp-foot">樋口円香</span>
-            <span class="mono"> · NOCTCHILL // 02</span>
+          <p class="footer-title">
+            <span>樋口円香</span>
+            <span class="mono"> · noctchill · #be1e3e</span>
           </p>
-          <p class="footer-disclaimer">
-            本页面为非官方粉丝致敬静态网站。角色姓名、设定、歌曲及卡面标题等相关版权归属于
+          <p class="footer-note">
+            本页面为非官方粉丝致敬静态站点。插画、视频、角色设定、歌曲与卡面名称版权均归属于
             BANDAI NAMCO Entertainment Inc. / 『アイドルマスター シャイニーカラーズ』官方。
           </p>
         </div>
-        <a href="#hero" class="back-top mono">↑ BACK TO TOP</a>
+        <a href="#hero" class="btn btn-glass btn-sm mono">↑ TOP</a>
       </div>
     </footer>
 
-    <!-- 详情弹窗 -->
-    <div class="modal-backdrop" id="card-modal" hidden>
-      <div class="glass-card modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button type="button" class="modal-close" id="modal-close" aria-label="关闭详情">✕</button>
-        <div class="card-head">
-          <span class="mono card-tag" id="modal-rarity">P-SSR</span>
-          <span class="mono card-code" id="modal-date">2020.05.22</span>
+    <!-- 高清看图 Lightbox -->
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lb-close" id="lb-close" aria-label="关闭大图">✕</button>
+      <button type="button" class="lb-arrow lb-prev" id="lb-prev" aria-label="上一张">←</button>
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="" />
+        <figcaption>
+          <strong id="lb-title"></strong>
+          <span class="mono" id="lb-meta"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lb-arrow lb-next" id="lb-next" aria-label="下一张">→</button>
+    </div>
+
+    <!-- 卡面详情 Modal -->
+    <div class="modal-mask" id="card-modal" hidden>
+      <div class="glass-panel modal-box" role="dialog" aria-modal="true" aria-labelledby="md-title">
+        <button type="button" class="lb-close modal-x" id="md-close" aria-label="关闭弹窗">✕</button>
+        <div class="panel-top">
+          <span class="mono profile-kicker" id="md-rarity">P-SSR</span>
+          <span class="mono m-hex" id="md-date">2020.05.22</span>
         </div>
-        <h3 class="modal-title" id="modal-title">【カラカラカラ】</h3>
-        <p class="modal-sub mono" id="modal-pool">初始实装 · 聲魚</p>
-        <p class="modal-desc" id="modal-desc"></p>
-        <div class="modal-tags" id="modal-tags"></div>
+        <h3 class="md-title" id="md-title"></h3>
+        <p class="md-pool mono" id="md-pool"></p>
+        <p class="md-desc" id="md-desc"></p>
+        <div class="md-tags" id="md-tags"></div>
       </div>
     </div>
 
-    <!-- 复制成功轻提示 -->
-    <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+    <!-- 轻提示 Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
   </body>
