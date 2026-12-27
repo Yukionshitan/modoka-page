@@ -227,20 +227,6 @@ const TRACKS = [
   },
 ];
 
-const CARDS = [
-  { date: "2020.05.22", title: "【カラカラカラ】", rarity: "P-SSR", limited: false, pool: "初期 · 聲魚", desc: "樋口円香首张 P-SSR，以空壳与回响确立了她冷静锋利的人物基调。", tags: ["初始 P-SSR", "经典代表"] },
-  { date: "2020.10.21", title: "【ギンコ・ビローバ】", rarity: "P-SSR", limited: true, pool: "期間限", desc: "以银杏学名 Ginkgo biloba 命名，秋日微凉光影里的试探与余韵。", tags: ["限定", "秋日银杏"] },
-  { date: "2021.08.31", title: "【ピトス・エルピス】", rarity: "P-SSR", limited: true, pool: "期間限", desc: "借喻潘多拉之匣与希望，沉默之下潜藏的情感在此时浮现裂隙。", tags: ["限定", "神话意象"] },
-  { date: "2022.12.09", title: "【Merry】", rarity: "P-SSR", limited: true, pool: "トワコレ", desc: "冬日柔和光影下难得松弛下来的细腻瞬间。", tags: ["トワコレ", "冬日氛围"] },
-  { date: "2023.03.03", title: "【バグ・ル】", rarity: "P-SSR", limited: true, pool: "マイコレ（含夢見鳥2DMV）", desc: "伴随《夢見鳥》2DMV 登场的纪念卡面，将透明气泡感推向极致。", tags: ["マイコレ", "夢見鳥 2DMV"] },
-  { date: "2023.07.31", title: "【キン・コン】", rarity: "P-SSR", limited: true, pool: "期間限", desc: "夏日微风与轻脆回响间的微妙距离感。", tags: ["限定", "夏日"] },
-  { date: "2024.02.19", title: "【フリークス・アリー】", rarity: "P-SSR", limited: false, pool: "恒常", desc: "冷调都市霓虹与利落气质的结合。", tags: ["恒常", "都市光影"] },
-  { date: "2024.07.18", title: "【ジャンク・ション】", rarity: "P-SSR", limited: true, pool: "パラコレ", desc: "命运交汇点的平行视角，极具张力的构图。", tags: ["パラコレ", "平行意象"] },
-  { date: "2025.07.08", title: "【アマテラス】", rarity: "UR", limited: false, pool: "プラチナ（新稀有度 UR）", desc: "2025 年实装的 UR 卡面，极具冲击力的光线与视觉表现。", tags: ["UR", "2025"] },
-  { date: "2026.06.09", title: "【ダイヤモンド・クラリティ】", rarity: "P-SSR", limited: true, pool: "期間限（婚纱）", desc: "如同钻石般清澈折射的纯白光影。", tags: ["限定", "2026"] },
-  { date: "2026.09.29", title: "【Hug？】", rarity: "P-SSR", limited: true, pool: "キャスコレ", desc: "带着疑问号的距离试探，克制而留白。", tags: ["キャスコレ", "2026"] },
-];
-
 const PROMPTS = [
   {
     label: "熬夜提交企划",
@@ -1328,65 +1314,281 @@ TRACKS.forEach((t, i) => {
 selectTrack(0, true);
 syncSoundUI();
 
-// ---------- 纪念履历与详情 Modal ----------
+// ---------- 全卡面图鉴与详情 ----------
 const archiveGrid = document.getElementById("archive-grid");
 const cardModal = document.getElementById("card-modal");
+const archiveQuery = document.getElementById("archive-query");
+const archiveRarity = document.getElementById("archive-rarity");
+const archivePool = document.getElementById("archive-pool");
+const archiveSort = document.getElementById("archive-sort");
+const archiveEmpty = document.getElementById("archive-empty");
+const archiveResult = document.getElementById("archive-result");
+const mdImg = document.getElementById("md-img");
+const mdImgFallback = document.getElementById("md-img-fallback");
+const mdFavorite = document.getElementById("md-favorite");
+const POOL_LABELS = {
+  GeneralGasha: "常驻卡池", LimitedGasha: "期间限定", TwilightCollection: "Twilight Collection",
+  MySongCollection: "My Song Collection", ParallelCollection: "Parallel Collection",
+  CastingCollection: "Casting Collection", IdolRoad: "偶像之路",
+  Events: "活动报酬", FesReward: "Fes 报酬", Present: "赠送",
+  IllustGasha: "插画卡池", PaidGasha: "付费卡池", FantasyGasha: "Fantasy 卡池",
+  BirthdayGasha: "生日卡池", PreludeCollection: "Prelude Collection",
+  REFRAC7IONS: "REFRAC7IONS", PCup: "P-Cup 报酬"
+};
+const rarityRank = { UR: 0, SSR: 1, SR: 2, R: 3 };
+const normalizeCardText = (value) => String(value || "").normalize("NFKC").toLocaleLowerCase().trim();
+const labelPool = (card) => POOL_LABELS[card.pool] || card.pool;
+const labelType = (card) => card.rarity.startsWith("P_") ? "制作卡" : "支援卡";
+const labelRarity = (card) => card.rarity.replace("_", "-");
 let cFilter = "all";
+let favoriteIds = new Set();
+let visibleCards = [];
+let modalCards = [];
+let modalIndex = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem("madoka-card-favorites") || "[]");
+  if (Array.isArray(saved)) favoriteIds = new Set(saved.filter(id => CARDS.some(c => c.id === id)));
+} catch {}
+
+function updateArchiveCounts() {
+  const p = CARDS.filter(c => c.rarity.startsWith("P_")).length;
+  const support = CARDS.length - p;
+  [["archive-total",CARDS.length],["archive-p-total",p],["archive-s-total",support],
+   ["archive-fav-total",favoriteIds.size],["archive-tab-all",CARDS.length],["archive-tab-p",p],
+   ["archive-tab-s",support],["archive-tab-fav",favoriteIds.size]].forEach(([id,value]) => {
+    document.getElementById(id).textContent = value;
+  });
+}
+
+function renderFavoriteButton(button, card, short = false) {
+  const saved = favoriteIds.has(card.id);
+  button.setAttribute("aria-pressed", String(saved));
+  button.setAttribute("aria-label", (saved ? "移除收藏 " : "收藏 ") + card.title);
+  button.title = saved ? "移除收藏" : "收藏";
+  button.textContent = short ? (saved ? "♥" : "♡") : (saved ? "♥ 已收藏" : "♡ 收藏");
+}
+
+function toggleFavorite(card) {
+  if (favoriteIds.has(card.id)) favoriteIds.delete(card.id);
+  else favoriteIds.add(card.id);
+  try {
+    localStorage.setItem("madoka-card-favorites", JSON.stringify([...favoriteIds]));
+  } catch {
+    showToast("浏览器不允许存储，收藏仅在本次打开时保留");
+  }
+  updateArchiveCounts();
+  if (cFilter === "favorites") {
+    const focused = document.activeElement;
+    const wasGridFocus = archiveGrid.contains(focused);
+    renderArchive();
+    if (wasGridFocus) {
+      const nextButton = [...archiveGrid.querySelectorAll(".arch-favorite")].find(el => el.dataset.id === card.id);
+      (nextButton || document.querySelector('[data-cfilter="favorites"]')).focus({ preventScroll: true });
+    }
+  } else {
+    const btn = [...archiveGrid.querySelectorAll(".arch-favorite")].find(item => item.dataset.id === card.id);
+    if (btn) renderFavoriteButton(btn, card, true);
+  }
+  if (!cardModal.hidden && modalCards[modalIndex]) renderFavoriteButton(mdFavorite, modalCards[modalIndex]);
+}
+
+function filterCards() {
+  const query = normalizeCardText(archiveQuery.value);
+  const words = query.split(/\s+/).filter(Boolean);
+  const rarity = archiveRarity.value;
+  const pool = archivePool.value;
+  const filtered = CARDS.filter(c => {
+    if (cFilter === "favorites" && !favoriteIds.has(c.id)) return false;
+    if ((cFilter === "P" || cFilter === "S") && !c.rarity.startsWith(cFilter + "_")) return false;
+    if (rarity !== "all" && c.rarity.split("_")[1] !== rarity) return false;
+    if (pool !== "all" && c.pool !== pool) return false;
+    const haystack = normalizeCardText([c.title,c.date,c.rarity,labelRarity(c),labelType(c),labelPool(c),c.pool].join(" "));
+    return words.every(word => haystack.includes(word));
+  });
+  const byNewest = (a,b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "ja");
+  if (archiveSort.value === "old") return filtered.sort((a,b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, "ja"));
+  if (archiveSort.value === "rarity") return filtered.sort((a,b) => rarityRank[a.rarity.split("_")[1]] - rarityRank[b.rarity.split("_")[1]] || byNewest(a,b));
+  if (archiveSort.value === "name") return filtered.sort((a,b) => a.title.localeCompare(b.title, "ja") || byNewest(a,b));
+  return filtered.sort(byNewest);
+}
+
+function showCardImage(img, fallback, card, lazy = true) {
+  img.onload = () => { img.hidden = false; fallback.hidden = true; };
+  img.onerror = () => { img.hidden = true; fallback.hidden = false; };
+  img.hidden = false;
+  fallback.hidden = true;
+  img.alt = card.title + " " + labelRarity(card);
+  img.width = 1136;
+  img.height = 640;
+  img.loading = lazy ? "lazy" : "eager";
+  img.decoding = "async";
+  img.src = card.img;
+}
 
 function openModal(card) {
   modalTrigger = document.activeElement;
-  document.getElementById("md-rarity").textContent = card.rarity;
-  document.getElementById("md-date").textContent = card.date;
-  document.getElementById("md-title").textContent = card.title;
-  document.getElementById("md-pool").textContent = card.pool;
-  document.getElementById("md-desc").textContent = card.desc;
-  const wrap = document.getElementById("md-tags");
-  wrap.innerHTML = "";
-  card.tags.forEach((t) => {
-    const s = document.createElement("span");
-    s.className = "md-tag";
-    s.textContent = t;
-    wrap.appendChild(s);
-  });
+  modalCards = [...visibleCards];
+  modalIndex = Math.max(0, modalCards.findIndex(c => c.id === card.id));
+  if (!modalCards.length) { modalCards = [card]; modalIndex = 0; }
   cardModal.hidden = false;
   syncBodyLock();
+  renderCardDetail();
   document.getElementById("md-close").focus({ preventScroll: true });
   playDroplet(560);
+}
+
+function renderCardDetail() {
+  const card = modalCards[modalIndex];
+  if (!card) return;
+  showCardImage(mdImg, mdImgFallback, card, false);
+  document.getElementById("md-rarity").textContent = labelRarity(card);
+  document.getElementById("md-date").textContent = card.date;
+  document.getElementById("md-title").textContent = card.title;
+  document.getElementById("md-pool").textContent = labelPool(card) === card.pool ? card.pool : labelPool(card) + " · " + card.pool;
+  document.getElementById("md-source").href = card.url;
+  document.getElementById("md-original").href = card.img;
+  document.getElementById("md-count").textContent = `${modalIndex + 1} / ${modalCards.length}`;
+  const note = document.getElementById("md-desc");
+  note.hidden = !card.note;
+  note.textContent = card.note ? "主页笔记 · " + card.note : "";
+  const wrap = document.getElementById("md-tags");
+  wrap.replaceChildren(...[labelType(card), labelRarity(card), labelPool(card)].map(text => {
+    const tag = document.createElement("span");
+    tag.className = "md-tag";
+    tag.textContent = text;
+    return tag;
+  }));
+  document.getElementById("md-prev").disabled = modalCards.length < 2;
+  document.getElementById("md-next").disabled = modalCards.length < 2;
+  renderFavoriteButton(mdFavorite, card);
+}
+
+function stepCardDetail(offset) {
+  if (modalCards.length < 2) return;
+  modalIndex = (modalIndex + offset + modalCards.length) % modalCards.length;
+  renderCardDetail();
 }
 
 function closeModal() {
   if (cardModal.hidden) return;
   cardModal.hidden = true;
   syncBodyLock();
-  modalTrigger?.focus?.({ preventScroll: true });
+  (modalTrigger?.isConnected ? modalTrigger : archiveQuery).focus({ preventScroll: true });
   modalTrigger = null;
+  modalCards = [];
 }
 
 document.getElementById("md-close").addEventListener("click", closeModal);
+document.getElementById("md-prev").addEventListener("click", () => stepCardDetail(-1));
+document.getElementById("md-next").addEventListener("click", () => stepCardDetail(1));
+mdFavorite.addEventListener("click", () => {
+  if (modalCards[modalIndex]) toggleFavorite(modalCards[modalIndex]);
+});
 cardModal.addEventListener("click", (e) => { if (e.target === cardModal) closeModal(); });
 
 function renderArchive() {
-  archiveGrid.innerHTML = "";
-  CARDS.filter((c) => cFilter === "all" || (cFilter === "limited" ? c.limited : c.rarity === cFilter)).forEach((c) => {
-    const el = document.createElement("button");
-    el.type = "button";
-    el.className = `arch-card${c.rarity === "UR" ? " is-ur" : ""}`;
-    el.innerHTML = `<div class="arch-top"><span class="mono arch-date">${c.date}</span><span class="mono arch-badge">${c.rarity}${c.limited ? " · LTD" : ""}</span></div><h3>${c.title}</h3><p>${c.pool}</p>`;
-    el.addEventListener("click", () => openModal(c));
-    archiveGrid.appendChild(el);
+  visibleCards = filterCards();
+  archiveResult.textContent = `${visibleCards.length} / ${CARDS.length} 张卡`;
+  archiveEmpty.hidden = visibleCards.length > 0;
+  archiveGrid.hidden = !visibleCards.length;
+  const nodes = visibleCards.map((card, index) => {
+    const item = document.createElement("article");
+    item.className = `arch-card arch-${card.rarity.split("_")[1].toLowerCase()}`;
+    item.style.setProperty("--card-delay", `${Math.min(index, 9) * 28}ms`);
+    item.dataset.cardId = card.id;
+    const open = document.createElement("button");
+    open.className = "arch-open";
+    open.type = "button";
+    open.setAttribute("aria-label", `查看 ${card.title} ${labelRarity(card)}`);
+    const visual = document.createElement("div");
+    visual.className = "arch-visual";
+    const img = document.createElement("img");
+    const fallback = document.createElement("span");
+    fallback.className = "arch-image-fallback";
+    fallback.textContent = "原图暂未加载 · 可查看详情";
+    visual.append(img, fallback);
+    showCardImage(img, fallback, card, index > 1);
+    const badge = document.createElement("span");
+    badge.className = "mono arch-badge";
+    badge.textContent = labelRarity(card);
+    visual.appendChild(badge);
+    const body = document.createElement("div");
+    body.className = "arch-body";
+    const title = document.createElement("h3");
+    title.textContent = card.title;
+    const meta = document.createElement("div");
+    meta.className = "arch-top";
+    const time = document.createElement("time");
+    time.className = "mono arch-date";
+    time.dateTime = card.date;
+    time.textContent = card.date;
+    const pool = document.createElement("span");
+    pool.className = "arch-pool";
+    pool.textContent = labelPool(card);
+    pool.title = card.pool;
+    meta.append(time, pool);
+    body.append(title, meta);
+    open.append(visual, body);
+    open.addEventListener("click", () => openModal(card));
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      item.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
+        const rect = item.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        item.style.setProperty("--tilt-x", `${(0.5 - y) * 5}deg`);
+        item.style.setProperty("--tilt-y", `${(x - 0.5) * 6}deg`);
+        item.style.setProperty("--glint-x", `${x * 100}%`);
+        item.style.setProperty("--glint-y", `${y * 100}%`);
+      }, { passive: true });
+      item.addEventListener("pointerleave", () => {
+        ["--tilt-x","--tilt-y","--glint-x","--glint-y"].forEach(prop => item.style.removeProperty(prop));
+      });
+    }
+    const fav = document.createElement("button");
+    fav.type = "button";
+    fav.className = "arch-favorite";
+    fav.dataset.id = card.id;
+    renderFavoriteButton(fav, card, true);
+    fav.addEventListener("click", () => toggleFavorite(card));
+    item.append(open, fav);
+    return item;
   });
+  archiveGrid.replaceChildren(...nodes);
 }
 
-document.querySelectorAll("[data-cfilter]").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-cfilter]").forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-      b.setAttribute("aria-selected", String(b === btn));
-    });
-    cFilter = btn.dataset.cfilter;
-    renderArchive();
-  })
-);
+const archiveTabs = [...document.querySelectorAll("[data-cfilter]")];
+function selectArchiveFilter(filter) {
+  cFilter = filter;
+  archiveTabs.forEach(btn => {
+    const selected = btn.dataset.cfilter === filter;
+    btn.classList.toggle("is-active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+  });
+  renderArchive();
+}
+archiveTabs.forEach(btn => btn.addEventListener("click", () => selectArchiveFilter(btn.dataset.cfilter)));
+[...new Set(CARDS.map(c => c.pool))].sort((a,b) => (POOL_LABELS[a] || a).localeCompare(POOL_LABELS[b] || b, "zh")).forEach(pool => {
+  const option = document.createElement("option");
+  option.value = pool;
+  option.textContent = POOL_LABELS[pool] || pool;
+  archivePool.appendChild(option);
+});
+archiveQuery.addEventListener("input", renderArchive);
+[archiveRarity,archivePool,archiveSort].forEach(el => el.addEventListener("change", renderArchive));
+function resetArchive() {
+  archiveQuery.value = "";
+  archiveRarity.value = "all";
+  archivePool.value = "all";
+  archiveSort.value = "new";
+  selectArchiveFilter("all");
+}
+document.getElementById("archive-reset").addEventListener("click", resetArchive);
+document.getElementById("archive-empty-reset").addEventListener("click", () => {
+  resetArchive();
+  archiveQuery.focus({ preventScroll: true });
+});
+updateArchiveCounts();
 renderArchive();
 
 // ---------- 互动终端 ----------
@@ -1459,9 +1661,12 @@ document.addEventListener("keydown", (e) => {
   } else if (!lightbox.hidden && e.key === "ArrowRight") {
     e.preventDefault();
     openLightbox(lbIndex + 1);
+  } else if (!cardModal.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    e.preventDefault();
+    stepCardDetail(e.key === "ArrowLeft" ? -1 : 1);
   } else if (e.key === "Tab") {
     const overlay = !lightbox.hidden ? lightbox : !cardModal.hidden ? cardModal : null;
-    const focusables = overlay ? Array.from(overlay.querySelectorAll("button:not([disabled])"))
+    const focusables = overlay ? Array.from(overlay.querySelectorAll("button:not([disabled]), a[href]"))
       : document.body.classList.contains("is-zen") ? [zenExit] : [];
     if (!focusables.length) return;
     const first = focusables[0];

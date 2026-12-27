@@ -38,7 +38,7 @@
           <a href="#quotes">语录</a>
           <a href="#unit">星图</a>
           <a href="#music">乐章</a>
-          <a href="#archive">履历</a>
+          <a href="#archive">图鉴</a>
           <a href="#terminal">终端</a>
         </nav>
 
@@ -85,7 +85,7 @@
         <a href="#quotes">03 · 语录 / MONOLOGUE</a>
         <a href="#unit">04 · 星图 / NOCTCHILL</a>
         <a href="#music">05 · 乐章 / DISCOGRAPHY</a>
-        <a href="#archive">06 · 履历 / ARCHIVE</a>
+        <a href="#archive">06 · 图鉴 / CARD ARCHIVE</a>
         <a href="#terminal">07 · 终端 / P-DESK</a>
       </div>
     </header>
@@ -625,26 +625,60 @@
       </section>
 
       <!-- ====================================================
-           06 / ARCHIVE — 2020–2026 纪念履历
+           06 / ARCHIVE — 全卡面图鉴
            ==================================================== -->
-      <section class="section" id="archive">
+      <section class="section archive-section" id="archive">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index mono">06 / ARCHIVE</span>
-            <h2 class="section-title">纪念履历</h2>
-            <p class="section-desc">
-              2020 至 2026，点击任意卡片查看主题与实装信息。
-            </p>
+            <span class="section-index mono">06 / CARD ARCHIVE</span>
+            <h2 class="section-title">円香 · 全卡面图鉴</h2>
+            <p class="section-desc">制作与支援卡统一收录。按稀有度、入手方式或时间浏览，点击封面查看大图与卡片详情。</p>
           </div>
-
-          <div class="pill-group archive-filters reveal" role="tablist" aria-label="卡面筛选">
-            <button type="button" class="seg-pill is-active" data-cfilter="all" role="tab" aria-selected="true">全部记录</button>
-            <button type="button" class="seg-pill" data-cfilter="P-SSR" role="tab" aria-selected="false">P-SSR</button>
-            <button type="button" class="seg-pill" data-cfilter="UR" role="tab" aria-selected="false">UR</button>
-            <button type="button" class="seg-pill" data-cfilter="limited" role="tab" aria-selected="false">限定 / 特殊</button>
+          <div class="archive-console glass-panel reveal">
+            <div class="archive-console-head">
+              <div>
+                <p class="archive-kicker mono">MADOKA COLLECTION</p>
+                <h3><span id="archive-total">52</span> <span>张卡片</span></h3>
+                <p class="archive-snapshot">资料快照 · 2026.12.27</p>
+              </div>
+              <div class="archive-metric-row">
+                <div class="archive-metric"><b id="archive-p-total">17</b><span>制作 P</span></div>
+                <div class="archive-metric"><b id="archive-s-total">35</b><span>支援 S</span></div>
+                <div class="archive-metric"><b id="archive-fav-total">0</b><span>已收藏</span></div>
+              </div>
+            </div>
+            <div class="archive-tabs" role="group" aria-label="卡片类型">
+              <button type="button" class="archive-tab is-active" data-cfilter="all" aria-pressed="true">全部 <span id="archive-tab-all">52</span></button>
+              <button type="button" class="archive-tab" data-cfilter="P" aria-pressed="false">制作 <span id="archive-tab-p">17</span></button>
+              <button type="button" class="archive-tab" data-cfilter="S" aria-pressed="false">支援 <span id="archive-tab-s">35</span></button>
+              <button type="button" class="archive-tab" data-cfilter="favorites" aria-pressed="false">♡ 收藏 <span id="archive-tab-fav">0</span></button>
+            </div>
+            <div class="archive-controls">
+              <label class="archive-search" for="archive-query">
+                <span aria-hidden="true">⌕</span>
+                <input id="archive-query" type="search" aria-label="搜索卡片" placeholder="搜索卡名、年份、入手方式" autocomplete="off" />
+              </label>
+              <label class="archive-select"><span>稀有度</span><select id="archive-rarity" aria-label="稀有度">
+                <option value="all">全部</option><option value="UR">UR</option><option value="SSR">SSR</option><option value="SR">SR</option><option value="R">R</option>
+              </select></label>
+              <label class="archive-select"><span>入手方式</span><select id="archive-pool" aria-label="入手方式"><option value="all">全部</option></select></label>
+              <label class="archive-select"><span>排序</span><select id="archive-sort" aria-label="排序">
+                <option value="new">最新优先</option><option value="old">最早优先</option><option value="rarity">稀有度</option><option value="name">卡名</option>
+              </select></label>
+            </div>
+            <div class="archive-result-bar">
+              <p id="archive-result" role="status" aria-live="polite">52 / 52 张卡</p>
+              <button type="button" class="archive-reset" id="archive-reset">重置筛选</button>
+            </div>
           </div>
-
-          <div class="archive-grid reveal" id="archive-grid"></div>
+          <div class="archive-grid" id="archive-grid" aria-label="卡片图鉴"></div>
+          <div class="archive-empty glass-panel" id="archive-empty" hidden>
+            <span aria-hidden="true">✧</span><h3>没有找到匹配的卡片</h3>
+            <p>尝试更换关键词、稀有度或清空筛选。</p>
+            <button type="button" class="btn btn-glass btn-sm" id="archive-empty-reset">显示全部</button>
+          </div>
+          <p class="archive-source mono">数据与卡图来自 <a href="https://shinycolors.moe/idolinfo?idolid=21" target="_blank" rel="noopener noreferrer">ShinyColorsDB ↗</a>，卡图版权归 BANDAI NAMCO Entertainment Inc.；收藏仅保存在当前浏览器。</p>
+          <noscript><p class="archive-source">请启用 JavaScript 浏览图鉴，或直接打开 <a href="https://shinycolors.moe/idolinfo?idolid=21">资料库原页</a>。</p></noscript>
         </div>
       </section>
 
@@ -709,24 +743,41 @@
       <button type="button" class="lb-arrow lb-next" id="lb-next" aria-label="下一张">→</button>
     </div>
 
-    <!-- 卡面详情 Modal -->
+    <!-- 卡面图鉴详情 -->
     <div class="modal-mask" id="card-modal" hidden>
-      <div class="glass-panel modal-box" role="dialog" aria-modal="true" aria-labelledby="md-title">
-        <button type="button" class="lb-close modal-x" id="md-close" aria-label="关闭弹窗">✕</button>
-        <div class="panel-top">
-          <span class="mono profile-kicker" id="md-rarity">P-SSR</span>
-          <span class="mono m-hex" id="md-date">2020.05.22</span>
+      <div class="glass-panel modal-box card-detail" role="dialog" aria-modal="true" aria-labelledby="md-title">
+        <div class="card-detail-closebar"><button type="button" class="lb-close modal-x" id="md-close" aria-label="关闭弹窗">✕</button></div>
+        <div class="card-detail-image">
+          <div id="md-img-fallback" class="arch-image-fallback" hidden>原图暂未加载</div>
+          <img id="md-img" alt="" />
         </div>
-        <h3 class="md-title" id="md-title"></h3>
-        <p class="md-pool mono" id="md-pool"></p>
-        <p class="md-desc" id="md-desc"></p>
-        <div class="md-tags" id="md-tags"></div>
+        <div class="card-detail-body">
+          <div class="panel-top">
+            <span class="mono profile-kicker" id="md-rarity"></span>
+            <span class="mono m-hex" id="md-date"></span>
+          </div>
+          <h3 class="md-title" id="md-title"></h3>
+          <p class="md-pool mono" id="md-pool"></p>
+          <p class="md-desc" id="md-desc" hidden></p>
+          <div class="md-tags" id="md-tags"></div>
+          <div class="card-detail-actions">
+            <a class="btn btn-crimson btn-sm" id="md-source" target="_blank" rel="noopener noreferrer">资料库详情 ↗</a>
+            <a class="btn btn-glass btn-sm" id="md-original" target="_blank" rel="noopener noreferrer">打开原图 ↗</a>
+            <button class="btn btn-glass btn-sm" type="button" id="md-favorite" aria-pressed="false">♡ 收藏</button>
+          </div>
+          <div class="card-detail-nav">
+            <button type="button" class="icon-circle" id="md-prev" aria-label="上一张卡片">←</button>
+            <span class="mono" id="md-count" aria-live="polite"></span>
+            <button type="button" class="icon-circle" id="md-next" aria-label="下一张卡片">→</button>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- 轻提示 Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="cards-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
