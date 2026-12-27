@@ -4,8 +4,8 @@
 
 const DOSSIER_IMAGE = {
   src: "assets/madoka-underwater.jpg",
-  title: "水面与光 · 主视觉",
-  meta: "KEY VISUAL · UPLOADED ART"
+  title: "水面与光 · アマテラス",
+  meta: "P-UR · 2025.07.08"
 };
 
 const MEMBERS = {
@@ -33,7 +33,7 @@ const MEMBERS = {
     jp: "福丸 小糸",
     en: "FUKUMARU KOITO · CV: 田嶌 紗蘭",
     desc: "认真努力又爱逞强的青梅竹马。即使担心自己跟不上大家的节奏，也一直踮起脚尖向前跑。",
-    rel: "幼时便相识，两人在高中再次成为同伴。圆香会关心小糸，也会肯定她为目标付出的努力。",
+    rel: "幼时便相识，两人在高中再次成为同伴。円香会关心小糸，也会肯定她为目标付出的努力。",
     note: 659.25,
   },
   hinana: {
@@ -184,31 +184,47 @@ const themeToggle = document.getElementById("theme-toggle");
 const themeLabel = document.getElementById("theme-label");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const themeIcon = themeToggle.querySelector("svg");
+const moonIcon = themeIcon.innerHTML;
+const sunIcon = '<circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/>';
+
 function applyTheme(isNight) {
   document.body.dataset.theme = isNight ? "night" : "daylight";
   themeToggle.setAttribute("aria-pressed", String(isNight));
   themeLabel.textContent = isNight ? "深色" : "浅色";
-  if (themeColorMeta) themeColorMeta.setAttribute("content", isNight ? "#202026" : "#f5f3f0");
-  try {
-    localStorage.setItem("madoka-theme", isNight ? "night" : "daylight");
-  } catch {}
-
+  themeIcon.innerHTML = isNight ? sunIcon : moonIcon;
+  themeToggle.title = isNight ? "切换为浅色" : "切换为深色";
+  if (themeColorMeta) themeColorMeta.content = isNight ? "#141822" : "#fafaf8";
 }
 
-try {
-  if (localStorage.getItem("madoka-theme") === "night") {
-    document.body.dataset.theme = "night";
-    themeToggle.setAttribute("aria-pressed", "true");
-    themeLabel.textContent = "深色";
-    if (themeColorMeta) themeColorMeta.setAttribute("content", "#202026");
-  }
-} catch {}
+let useNight = false;
+try { useNight = localStorage.getItem("madoka-theme") === "night"; } catch {}
+applyTheme(useNight);
 
 themeToggle.addEventListener("click", () => {
-  const nextNight = document.body.dataset.theme !== "night";
-  applyTheme(nextNight);
-
+  useNight = !useNight;
+  try { localStorage.setItem("madoka-theme", useNight ? "night" : "daylight"); } catch {}
+  if (!document.startViewTransition || reducedMotion.matches) return applyTheme(useNight);
+  const rect = themeToggle.getBoundingClientRect();
+  const x = rect.x + rect.width / 2;
+  const y = rect.y + rect.height / 2;
+  const radius = Math.hypot(Math.max(innerWidth - x, x), Math.max(innerHeight - y, y));
+  const style = document.documentElement.style;
+  style.setProperty("--x", x + "px");
+  style.setProperty("--y", y + "px");
+  style.setProperty("--r", Math.ceil(radius) + "px");
+  document.startViewTransition(() => applyTheme(useNight));
 });
+
+function revealChange(element) {
+  if (reducedMotion.matches) return;
+  element.getAnimations().forEach(animation => animation.cancel());
+  element.animate(
+    [{ opacity: 0.3, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+    { duration: 400, easing: "cubic-bezier(.2,.72,.18,1)" }
+  );
+}
 
 const siteHeader = document.getElementById("site-header");
 const menuBtn = document.getElementById("menu-btn");
@@ -216,17 +232,37 @@ const mobileMenu = document.getElementById("mobile-menu");
 
 function closeMobileMenu() {
   menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-label", "展开导航");
   mobileMenu.hidden = true;
 }
 
 menuBtn.addEventListener("click", () => {
   const open = menuBtn.getAttribute("aria-expanded") === "true";
   menuBtn.setAttribute("aria-expanded", String(!open));
+  menuBtn.setAttribute("aria-label", open ? "展开导航" : "收起导航");
   mobileMenu.hidden = open;
 });
+matchMedia("(min-width: 951px)").addEventListener("change", closeMobileMenu);
+siteHeader.querySelector(".brand").addEventListener("click", closeMobileMenu);
 mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileMenu));
 document.addEventListener("click", (e) => {
   if (!mobileMenu.hidden && !siteHeader.contains(e.target)) closeMobileMenu();
+});
+
+// Distant links can cross dozens of screens. Keep native history and focus,
+// but replace the long scroll with a brief fade into the destination.
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
+      event.altKey || event.shiftKey || reducedMotion.matches) return;
+  const anchor = event.target.closest('a[href^="#"]');
+  const target = anchor && document.getElementById(anchor.hash.slice(1));
+  if (!target || Math.abs(target.getBoundingClientRect().top) < 2 * innerHeight) return;
+  const root = document.documentElement;
+  root.style.scrollBehavior = "auto";
+  requestAnimationFrame(() => {
+    root.style.removeProperty("scroll-behavior");
+    target.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
+  });
 });
 
 // ---------- 导航高亮 & 滚动显现 ----------
@@ -254,7 +290,7 @@ const revealObs = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+document.querySelectorAll(".reveal, .chapter-title, .chapter-quote, .chapter-still, .section-head").forEach((el) => revealObs.observe(el));
 
 // ---------- 主视觉 3D 轻微视差 ----------
 const tiltCard = document.querySelector(".tilt-card");
@@ -340,7 +376,10 @@ function updateStoryToggle() {
   storyToggleAll.setAttribute("aria-expanded", String(allOpen));
   storyToggleAll.textContent = allOpen ? "收起补充情节" : "展开补充情节";
 }
-storyDetails.forEach(section => section.addEventListener("toggle", updateStoryToggle));
+storyDetails.forEach(section => section.addEventListener("toggle", () => {
+  section.querySelector(".spoiler-label").textContent = section.open ? "收起" : "展开";
+  updateStoryToggle();
+}));
 storyToggleAll.addEventListener("click", () => {
   const shouldOpen = !storyDetails.every(section => section.open);
   storyDetails.forEach(section => { section.open = shouldOpen; });
@@ -402,7 +441,10 @@ const orbLines = document.querySelectorAll(".orb-lines line");
 function pickMember(key) {
   const m = MEMBERS[key];
   if (!m) return;
-  orbNodes.forEach((n) => n.classList.toggle("is-active", n.dataset.member === key));
+  orbNodes.forEach((n) => {
+    n.classList.toggle("is-active", n.dataset.member === key);
+    n.setAttribute("aria-pressed", String(n.dataset.member === key));
+  });
   document.getElementById("m-role").textContent = m.role;
   document.getElementById("m-hex").textContent = m.hex;
   document.getElementById("m-jp").textContent = m.jp;
@@ -422,7 +464,7 @@ orbNodes.forEach((n) =>
   n.addEventListener("click", () => {
     const key = n.dataset.member;
     pickMember(key);
-
+    revealChange(document.querySelector(".m-note-box"));
   })
 );
 pickMember("madoka");
@@ -464,6 +506,11 @@ localAudioFile.addEventListener("change", () => {
   try { localAudioUrl = URL.createObjectURL(file); localAudio.src = localAudioUrl; localAudioName.textContent = file.name; localAudioPanel.hidden = false; }
   catch { clearLocalAudio(); showToast("无法读取本地音频"); }
 });
+for (const event of ["playing", "pause", "ended", "emptied", "waiting"]) {
+  localAudio.addEventListener(event, () => {
+    document.querySelector(".record").classList.toggle("spinning", event === "playing");
+  });
+}
 localAudio.addEventListener("error", () => { if (localAudioUrl) { clearLocalAudio(); showToast("无法播放该音频格式"); } });
 officialListen.addEventListener("click", () => localAudio.pause());
 let expectedCover = "";
@@ -498,15 +545,30 @@ function selectTrack(idx) {
   updateDiscCover(t);
   trackStack.querySelectorAll(".track-btn").forEach((el,i) => {
     el.classList.toggle("is-active",i===idx);
-    el.setAttribute("aria-selected",String(i===idx));
+    el.setAttribute("aria-pressed",String(i===idx));
   });
 }
 TRACKS.forEach((t,i) => {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "track-btn"; b.setAttribute("role","option");
+  b.type = "button"; b.className = "track-btn";
   b.innerHTML = `<span class="mono num">${t.num}</span><span class="track-label"><span class="track-cover-thumb"><img alt="" width="48" height="48" decoding="async"></span><span class="track-label-text"><strong>${t.title}</strong><small>${t.date}</small></span></span><span class="mono track-badge">${t.type}</span>`;
   b.querySelector("img").src=t.cover;
-  b.addEventListener("click",()=>selectTrack(i));
+  b.addEventListener("click", () => {
+    const info = document.querySelector(".disc-info");
+    if (matchMedia("(max-width: 900px)").matches && info.getBoundingClientRect().top < siteHeader.offsetHeight) {
+      document.querySelector(".disc-card").scrollIntoView({block: "start"});
+    }
+    if (trackIdx === i) return;
+    selectTrack(i);
+    revealChange(info);
+    revealChange(discCover);
+    if (!reducedMotion.matches) {
+      document.querySelector(".record").animate(
+        [{ translate: "0" }, { translate: "44%" }],
+        { duration: 780, easing: "cubic-bezier(.2,.72,.18,1)" }
+      );
+    }
+  });
   trackStack.appendChild(b);
 });
 selectTrack(0);
@@ -550,8 +612,7 @@ try {
 function updateArchiveCounts() {
   const p = CARDS.filter(c => c.rarity.startsWith("P_")).length;
   const support = CARDS.length - p;
-  [["archive-total",CARDS.length],["archive-p-total",p],["archive-s-total",support],
-   ["archive-fav-total",favoriteIds.size],["archive-tab-all",CARDS.length],["archive-tab-p",p],
+  [["archive-tab-all",CARDS.length],["archive-tab-p",p],
    ["archive-tab-s",support],["archive-tab-fav",favoriteIds.size]].forEach(([id,value]) => {
     document.getElementById(id).textContent = value;
   });
@@ -619,12 +680,12 @@ function showCardImage(img, fallback, card, lazy = true) {
   img.height = 640;
   img.loading = lazy ? "lazy" : "eager";
   img.decoding = "async";
-  img.src = card.img;
+  img.src = card.img.endsWith("/1050210010.jpg") ? DOSSIER_IMAGE.src : card.img;
 }
 
-function openModal(card) {
+function openModal(card, collection = visibleCards) {
   modalTrigger = document.activeElement;
-  modalCards = [...visibleCards];
+  modalCards = [...collection];
   modalIndex = Math.max(0, modalCards.findIndex(c => c.id === card.id));
   if (!modalCards.length) { modalCards = [card]; modalIndex = 0; }
   cardModal.hidden = false;
@@ -655,6 +716,7 @@ function renderCardDetail() {
     tag.textContent = text;
     return tag;
   }));
+  document.querySelector(".card-detail-nav").hidden = modalCards.length < 2;
   document.getElementById("md-prev").disabled = modalCards.length < 2;
   document.getElementById("md-next").disabled = modalCards.length < 2;
   renderFavoriteButton(mdFavorite, card);
@@ -683,7 +745,23 @@ mdFavorite.addEventListener("click", () => {
 });
 cardModal.addEventListener("click", (e) => { if (e.target === cardModal) closeModal(); });
 
+const filterOptions = document.getElementById("filter-options");
+const filterToggle = document.querySelector(".more-button");
+const narrowFilters = matchMedia("(max-width: 700px)");
+function setFilterPanel(open) {
+  filterToggle.setAttribute("aria-expanded", String(open));
+  filterOptions.hidden = !open;
+}
+function layoutFilters() {
+  setFilterPanel(!narrowFilters.matches);
+}
+filterToggle.addEventListener("click", () => setFilterPanel(filterOptions.hidden));
+narrowFilters.addEventListener("change", layoutFilters);
+layoutFilters();
+
 function renderArchive() {
+  const changed = [archiveRarity, archivePool, archiveSort].filter(el => el.selectedIndex > 0).length;
+  filterToggle.textContent = changed ? "筛选 · " + changed : "更多筛选";
   visibleCards = filterCards();
   archiveResult.textContent = `${visibleCards.length} / ${CARDS.length} 张卡`;
   archiveEmpty.hidden = visibleCards.length > 0;
@@ -787,6 +865,91 @@ document.getElementById("archive-empty-reset").addEventListener("click", () => {
 });
 updateArchiveCounts();
 renderArchive();
+
+// Link the film and the five illustrated stories without altering archive filters.
+const featured = CARDS.find(card => card.img.endsWith("/1050210010.jpg"));
+const filmCardLink = document.getElementById("featured-card");
+if (featured) filmCardLink.addEventListener("click", () => openModal(featured, [featured]));
+else filmCardLink.hidden = true;
+
+function setupStoryArt() {
+  const room = document.querySelector(".reading-room");
+  const stories = [...room.querySelectorAll(".story-side-card")];
+  const cards = stories.map(story => CARDS.find(card =>
+    card.title === "【" + story.querySelector("h4").textContent + "】"));
+  if (!cards.every(Boolean)) return;
+
+  const plate = room.querySelector(".plate");
+  const stack = plate.querySelector(".plate-view");
+  const [counter, caption] = plate.querySelectorAll(".plate-label span");
+  const wide = matchMedia("(min-width: 851px)");
+  let active = -1;
+  let frame = 0;
+
+  const frames = stories.map((story, i) => {
+    const card = cards[i];
+    const still = document.createElement("span");
+    still.className = "still";
+    const image = document.createElement("img");
+    const fallback = document.createElement("span");
+    fallback.className = "arch-image-fallback";
+    fallback.textContent = "查看 " + card.title + " 卡片资料 ↗";
+    still.append(image, fallback);
+    showCardImage(image, fallback, card);
+    const inline = document.createElement("button");
+    inline.type = "button";
+    inline.className = "compact-art";
+    inline.setAttribute("aria-label", "查看" + card.title + "卡面");
+    inline.addEventListener("click", () => openModal(card, cards));
+    story.prepend(inline);
+    return { still, inline };
+  });
+
+  function followReading() {
+    frame = 0;
+    if (!wide.matches) return;
+    const rect = plate.getBoundingClientRect();
+    const line = Math.min(innerHeight * 0.5, rect.top + rect.height * 0.46);
+    let index = 0;
+    for (let i = 1; i < stories.length; i++) {
+      if (stories[i].getBoundingClientRect().top <= line) index = i;
+    }
+    if (active === index) return;
+    active = index;
+    frames.forEach(({ still }, i) => {
+      still.classList.toggle("current", i === index);
+      stories[i].classList.toggle("current", i === index);
+    });
+    counter.textContent = [index + 1, cards.length].map(n => String(n).padStart(2, "0")).join(" / ");
+    caption.textContent = cards[index].title + "　↗";
+    plate.setAttribute("aria-label", "查看" + cards[index].title + "卡面");
+  }
+
+  function queueUpdate() {
+    if (!frame && wide.matches) frame = requestAnimationFrame(followReading);
+  }
+
+  function layout() {
+    plate.hidden = !wide.matches;
+    frames.forEach(({ still, inline }) => (wide.matches ? stack : inline).append(still));
+    queueUpdate();
+  }
+  layout();
+  wide.addEventListener("change", layout);
+  plate.addEventListener("click", () => {
+    if (active >= 0) openModal(cards[active], cards);
+  });
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      window.addEventListener("scroll", queueUpdate, { passive: true });
+      queueUpdate();
+    } else {
+      window.removeEventListener("scroll", queueUpdate);
+    }
+  }).observe(room);
+  window.addEventListener("resize", queueUpdate);
+}
+setupStoryArt();
 
 // ---------- 键盘快捷键 ----------
 document.addEventListener("keydown", (e) => {

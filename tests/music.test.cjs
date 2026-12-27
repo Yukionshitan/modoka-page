@@ -24,16 +24,26 @@ test('all six tracks map to their correct official Lantis release jacket', () =>
     assert.equal(t.coverSource,'https://shinycolors.lantis.jp/releaseinfo/'+code.toLowerCase()+'/');
   }
 });
-test('no videos or synthesized music remain; dossier artwork and music entry points are intact', () => {
-  assert.equal((html.match(/<video\b/g)||[]).length,0);
-  assert.doesNotMatch(html,/id="hero-video"|id="water-canvas"|id="disc-play-btn"/);
+test('the only video is the silent card film; dossier and music controls remain independent', () => {
+  const films=html.match(/<video\b[^>]*>/g)||[];
+  assert.equal(films.length,1);
+  assert.match(films[0], /id="cover-film"/);
+  assert.match(films[0], /\bmuted\b/);
+  assert.match(films[0], /\bplaysinline\b/);
+  assert.doesNotMatch(films[0], /\b(?:autoplay|loop)\b/);
+  for (const key of ["src", "poster"]) {
+    const asset=films[0].match(new RegExp(key+'="([^"]+)"'))[1];
+    assert.ok(asset.startsWith("assets/"));
+    assert.ok(fs.statSync(path.join(__dirname, "..", asset)).size > 0);
+  }
+  assert.match(films[0], /src="assets\/hero-movie\.mp4"/);
+  assert.match(html,/src="cover\.js/);
+  assert.equal((html.match(/aria-controls="cover-film"/g)||[]).length,3);
   assert.doesNotMatch(script,/\b(?:AudioContext|playChime|playDroplet)\b/);
   assert.match(html,/id="lightbox"/);
   assert.doesNotMatch(html,/id="stills-grid"|href="#gallery"/);
   assert.match(html,/id="official-listen"/);
   assert.match(html,/id="local-audio"/);
-  assert.doesNotMatch(html,/cinema-shell|cinema-video|chapter-strip/);
-  assert.doesNotMatch(script,/\bcVideo\b|\bcMuteBtn\b|\bcShell\b/);
 });
 test('character description and relationships are the primary content', () => {
   const intro = html.indexOf('id="about-madoka"');
