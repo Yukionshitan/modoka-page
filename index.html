@@ -9,7 +9,7 @@
       content="樋口円香（ひぐち まどか）非官方角色专题：从最初的怀疑，到对偶像身份、信任、歌唱与自我的重新理解。另附人物关系、官方发行音乐、52张卡片图鉴与资料来源。"
     />
     <meta name="theme-color" content="#f5f3f0" />
-    <link rel="stylesheet" href="styles.css?v=20261227-editorial" />
+    <link rel="stylesheet" href="styles.css?v=20261227-archive" />
   </head>
   <body data-theme="daylight">
     <a class="skip-link" href="#profile">跳转至人物介绍</a>
@@ -18,11 +18,11 @@
       <div class="header-pill">
         <a href="#hero" class="brand"><span class="brand-mark">円</span><span><strong>MADOKA</strong><small>CHARACTER ARCHIVE</small></span></a>
         <nav class="main-nav" aria-label="主导航">
-          <a href="#profile">人物</a><a href="#journey">成长</a><a href="#unit">关系</a><a href="#dossier">档案</a><a href="#music">音乐</a><a href="#archive">卡片</a><a href="#gallery">画廊</a>
+          <a href="#profile">人物</a><a href="#journey">成长</a><a href="#unit">关系</a><a href="#dossier">档案</a><a href="#music">音乐</a><a href="#archive">卡片</a>
         </nav>
         <div class="header-tools"><button type="button" class="tool-chip" id="theme-toggle" aria-label="切换浅色或深色主题" aria-pressed="false">◐ <span id="theme-label">浅色</span></button><button type="button" class="menu-btn" id="menu-btn" aria-label="展开导航" aria-controls="mobile-menu" aria-expanded="false">☰</button></div>
       </div>
-      <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden><a href="#profile">人物介绍</a><a href="#journey">人物成长</a><a href="#unit">人物关系</a><a href="#dossier">角色档案</a><a href="#music">音乐作品</a><a href="#archive">卡片图鉴</a><a href="#gallery">高清插画</a></nav>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden><a href="#profile">人物介绍</a><a href="#journey">人物成长</a><a href="#unit">人物关系</a><a href="#dossier">角色档案</a><a href="#music">音乐作品</a><a href="#archive">卡片图鉴</a></nav>
     </header>
     <main>
       <section id="hero" class="hero">
@@ -580,24 +580,6 @@
         </div>
       </section>
 
-      <!-- ====================================================
-           07 / GALLERY — 高清静画
-           ==================================================== -->
-      <section class="section" id="gallery">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="section-index mono">07 / GALLERY</span>
-            <h2 class="section-title">高清插画画廊</h2>
-            <p class="section-desc">
-              水下主视觉与四张精选静画，点击图片进入全屏式大图浏览。
-            </p>
-          </div>
-
-          <!-- 5 张高清静画 -->
-          <div class="stills-grid reveal" id="stills-grid"></div>
-        </div>
-      </section>
-
     </main>
 
     <!-- 页脚 -->
@@ -609,18 +591,18 @@
             <span class="mono"> · noctchill · #be1e3e</span>
           </p>
           <p class="footer-note">
-            本页面为非官方粉丝致敬静态站点。插画、视频、角色设定、歌曲与卡面名称版权均归属于
+            本页面为非官方粉丝致敬静态站点。插画、角色设定、歌曲与卡面名称版权均归属于
             BANDAI NAMCO Entertainment Inc. / 『アイドルマスター シャイニーカラーズ』官方。
           </p>
         </div>
-        <nav class="footer-extras" aria-label="补充内容"><a href="#gallery">画廊</a><a href="#hero" class="btn btn-glass btn-sm mono">↑ TOP</a></nav>
+        <nav class="footer-extras" aria-label="补充内容"><a href="#hero" class="btn btn-glass btn-sm mono">↑ TOP</a></nav>
       </div>
     </footer>
 
     <!-- 高清看图 Lightbox -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
       <button type="button" class="lb-close" id="lb-close" aria-label="关闭大图">✕</button>
-      <button type="button" class="lb-arrow lb-prev" id="lb-prev" aria-label="上一张">←</button>
+
       <figure class="lb-figure">
         <img id="lb-img" alt="" />
         <figcaption>
@@ -628,7 +610,7 @@
           <span class="mono" id="lb-meta"></span>
         </figcaption>
       </figure>
-      <button type="button" class="lb-arrow lb-next" id="lb-next" aria-label="下一张">→</button>
+
     </div>
 
     <!-- 卡面图鉴详情 -->
@@ -666,6 +648,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="cards-data.js"></script>
-    <script src="script.js?v=20261227-editorial"></script>
+    <script src="script.js?v=20261227-archive"></script>
   </body>
 </html>

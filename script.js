@@ -2,33 +2,11 @@
    HIGUCHI MADOKA — CHARACTER ARCHIVE (JS)
    ============================================================ */
 
-const STILLS = [
-  {
-    src: "assets/madoka-underwater.jpg",
-    title: "水面与光 · 主视觉",
-    meta: "KEY VISUAL · UPLOADED ART",
-  },
-  {
-    src: "assets/frame-caustics.jpg",
-    title: "水面波光与浮花",
-    meta: "精选静画 · 01",
-  },
-  {
-    src: "assets/frame-wink.jpg",
-    title: "抬手蔽光・微睁",
-    meta: "精选静画 · 02",
-  },
-  {
-    src: "assets/frame-close.jpg",
-    title: "浮花凝眸",
-    meta: "精选静画 · 03",
-  },
-  {
-    src: "assets/frame-gaze.jpg",
-    title: "伸手直视",
-    meta: "精选静画 · 04",
-  },
-];
+const DOSSIER_IMAGE = {
+  src: "assets/madoka-underwater.jpg",
+  title: "水面与光 · 主视觉",
+  meta: "KEY VISUAL · UPLOADED ART"
+};
 
 const MEMBERS = {
   toru: {
@@ -370,13 +348,11 @@ storyToggleAll.addEventListener("click", () => {
 });
 updateStoryToggle();
 
-// ---------- 5 张画廊 & Lightbox ----------
-const stillsGrid = document.getElementById("stills-grid");
+// ---------- 角色档案插图放大 ----------
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbTitle = document.getElementById("lb-title");
 const lbMeta = document.getElementById("lb-meta");
-let lbIndex = 0;
 let lightboxTrigger = null;
 let modalTrigger = null;
 
@@ -389,31 +365,18 @@ function syncBodyLock() {
   });
 }
 
-STILLS.forEach((st, idx) => {
-  const card = document.createElement("button");
-  card.type = "button";
-  card.className = "still-card";
-  card.innerHTML = `<img src="${st.src}" alt="${st.title}" loading="lazy" /><strong>${st.title}</strong><span class="mono">${st.meta}</span>`;
-  card.addEventListener("click", () => {
-    openLightbox(idx);
-
-  });
-  stillsGrid.appendChild(card);
-});
-
 document.querySelectorAll("[data-lightbox]").forEach((el) => {
-  el.addEventListener("click", () => openLightbox(Number(el.dataset.lightbox)));
+  el.addEventListener("click", () => openLightbox());
 });
 
-function openLightbox(idx) {
+function openLightbox() {
   const wasHidden = lightbox.hidden;
   if (wasHidden) lightboxTrigger = document.activeElement;
-  lbIndex = ((idx % STILLS.length) + STILLS.length) % STILLS.length;
-  const s = STILLS[lbIndex];
+  const s = DOSSIER_IMAGE;
   lbImg.src = s.src;
   lbImg.alt = s.title;
   lbTitle.textContent = s.title;
-  lbMeta.textContent = `${lbIndex + 1} / ${STILLS.length} · ${s.meta}`;
+  lbMeta.textContent = s.meta;
   lightbox.hidden = false;
   syncBodyLock();
   if (wasHidden) document.getElementById("lb-close").focus({ preventScroll: true });
@@ -428,8 +391,6 @@ function closeLightbox() {
 }
 
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
-document.getElementById("lb-prev").addEventListener("click", () => openLightbox(lbIndex - 1));
-document.getElementById("lb-next").addEventListener("click", () => openLightbox(lbIndex + 1));
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
@@ -836,12 +797,6 @@ document.addEventListener("keydown", (e) => {
       closeMobileMenu();
       menuBtn.focus({ preventScroll: true });
     }
-  } else if (!lightbox.hidden && e.key === "ArrowLeft") {
-    e.preventDefault();
-    openLightbox(lbIndex - 1);
-  } else if (!lightbox.hidden && e.key === "ArrowRight") {
-    e.preventDefault();
-    openLightbox(lbIndex + 1);
   } else if (!cardModal.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
     e.preventDefault();
     stepCardDetail(e.key === "ArrowLeft" ? -1 : 1);

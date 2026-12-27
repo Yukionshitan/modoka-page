@@ -24,11 +24,12 @@ test('all six tracks map to their correct official Lantis release jacket', () =>
     assert.equal(t.coverSource,'https://shinycolors.lantis.jp/releaseinfo/'+code.toLowerCase()+'/');
   }
 });
-test('no videos or synthesized music remain; static gallery and music entry points are intact', () => {
+test('no videos or synthesized music remain; dossier artwork and music entry points are intact', () => {
   assert.equal((html.match(/<video\b/g)||[]).length,0);
   assert.doesNotMatch(html,/id="hero-video"|id="water-canvas"|id="disc-play-btn"/);
   assert.doesNotMatch(script,/\b(?:AudioContext|playChime|playDroplet)\b/);
-  assert.match(html,/id="stills-grid"/);
+  assert.match(html,/id="lightbox"/);
+  assert.doesNotMatch(html,/id="stills-grid"|href="#gallery"/);
   assert.match(html,/id="official-listen"/);
   assert.match(html,/id="local-audio"/);
   assert.doesNotMatch(html,/cinema-shell|cinema-video|chapter-strip/);
@@ -38,10 +39,10 @@ test('character description and relationships are the primary content', () => {
   const intro = html.indexOf('id="about-madoka"');
   const stats = html.indexOf('class="profile-layout"');
   const unit = html.indexOf('id="unit"');
-  const gallery = html.indexOf('id="gallery"');
+  const archive = html.indexOf('id="archive"');
   assert.ok(intro >= 0 && stats > intro);
   const journey = html.indexOf('id="journey"');
-  assert.ok(intro < journey && journey < unit && unit < stats && gallery > stats);
+  assert.ok(intro < journey && journey < unit && unit < stats && archive > stats);
   assert.equal((html.match(/data-portrait="[123]"/g) || []).length, 3);
   assert.match(html, /https:\/\/shinycolors\.idolmaster-official\.jp\/idol\/noctchill\/madoka\//);
   assert.match(html, /https:\/\/shinycolors-anime2nd\.idolmaster-official\.jp\/character\/madoka\//);
@@ -57,11 +58,11 @@ test('five character chapters, spoiler controls and original reading plan', () =
   assert.match(html,/https:\/\/www\.bilibili\.com\/video\/BV1dy4y1W7pw\//);
 });
 
-test('gallery is the final section; deleted UI has no dangling scripts or links', () => {
+test('archive is the final section; deleted UI has no dangling scripts or links', () => {
   const main=html.match(/<main>[\s\S]*?<\/main>/)[0];
   const sections=[...main.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(x=>x[1]);
-  assert.equal(sections.at(-1),'gallery');
-  assert.doesNotMatch(html,/id="(?:quotes|terminal)"|href="#(?:quotes|terminal)"/);
-  assert.doesNotMatch(script,/\b(?:QUOTES|MR_ITEMS|PROMPTS|renderQuote|termPrompts)\b/);
+  assert.equal(sections.at(-1),'archive');
+  assert.doesNotMatch(html,/id="(?:quotes|terminal|gallery)"|href="#(?:quotes|terminal|gallery)"/);
+  assert.doesNotMatch(script,/\b(?:QUOTES|MR_ITEMS|PROMPTS|renderQuote|termPrompts|STILLS|stillsGrid|lbIndex)\b/);
   assert.match(html,/id="disc-cover" src="assets\/covers\/LACA-15861.jpg"/);
 });

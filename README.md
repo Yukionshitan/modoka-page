@@ -6,7 +6,6 @@
 
 - `assets/madoka-underwater.jpg` — 高清水下日光浮花主视觉
 - `assets/portraits/` — 官方角色页三套立绘的 WebP 缓存，本站托管以提高可用性（角色版权归原作）。
-- `assets/frame-caustics.jpg` / `frame-wink.jpg` / `frame-close.jpg` / `frame-gaze.jpg` — 从短片抽取的四张高清关键帧画廊图
 
 ## 页面模块
 
@@ -17,7 +16,6 @@
 - **04 / DOSSIER**：水下主视觉（Lightbox）与详细官方档案（代表色复制、生日倒计时）。
 - **05 / DISCOGRAPHY**：音乐作品列表，收录《夢見鳥》《ダミーガール》及 noctchill 曲目（封面由 Lantis 官方发行页原图转为本站 640px JPEG 显示（同专辑歌曲共用封面，保留官方出处，不依赖外站防盗链），提供正版音乐服务外链和仅在本机播放的音频文件播放器）。
 - **06 / ARCHIVE**：[ShinyColorsDB](https://shinycolors.moe/idolinfo?idolid=21) 的樋口円香 52 张卡片（2026.12.27 快照），包括 17 张制作卡和 35 张支援卡，支持类型/稀有度/入手方式筛选、关键词搜索、排序、本机收藏、大图和资料库入口、减弱动画模式。卡片资料位于 `cards-data.js`；卡图从原资料库图片地址懒加载，不另行上传至 GitHub。
-- **07 / GALLERY**：5 张精选静画，独立短片赏析已移除。
 
 四张封面位于 `assets/covers/`，各封面的官方发行页由歌曲信息提供。
 
