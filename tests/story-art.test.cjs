@@ -23,14 +23,15 @@ test('twelve distinct story cards from the real catalogue; no repeated featured 
  for(const [,story] of side){
   const title=story.match(/<h4 lang="ja">([^<]+)<\/h4>/)[1];
   const id=story.match(/data-story-card="([^"]+)"/)[1];
-  assert.equal(cards.find(c=>c.id===id).title,'【'+title+'】');
-  assert.match(story,/本篇对应卡面/);
+  const card=cards.find(c=>c.id===id);
+  assert.equal(card.title,'【'+title+'】');
+  assert.match(story,new RegExp(card.date));
  }
  const chapters=[...journey.matchAll(/<li class="journey-chapter"[^>]*>([\s\S]*?)<\/li>/g)];
  assert.equal(chapters.length,7);
  for(const [,chapter] of chapters) {
   assert.equal((chapter.match(/data-story-card=/g)||[]).length,1);
-  assert.match(chapter,/代表卡面（非剧情截图）/);
+  assert.doesNotMatch(chapter,/非剧情截图/);
  }
  const dossier=html.slice(html.indexOf('id="dossier"'),html.indexOf('id="music"'));
  assert.match(dossier,/assets\/portraits\/madoka-3\.webp/);

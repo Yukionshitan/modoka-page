@@ -14,8 +14,8 @@ const MEMBERS = {
     hex: "#50d0d0",
     jp: "浅倉 透",
     en: "ASAKURA TORU · CV: 和久井 優",
-    desc: "四人组合 noctchill 的成员之一，性格随性，与円香从小相识。",
-    rel: "两人既是青梅竹马也是邻居。円香最初因担心透而接触偶像事务所，平日也常为她的小状况善后。",
+    desc: "隔壁邻居兼同年级青梅竹马，随性而透明。円香平时叫她姓氏「浅倉」，只在心里、梦里或极少数时刻唤作「透」；透叫她「樋口」，偶尔也像小时候一样喊「まどか」。",
+    rel: "叫她起床、替她贴湿布、陪她看剧到深夜、分工赶暑假作业、跟她算 500 円的账。对她感情最复杂——既私下承认「浅倉透是美丽的」，也在她总选不回家的路时嘴上抱怨却一直跟上去，说「勝手にどこか行かないで」。",
     note: 587.33,
   },
   madoka: {
@@ -23,8 +23,8 @@ const MEMBERS = {
     hex: "#be1e3e",
     jp: "樋口 円香",
     en: "HIGUCHI MADOKA · CV: 土屋 李央",
-    desc: "17 岁，B 型，蠍座，東京都出身。嘴上说着「別にないです」，却在关键时刻比任何人都更清醒地守护着四人之间的平衡。",
-    rel: "「トップアイドルなんて高望みしませんので　まあ、それなりに。」——不把温柔挂在嘴边，却把细腻留在沉默里。",
+    desc: "17 岁，B 型，蠍座，東京都出身，右手惯用。四个人里管行程、看地图、算账、收拾残局与冷静吐槽的那一个，形容幼驯染们是「像空气一样理所当然的存在」。",
+    rel: "「トップアイドルなんて高望みしませんので　まあ、それなりに。」——嘴上把人生目标定在「ほどほど」，却偷偷借钥匙独自加练，把激情与细腻都藏在沉默里。",
     note: 523.25,
   },
   koito: {
@@ -32,8 +32,8 @@ const MEMBERS = {
     hex: "#7967c3",
     jp: "福丸 小糸",
     en: "FUKUMARU KOITO · CV: 田嶌 紗蘭",
-    desc: "认真努力又爱逞强的青梅竹马。即使担心自己跟不上大家的节奏，也一直踮起脚尖向前跑。",
-    rel: "幼时便相识，两人在高中再次成为同伴。円香会关心小糸，也会肯定她为目标付出的努力。",
+    desc: "幼驯染里最小心翼翼的学妹。円香叫她「小糸」，小糸叫她「円香ちゃん」，总怕跟不上大家的节奏，却一直踮起脚尖拼命向前跑。",
+    rel: "円香对她格外温柔：练舞替她抠拍子、递糖夸奖（「偉い、小糸 ──飴あげる」）、陪她自主练习，在直播风波后肯定「最认真在『工作』的就是小糸」，也常拿她打趣（「小糸号、発進」「小糸怪獣、ゴー」）。",
     note: 659.25,
   },
   hinana: {
@@ -41,8 +41,8 @@ const MEMBERS = {
     hex: "#ffc639",
     jp: "市川 雛菜",
     en: "ICHIKAWA HINANA · CV: 岡咲 美保",
-    desc: "把「幸せな自分」放在首位的自由派。看似飘忽随意，其实非常通透，总能以最轻盈的方式选择自己。",
-    rel: "自小学起就相识，雏菜与円香有自己独特的相处节奏；她们经常互相吐槽，也是亲近的幼时玩伴。",
+    desc: "把「幸せな自分」放在首位的自由派学妹。円香叫她「雛菜」（恼起来会喊「あんた」），雛菜叫她「円香先輩」。",
+    rel: "总对任性的学妹喊「ステイ」「はいはい」「雛菜うるさい」，却一直在替她收尾——雨天掏钱多买一把伞、陪她抓娃娃、甚至唯独她猜中了雛菜存钱罐里真攒满了一万日元。",
     note: 783.99,
   },
 };
@@ -56,7 +56,7 @@ const TRACKS = [
     album: "COLORFUL FE@THERS -Stella-",
     date: "2021.01.20",
     credits: "作詞：秋浦智裕 (onetrap) / 作曲：家原正樹・Jam9 / 編曲：家原正樹",
-    note: "像浮在日光水面上的玻璃蝶，澄澈易碎，映照出樋口円香细腻摇曳的内心。",
+    note: "最初说着「无法理解也难以共情」，却最终以「不会飞的鸟，做着四处飞翔的梦」唱出澄澈易碎的透明回响。",
     cover: "assets/covers/LACA-15861.jpg",
     coverSource: "https://shinycolors.lantis.jp/releaseinfo/laca-15861/",
   },
@@ -773,7 +773,7 @@ function renderCardDetail() {
   document.getElementById("md-count").textContent = `${modalIndex + 1} / ${modalCards.length}`;
   const note = document.getElementById("md-desc");
   note.hidden = !card.note;
-  note.textContent = card.note ? "主页笔记 · " + card.note : "";
+  note.textContent = card.note || "";
   const wrap = document.getElementById("md-tags");
   wrap.replaceChildren(...[labelType(card), labelRarity(card), labelPool(card)].map(text => {
     const tag = document.createElement("span");
