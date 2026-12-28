@@ -18,9 +18,9 @@
     <meta property="og:url" content="https://modoka.me/" />
     <meta property="og:image" content="https://modoka.me/assets/madoka-underwater.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="styles.css?v=20261227-orbit" />
-    <link rel="stylesheet" href="cover.css?v=20261227-orbit" />
-    <link rel="stylesheet" href="motion.css?v=20261227-orbit" />
+    <link rel="stylesheet" href="styles.css?v=20261228-prism" />
+    <link rel="stylesheet" href="cover.css?v=20261228-prism" />
+    <link rel="stylesheet" href="motion.css?v=20261228-prism" />
   </head>
   <body data-theme="daylight">
     <a class="skip-link" href="#profile">跳转至人物介绍</a>
@@ -38,6 +38,7 @@
     <main>
       <section id="hero" class="cover" aria-label="樋口円香">
         <div class="cover-stage">
+          <canvas class="cover-caustics" aria-hidden="true"></canvas>
           <div class="cover-text">
             <p class="issue"><i></i>noctchill <span>/</span> 283 PRODUCTION</p>
             <h1 lang="ja" aria-label="樋口円香（ひぐち まどか）">
@@ -506,6 +507,7 @@
               <div class="disc-stage">
                 <span class="record" aria-hidden="true"></span>
                 <canvas class="grooves" aria-hidden="true"></canvas>
+                <span class="tonearm" aria-hidden="true"></span>
                 <div class="disc-sleeve">
                   <img id="disc-cover" src="assets/covers/LACA-15861.jpg" alt="COLORFUL FE@THERS -Stella- 官方专辑封面" width="204" height="204" />
                   <div class="disc-cover-status" id="disc-cover-status" hidden>官方封面暂未加载</div>
@@ -658,9 +660,9 @@
     <!-- 轻提示 Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="cards-data.js?v=20261227-orbit"></script>
-    <script src="cover.js?v=20261227-film"></script>
-    <script src="motion.js?v=20261227-orbit"></script>
-    <script src="script.js?v=20261227-orbit"></script>
+    <script src="cards-data.js?v=20261228-prism"></script>
+    <script src="cover.js?v=20261228-prism"></script>
+    <script src="motion.js?v=20261228-prism"></script>
+    <script src="script.js?v=20261228-prism"></script>
   </body>
 </html>

@@ -17,17 +17,21 @@
   let lastTime = -1;
 
   function timestamp(seconds) {
-    return "00:" + String(Math.floor(seconds)).padStart(2, "0");
+    const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
   }
 
   // Follow media time, including manual seeks and buffering, rather than a page timer.
   function showTime() {
-    const t = video.currentTime;
+    const t = Number.isFinite(video.currentTime) ? video.currentTime : 0;
     if (t === lastTime) return;
     lastTime = t;
     if (Number.isFinite(video.duration) && video.duration > 0) {
+      const pct = Math.max(0, Math.min(100, (100 * t) / video.duration));
       seek.value = t;
-      seek.style.setProperty("--played", (100 * t / video.duration) + "%");
+      seek.style.setProperty("--played", pct + "%");
     }
     const value = timestamp(t);
     if (elapsed.textContent !== value || !seek.hasAttribute("aria-valuetext")) {
@@ -125,6 +129,7 @@
     video.controls = document.fullscreenElement === video;
     reconcile();
   });
+  video.addEventListener("webkitendfullscreen", reconcile);
 
   function fallback() {
     wantsPlay = false;

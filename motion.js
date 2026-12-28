@@ -7,7 +7,7 @@ window.MadokaMotion = (() => {
   const active = new Map();
 
   function play(element, frames, duration, delay = 0) {
-    if (reduce.matches) return;
+    if (!element || reduce.matches) return;
     active.get(element)?.cancel();
     const animation = element.animate(frames, { duration, delay, easing: ease, fill: "backwards" });
     active.set(element, animation);
@@ -18,14 +18,15 @@ window.MadokaMotion = (() => {
   }
 
   function cut(target) {
-    if (reduce.matches) return;
+    if (!target || reduce.matches) return;
     const label = target.querySelector(".section-index, .chapter-title .mono")?.textContent;
     const title = label?.split(" / ").pop().split(" · ").pop() || "MADOKA";
     $(".cut")?.remove();
     const layer = document.createElement("div");
     layer.className = "cut";
     const still = target.querySelector(".story-art-open img");
-    if (still) layer.style.setProperty("--cut-still", 'url("' + still.src + '")');
+    const stillSrc = still && (still.currentSrc || still.getAttribute("src"));
+    if (stillSrc) layer.style.setProperty("--cut-still", 'url("' + stillSrc + '")');
     layer.setAttribute("aria-hidden", "true");
     const name = document.createElement("span");
     name.textContent = title;
@@ -48,7 +49,8 @@ window.MadokaMotion = (() => {
       }
       if (target.classList.contains("story-art-open")) {
         const photo = target.querySelector("img");
-        target.parentElement.style.setProperty("--still", 'url("' + photo.src + '")');
+        const src = photo && (photo.currentSrc || photo.getAttribute("src"));
+        if (src) target.parentElement.style.setProperty("--still", 'url("' + src + '")');
       }
       target.classList.add(flag);
       if (target === disc && !vinyl.classList.contains("spinning")) eject();
@@ -83,6 +85,20 @@ window.MadokaMotion = (() => {
 
   // Keep the last decoded image until the replacement has loaded, even on rapid switches.
   const stage = $(".portrait-stage");
+  if (stage && matchMedia("(any-hover: hover)").matches) {
+    stage.addEventListener("pointermove", event => {
+      if (reduce.matches || event.pointerType !== "mouse") return;
+      const bounds = stage.getBoundingClientRect();
+      const px = ((event.clientX - bounds.left) / bounds.width - .5) * 18;
+      const py = ((event.clientY - bounds.top) / bounds.height - .5) * 14;
+      stage.style.setProperty("--px", px.toFixed(1) + "px");
+      stage.style.setProperty("--py", py.toFixed(1) + "px");
+    }, { passive: true });
+    stage.addEventListener("pointerleave", () => {
+      stage.style.removeProperty("--px");
+      stage.style.removeProperty("--py");
+    });
+  }
   function clearPortrait() {
     stage.querySelector(".previous-look")?.remove();
   }
@@ -99,16 +115,18 @@ window.MadokaMotion = (() => {
   function showPortrait(index) {
     stage.dataset.look = index;
     const outgoing = stage.querySelector(".previous-look");
-    if (!outgoing || reduce.matches) return clearPortrait();
+    if (reduce.matches) return clearPortrait();
     // Complementary cuts prevent the two transparent poses from showing through one another.
     play($("#portrait-image"), [
       { clipPath: "polygon(0 0, 0 0, -30% 100%, 0 100%)" },
       { clipPath: "polygon(0 0, 130% 0, 100% 100%, 0 100%)" }
     ], 850);
-    play(outgoing, [
-      { clipPath: "polygon(0 0, 100% 0, 100% 100%, -30% 100%)" },
-      { clipPath: "polygon(130% 0, 130% 0, 100% 100%, 100% 100%)" }
-    ], 850).finished.catch(() => {}).finally(() => outgoing.remove());
+    if (outgoing) {
+      play(outgoing, [
+        { clipPath: "polygon(0 0, 100% 0, 100% 100%, -30% 100%)" },
+        { clipPath: "polygon(130% 0, 130% 0, 100% 100%, 100% 100%)" }
+      ], 850).finished.catch(() => {}).finally(() => outgoing.remove());
+    }
     play(stage.querySelector(".stage-dial"), [
       { rotate: "-65deg", scale: ".6", opacity: .1 }, { rotate: "0deg", scale: "1", opacity: 1 }
     ], 1000);
@@ -120,6 +138,7 @@ window.MadokaMotion = (() => {
   // Canvas scenes run only while visible. Static renders also work with reduced motion.
   const scenes = [];
   function scene(canvas, draw) {
+    if (!canvas) return () => {};
     const context = canvas.getContext("2d");
     if (!context) return () => {};
     let visible = false, frame, last = 0, time = 0;
@@ -127,9 +146,9 @@ window.MadokaMotion = (() => {
     function update(now) {
       if (!reduce.matches && !document.hidden && !main.inert) {
         frame = requestAnimationFrame(update);
-        if (now - last < 16) return;
       }
-      time += Math.min(50, now - last) / 1000;
+      const dt = Math.max(0, Math.min(50, now - last));
+      time += dt / 1000;
       last = now;
       context.clearRect(0, 0, w, h);
       draw(context, w, h, time);
@@ -137,11 +156,11 @@ window.MadokaMotion = (() => {
     function refresh() {
       cancelAnimationFrame(frame);
       if (!visible || document.hidden || !w || !h) return;
-      last = performance.now() - 25;
-      update(performance.now());
+      last = performance.now();
+      update(last);
     }
     new ResizeObserver(([{ contentRect }]) => {
-      const dpr = Math.min(devicePixelRatio, 1.5);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       w = contentRect.width;
       h = contentRect.height;
       canvas.width = Math.round(w * dpr);
@@ -162,6 +181,9 @@ window.MadokaMotion = (() => {
   }
   document.addEventListener("visibilitychange", refreshScenes);
   new MutationObserver(refreshScenes).observe(main, { attributes: true, attributeFilter: ["inert"] });
+  new MutationObserver(refreshScenes).observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+  const heroEl = $("#hero");
+  if (heroEl) new MutationObserver(refreshScenes).observe(heroEl, { attributes: true, attributeFilter: ["data-shot"] });
   reduce.addEventListener("change", () => {
     if (reduce.matches) {
       active.forEach(animation => animation.cancel());
@@ -171,12 +193,102 @@ window.MadokaMotion = (() => {
     refreshScenes();
   });
 
-  // noctchill: two overlapping tides, drifting points, a perspective shift and a radial impulse.
+  // Hero underwater sunlight caustics and floating bokeh motes tuned to the current video shot.
+  const hero = $("#hero");
+  const causticsCanvas = $(".cover-caustics");
+  const shotPalettes = {
+    surface: { primary: [86, 206, 232], accent: [190, 30, 62] },
+    blink:   { primary: [120, 178, 236], accent: [190, 30, 62] },
+    deep:    { primary: [72, 214, 240], accent: [110, 140, 245] },
+    gaze:    { primary: [236, 138, 166], accent: [190, 30, 62] },
+    reach:   { primary: [255, 198, 178], accent: [222, 62, 102] }
+  };
+  const motes = Array.from({ length: 42 }, (_, idx) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.4 + Math.random() * 4.4,
+    speed: 6 + Math.random() * 14,
+    drift: 10 + Math.random() * 24,
+    phase: Math.random() * Math.PI * 2,
+    prism: idx % 5 === 0
+  }));
+  let heroMouseX = 0, heroMouseY = 0, heroPanX = 0, heroPanY = 0;
+  if (hero && matchMedia("(any-hover: hover)").matches) {
+    hero.addEventListener("pointermove", event => {
+      if (reduce.matches || event.pointerType !== "mouse") return;
+      const bounds = hero.getBoundingClientRect();
+      heroMouseX = ((event.clientX - bounds.left) / bounds.width - .5) * 28;
+      heroMouseY = ((event.clientY - bounds.top) / bounds.height - .5) * 22;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { heroMouseX = heroMouseY = 0; });
+  }
+  scene(causticsCanvas, (ctx, w, h, time) => {
+    const fixed = reduce.matches;
+    const t = fixed ? 0 : time;
+    heroPanX += (heroMouseX - heroPanX) * .06;
+    heroPanY += (heroMouseY - heroPanY) * .06;
+    const dx = fixed ? 0 : heroPanX;
+    const dy = fixed ? 0 : heroPanY;
+    const night = document.body.dataset.theme === "night";
+    const pal = shotPalettes[hero?.dataset.shot] || shotPalettes.surface;
+    const [pr, pg, pb] = pal.primary;
+    const [ar, ag, ab] = pal.accent;
+    ctx.save();
+    // Subtle slanting underwater light shafts on the right film region.
+    if (w > 640) {
+      for (let i = 0; i < 4; i++) {
+        const x = w * (.32 + i * .17) + Math.sin(t * .42 + i * 1.7) * 34 + dx * .5;
+        const grad = ctx.createLinearGradient(x, 0, x - 120, h);
+        const alpha = (night ? .11 : .14) * (.7 + .3 * Math.sin(t * .7 + i));
+        grad.addColorStop(0, `rgba(${pr},${pg},${pb},${alpha})`);
+        grad.addColorStop(.55, `rgba(255,255,255,${alpha * .55})`);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(x - 28, 0);
+        ctx.lineTo(x + 42, 0);
+        ctx.lineTo(x - 65, h);
+        ctx.lineTo(x - 155, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    const count = w < 700 ? 18 : motes.length;
+    for (let i = 0; i < count; i++) {
+      const m = motes[i];
+      const px = ((m.x * w + Math.sin(t * .55 + m.phase) * m.drift + dx * (m.r * .25)) % (w + 40) + (w + 40)) % (w + 40) - 20;
+      const py = ((m.y * h - t * m.speed + dy * (m.r * .2)) % (h + 40) + (h + 40)) % (h + 40) - 20;
+      const glow = .45 + .55 * Math.sin(t * 1.9 + m.phase);
+      const r = m.r * (.88 + .24 * glow);
+      const alpha = (night ? .46 : .34) * glow;
+      ctx.beginPath();
+      const radial = ctx.createRadialGradient(px, py, 0, px, py, r * 2.4);
+      if (m.prism) {
+        radial.addColorStop(0, `rgba(255,255,255,${alpha * 1.15})`);
+        radial.addColorStop(.45, `rgba(${ar},${ag},${ab},${alpha * .7})`);
+        radial.addColorStop(1, `rgba(${ar},${ag},${ab},0)`);
+      } else {
+        radial.addColorStop(0, `rgba(255,255,255,${alpha})`);
+        radial.addColorStop(.45, `rgba(${pr},${pg},${pb},${alpha * .65})`);
+        radial.addColorStop(1, `rgba(${pr},${pg},${pb},0)`);
+      }
+      ctx.fillStyle = radial;
+      ctx.arc(px, py, r * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+
+  // noctchill: two overlapping tides, drifting points, shooting stars, perspective shift and dual shockwave.
   const unit = $("#unit");
   const sky = $(".tide");
   const stars = Array.from({ length: 380 }, () => ({
     x: Math.random(), y: Math.random(), depth: .25 + Math.random() * .75, phase: Math.random() * Math.PI * 2
   }));
+  const meteors = [
+    { period: 6.4, offset: 1.2, sx: .86, sy: .08, vx: -.28, vy: .16 },
+    { period: 9.1, offset: 5.5, sx: .62, sy: .04, vx: -.24, vy: .19 }
+  ];
   let pointerX = 0, pointerY = 0, panX = 0, panY = 0, pulse, tint = "#be1e3e";
   unit.addEventListener("pointermove", event => {
     if (reduce.matches || event.pointerType !== "mouse") return;
@@ -192,7 +304,7 @@ window.MadokaMotion = (() => {
     panX += (pointerX - panX) * .07;
     panY += (pointerY - panY) * .07;
     const dx = fixed ? 0 : panX, dy = fixed ? 0 : panY;
-    const age = pulse && !fixed ? (performance.now() - pulse.start) / 1300 : 1;
+    const age = pulse && !fixed ? (performance.now() - pulse.start) / 1350 : 1;
     ctx.save();
     const narrow = w < 720;
     const band = narrow ? .29 : .52;
@@ -232,20 +344,51 @@ window.MadokaMotion = (() => {
         ctx.fillRect(px, py - 6 * twinkle, .8, 12 * twinkle);
       }
     }
+    if (!fixed) {
+      for (const m of meteors) {
+        const cycle = (t + m.offset) % m.period;
+        if (cycle > .95) continue;
+        const p = cycle / .95;
+        const headX = (m.sx + m.vx * p) * w + dx * .4;
+        const headY = (m.sy + m.vy * p) * h + dy * .4;
+        const tailX = headX - m.vx * w * .22;
+        const tailY = headY - m.vy * h * .22;
+        const grad = ctx.createLinearGradient(headX, headY, tailX, tailY);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(.35, tint);
+        grad.addColorStop(1, "transparent");
+        ctx.globalAlpha = Math.sin(p * Math.PI) * .88;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(headX, headY);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+      }
+    }
     if (age < 1) {
       const reach = 1 - (1 - age) ** 3;
+      const innerReach = 1 - (1 - Math.min(1, age * 1.25)) ** 3;
       ctx.translate(pulse.x * w, pulse.y * h);
       ctx.globalAlpha = (1 - age) ** 2;
       ctx.strokeStyle = tint;
       ctx.fillStyle = "#fff";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(0, 0, reach * 240, 0, Math.PI * 2);
+      ctx.arc(0, 0, reach * 265, 0, Math.PI * 2);
       ctx.stroke();
+      ctx.globalAlpha = (1 - age) ** 2.4 * .72;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, 0, innerReach * 155, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = (1 - age) ** 1.8;
       for (let i = 0; i < 64; i++) {
-        const radius = (90 + stars[i].depth * 280) * reach;
+        const radius = (84 + stars[i].depth * 290) * reach;
         ctx.rotate(2.4);
-        ctx.fillRect(radius, 0, 2 + 24 * (1 - reach), 1.5);
+        ctx.fillStyle = i % 3 === 0 ? tint : "#fff";
+        ctx.fillRect(radius, 0, 2 + 26 * (1 - reach), 1.6);
       }
     }
     ctx.restore();
@@ -280,13 +423,17 @@ window.MadokaMotion = (() => {
     pulse = { start: performance.now(), x: (dot.left + dot.width / 2 - box.left) / box.width,
       y: (dot.top + dot.height / 2 - box.top) / box.height };
     play($(".orb-dash"), [{ rotate: "-48deg" }, { rotate: "0deg" }], 1300);
-    unit.querySelectorAll(".m-header, .m-desc, .m-note-box").forEach((el, i) => {
-      play(el, [{ opacity: 0, transform: "translateX(52px)" }, { opacity: 1, transform: "none" }], 690, i * 70);
+    play($("#m-bar"), [
+      { transformOrigin: "50% 0%", transform: "scaleY(0)", opacity: .3 },
+      { transformOrigin: "50% 0%", transform: "scaleY(1)", opacity: 1 }
+    ], 580);
+    unit.querySelectorAll(".panel-top, .m-header, .m-desc, .m-note-box").forEach((el, i) => {
+      play(el, [{ opacity: 0, transform: "translateX(44px)" }, { opacity: 1, transform: "none" }], 660, i * 62);
     });
   }
   connect($(".orb-node.is-active"), tint, true);
 
-  // A decorative radial score. The record itself spins only during local playback.
+  // A decorative dual-layer radial score. The record itself spins only during local playback.
   const disc = $(".disc-stage");
   const vinyl = $(".record");
   const hues = ["#ce365b", "#af5497", "#21a5cf", "#4c81dd", "#7561be", "#28889c"];
@@ -297,19 +444,34 @@ window.MadokaMotion = (() => {
     const playing = vinyl.classList.contains("spinning");
     const t = reduce.matches ? 0 : time * (playing ? 4.8 : 1.35);
     const boost = reduce.matches ? 0 : Math.max(0, 1 - (performance.now() - changed) / 1400);
-    ctx.strokeStyle = hues[song];
+    const accent = hues[song];
+    // Subtle pulsing acoustic halo ring around vinyl.
+    ctx.beginPath();
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = playing ? .28 + .12 * Math.sin(t * 2.2) : .14;
+    ctx.lineWidth = Math.max(1, w * .0025);
+    ctx.arc(0, 0, w * (.335 + (playing ? .008 * Math.sin(t * 1.8) : 0)), 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = accent;
     ctx.lineWidth = Math.max(1.25, w * .0038);
     ctx.lineCap = "round";
     for (let i = 0; i < 168; i++) {
       const a = Math.PI * 2 * i / 168;
       const wave = Math.sin(6 * a + t + song) + Math.sin(9 * a - t * 1.57);
-      const size = (.008 + .023 * Math.abs(wave) + .012 * Math.sin(i * 49) ** 2) * (1 + boost + (playing ? .4 : 0));
+      const size = (.008 + .023 * Math.abs(wave) + .012 * Math.sin(i * 49) ** 2) * (1 + boost + (playing ? .48 : 0));
       ctx.globalAlpha = .44 + .34 * Math.cos(a * 4 + t);
       ctx.rotate(Math.PI * 2 / 168);
       ctx.beginPath();
       ctx.moveTo(w * .343, 0);
       ctx.lineTo(w * (.343 + size), 0);
       ctx.stroke();
+      if (i % 7 === 0) {
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = (.25 + .35 * Math.abs(Math.sin(t + i))) * (playing ? 1.2 : .75);
+        const dotR = w * (.372 + size * 1.25);
+        ctx.fillRect(dotR, -.9, 1.8, 1.8);
+      }
     }
     ctx.restore();
   });
@@ -331,16 +493,23 @@ window.MadokaMotion = (() => {
   // Expand from the actual on-screen thumbnail. No duplicate full-size card images.
   const modal = $(".modal-box");
   const detail = $(".card-detail-image");
+  const detailBody = $(".card-detail-body");
   const modalMask = $("#card-modal");
   const image = $("#md-img");
-  image.addEventListener("load", () => {
-    if (!modalMask.hidden) modalMask.style.setProperty("--spill", 'url("' + image.src + '")');
-  });
+  function syncSpill() {
+    if (!modalMask.hidden && image.complete && image.naturalWidth > 0 && image.src) {
+      modalMask.style.setProperty("--spill", 'url("' + image.src + '")');
+    } else {
+      modalMask.style.removeProperty("--spill");
+    }
+  }
+  image.addEventListener("load", syncSpill);
   image.addEventListener("error", () => modalMask.style.removeProperty("--spill"));
   function enlarge(trigger) {
     active.get(modal)?.cancel();
     active.get(detail)?.cancel();
     modal.scrollTop = 0;
+    syncSpill();
     if (reduce.matches) return;
     const source = trigger?.querySelector(".arch-visual") || trigger?.closest(".story-art-open");
     const start = source?.getBoundingClientRect();
@@ -354,29 +523,41 @@ window.MadokaMotion = (() => {
     ], 560);
   }
   function flip(direction) {
+    syncSpill();
     play(detail, [
       { opacity: .15, transform: `perspective(1200px) translateX(${direction * 27}%) rotateY(${direction * 42}deg)` },
       { opacity: 1, transform: "none" }
     ], 590);
+    play(detailBody, [
+      { opacity: .25, transform: `translateX(${direction * 18}px)` },
+      { opacity: 1, transform: "none" }
+    ], 420);
+  }
+
+  function spark(element, color = "#fe3968", size = 148) {
+    if (!element || reduce.matches) return;
+    const rect = element.getBoundingClientRect();
+    play(element, [{ scale: ".78" }, { scale: "1.18" }, { scale: "1" }], 440);
+    const burst = document.createElement("span");
+    burst.setAttribute("aria-hidden", "true");
+    burst.className = "spark-burst";
+    burst.style.setProperty("--burst-color", color);
+    burst.style.setProperty("--burst-size", size + "px");
+    burst.style.left = rect.left + rect.width / 2 + "px";
+    burst.style.top = rect.top + rect.height / 2 + "px";
+    document.body.append(burst);
+    play(burst, [
+      { transform: "scale(.15) rotate(-18deg)", opacity: 0 },
+      { transform: "scale(.74) rotate(8deg)", opacity: 1, offset: .3 },
+      { transform: "scale(1.18) rotate(24deg)", opacity: 0 }
+    ], 820).finished.catch(() => {}).finally(() => burst.remove());
   }
 
   document.addEventListener("click", event => {
     const button = event.target.closest(".arch-favorite, #md-favorite");
     if (!button || reduce.matches || button.getAttribute("aria-pressed") !== "true") return;
-    const rect = button.getBoundingClientRect();
-    play(button, [{ scale: ".7" }, { scale: "1.24" }, { scale: "1" }], 460);
-    const burst = document.createElement("span");
-    burst.setAttribute("aria-hidden", "true");
-    burst.className = "spark-burst";
-    burst.style.left = rect.left + rect.width / 2 + "px";
-    burst.style.top = rect.top + rect.height / 2 + "px";
-    document.body.append(burst);
-    play(burst, [
-      { transform: "scale(.15)", opacity: 0 },
-      { transform: "scale(.74)", opacity: 1, offset: .3 },
-      { transform: "scale(1.18)", opacity: 0 }
-    ], 820).finished.catch(() => {}).finally(() => burst.remove());
+    spark(button, "#fe3968", 148);
   });
 
-  return { cut, holdPortrait, showPortrait, clearPortrait, connect, tune, watchCards, enlarge, flip };
+  return { cut, holdPortrait, showPortrait, clearPortrait, connect, tune, watchCards, enlarge, flip, spark, play, syncSpill };
 })();

@@ -164,21 +164,35 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
   el.addEventListener("click", () => {
     const v = el.getAttribute("data-copy");
     copyText(v, `已复制色码 ${v}`);
-
-
+    window.MadokaMotion?.spark(el, v, 116);
   });
 });
 
 // ---------- 顶部进度条 / 昼夜切换 / 菜单 ----------
 const progressEl = document.getElementById("scroll-line-top");
+const siteHeader = document.getElementById("site-header");
+const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
+let scrollTick = 0;
+function updateScrollChrome() {
+  scrollTick = 0;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  progressEl.style.transform = `scaleX(${ratio})`;
+  siteHeader.classList.toggle("is-scrolled", window.scrollY > 18);
+  if (max > 0 && window.scrollY >= max - 36) {
+    navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#archive"));
+  }
+}
 window.addEventListener(
   "scroll",
   () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progressEl.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : "0%";
+    if (!scrollTick) scrollTick = requestAnimationFrame(updateScrollChrome);
   },
   { passive: true }
 );
+window.addEventListener("resize", () => {
+  if (!scrollTick) scrollTick = requestAnimationFrame(updateScrollChrome);
+}, { passive: true });
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeLabel = document.getElementById("theme-label");
@@ -214,11 +228,26 @@ themeToggle.addEventListener("click", () => {
   style.setProperty("--x", x + "px");
   style.setProperty("--y", y + "px");
   style.setProperty("--r", Math.ceil(radius) + "px");
-  document.startViewTransition(() => applyTheme(useNight));
+  try {
+    const transition = document.startViewTransition(() => applyTheme(useNight));
+    transition.ready.catch(() => {});
+    transition.updateCallbackDone.catch(() => {});
+    transition.finished.catch(() => {});
+  } catch {
+    applyTheme(useNight);
+  }
 });
 
 function revealChange(element) {
   if (reducedMotion.matches) return;
+  if (window.MadokaMotion?.play) {
+    window.MadokaMotion.play(
+      element,
+      [{ opacity: 0.25, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+      420
+    );
+    return;
+  }
   element.getAnimations().forEach(animation => animation.cancel());
   element.animate(
     [{ opacity: 0.3, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
@@ -226,7 +255,6 @@ function revealChange(element) {
   );
 }
 
-const siteHeader = document.getElementById("site-header");
 const menuBtn = document.getElementById("menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
 
@@ -258,15 +286,14 @@ document.addEventListener("click", (event) => {
   const target = anchor && document.getElementById(anchor.hash.slice(1));
   if (!target || Math.abs(target.getBoundingClientRect().top) < 2 * innerHeight) return;
   const root = document.documentElement;
+  window.MadokaMotion?.cut(target);
   root.style.scrollBehavior = "auto";
   requestAnimationFrame(() => {
     root.style.removeProperty("scroll-behavior");
-    window.MadokaMotion?.cut(target);
   });
 });
 
 // ---------- 导航高亮 & 滚动显现 ----------
-const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
 const navObs = new IntersectionObserver(
   (entries) => {
     entries.forEach((e) => {
@@ -278,6 +305,25 @@ const navObs = new IntersectionObserver(
   { rootMargin: "-40% 0px -50% 0px" }
 );
 [document.getElementById("hero"), ...navLinks.map(a => document.querySelector(a.getAttribute("href")))].filter(Boolean).forEach(section => navObs.observe(section));
+updateScrollChrome();
+
+const chapterNavLinks = Array.from(document.querySelectorAll(".story-chapter-nav a"));
+if (chapterNavLinks.length) {
+  const chapterObs = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const hash = `#${entry.target.id}`;
+        chapterNavLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === hash));
+      }
+    },
+    { rootMargin: "-30% 0px -55% 0px" }
+  );
+  chapterNavLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean)
+    .forEach((chapter) => chapterObs.observe(chapter));
+}
 
 // ---------- 主视觉 3D 轻微视差 ----------
 const tiltCard = document.querySelector(".tilt-card");
@@ -285,12 +331,20 @@ if (tiltCard) {
   tiltCard.addEventListener("pointermove", (e) => {
     if (reducedMotion.matches || e.pointerType !== "mouse") return;
     const r = tiltCard.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    tiltCard.style.transform = `perspective(900px) rotateX(${-y * 4.5}deg) rotateY(${x * 5}deg)`;
-  });
+    const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    const x = nx - 0.5;
+    const y = ny - 0.5;
+    tiltCard.style.transition = "transform .08s linear";
+    tiltCard.style.transform = `perspective(900px) rotateX(${-y * 5.5}deg) rotateY(${x * 6}deg)`;
+    tiltCard.style.setProperty("--sheen-x", `${(nx * 100).toFixed(1)}%`);
+    tiltCard.style.setProperty("--sheen-y", `${(ny * 100).toFixed(1)}%`);
+  }, { passive: true });
   tiltCard.addEventListener("pointerleave", () => {
+    tiltCard.style.removeProperty("transition");
     tiltCard.style.transform = "";
+    tiltCard.style.removeProperty("--sheen-x");
+    tiltCard.style.removeProperty("--sheen-y");
   });
 }
 
@@ -304,14 +358,16 @@ function updateCountdown() {
   }
   let target = new Date(now.getFullYear(), 9, 27, 0, 0, 0);
   if (now > target) target = new Date(now.getFullYear() + 1, 9, 27, 0, 0, 0);
-  const diff = target - now;
+  const diff = Math.max(0, target - now);
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff % 86400000) / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
-  el.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
+  const s = Math.floor((diff % 60000) / 1000);
+  el.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
 }
 updateCountdown();
-setInterval(updateCountdown, 30000);
+setInterval(() => { if (!document.hidden) updateCountdown(); }, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
 
 // ---------- 官方立绘切换 ----------
 const portraitImage = document.getElementById("portrait-image");
@@ -329,6 +385,7 @@ function showPortrait(index) {
   });
   portraitImage.alt = `樋口円香官方立绘 0${index}`;
   if (portraitImage.getAttribute("src") === src && portraitImage.complete && portraitImage.naturalWidth > 0) {
+    window.MadokaMotion?.clearPortrait();
     portraitImage.hidden = false;
     portraitStatus.hidden = true;
     return;
@@ -373,7 +430,11 @@ storyDetails.forEach(section => section.addEventListener("toggle", () => {
 }));
 storyToggleAll.addEventListener("click", () => {
   const shouldOpen = !storyDetails.every(section => section.open);
-  storyDetails.forEach(section => { section.open = shouldOpen; });
+  storyDetails.forEach(section => {
+    section.open = shouldOpen;
+    const label = section.querySelector(".spoiler-label");
+    if (label) label.textContent = shouldOpen ? "收起" : "展开";
+  });
   updateStoryToggle();
 });
 updateStoryToggle();
@@ -396,12 +457,12 @@ function syncBodyLock() {
 }
 
 document.querySelectorAll("[data-lightbox]").forEach((el) => {
-  el.addEventListener("click", () => openLightbox());
+  el.addEventListener("click", () => openLightbox(el));
 });
 
-function openLightbox() {
+function openLightbox(trigger) {
   const wasHidden = lightbox.hidden;
-  if (wasHidden) lightboxTrigger = document.activeElement;
+  if (wasHidden) lightboxTrigger = trigger || document.activeElement;
   const s = DOSSIER_IMAGE;
   lbImg.src = s.src;
   lbImg.alt = s.title;
@@ -499,7 +560,9 @@ localAudioFile.addEventListener("change", () => {
 });
 for (const event of ["playing", "pause", "ended", "emptied", "waiting"]) {
   localAudio.addEventListener(event, () => {
-    document.querySelector(".record").classList.toggle("spinning", event === "playing");
+    const playing = event === "playing";
+    document.querySelector(".record").classList.toggle("spinning", playing);
+    document.querySelector(".disc-stage")?.classList.toggle("is-playing", playing);
   });
 }
 localAudio.addEventListener("error", () => { if (localAudioUrl) { clearLocalAudio(); showToast("无法播放该音频格式"); } });
@@ -528,7 +591,7 @@ function selectTrack(idx) {
   trackIdx = idx;
   const t = TRACKS[idx];
   officialListen.href = t.listenUrl;
-  officialListen.textContent = idx === 1 ? "正版专辑 · 第7曲 ↗" : "听正版歌曲 ↗";
+  officialListen.textContent = idx === 1 ? "▶ 正版专辑 · 第7曲 ↗" : "▶ 听正版歌曲 ↗";
   officialListen.setAttribute("aria-label", "前往正版音乐服务聆听《" + t.title + "》");
   for (const [id,value] of [["np-type",t.type],["np-date",t.date],["np-title",t.title],["np-album",t.album],["np-credits",t.credits],["np-note",t.note]]) {
     document.getElementById(id).textContent = value;
@@ -659,7 +722,12 @@ function filterCards() {
 const storyImageCache = new Map([...document.querySelectorAll("[data-story-card]")].map(button =>
   [button.dataset.storyCard, button.querySelector("img").getAttribute("src")]));
 function showCardImage(img, fallback, card, lazy = true) {
-  img.onload = () => { img.hidden = false; fallback.hidden = true; };
+  const targetSrc = card.img.endsWith("/1050210010.jpg") ? "assets/madoka-underwater.jpg" : (storyImageCache.get(card.id) || card.img);
+  img.onload = () => {
+    img.hidden = false;
+    fallback.hidden = true;
+    if (img === mdImg) window.MadokaMotion?.syncSpill();
+  };
   img.onerror = () => { img.hidden = true; fallback.hidden = false; };
   img.hidden = false;
   fallback.hidden = true;
@@ -668,11 +736,20 @@ function showCardImage(img, fallback, card, lazy = true) {
   img.height = 640;
   img.loading = lazy ? "lazy" : "eager";
   img.decoding = "async";
-  img.src = card.img.endsWith("/1050210010.jpg") ? "assets/madoka-underwater.jpg" : (storyImageCache.get(card.id) || card.img);
+  if (img.getAttribute("src") === targetSrc && img.complete) {
+    if (img.naturalWidth > 0) {
+      if (img === mdImg) window.MadokaMotion?.syncSpill();
+      return;
+    }
+    img.removeAttribute("src");
+  }
+  img.src = targetSrc;
 }
 
+let pendingModalTrigger = null;
 function openModal(card, collection = visibleCards) {
-  modalTrigger = document.activeElement;
+  modalTrigger = pendingModalTrigger || document.activeElement;
+  pendingModalTrigger = null;
   modalCards = [...collection];
   modalIndex = Math.max(0, modalCards.findIndex(c => c.id === card.id));
   if (!modalCards.length) { modalCards = [card]; modalIndex = 0; }
@@ -720,6 +797,7 @@ function stepCardDetail(offset) {
 function closeModal() {
   if (cardModal.hidden) return;
   cardModal.hidden = true;
+  window.MadokaMotion?.syncSpill();
   syncBodyLock();
   (modalTrigger?.isConnected ? modalTrigger : archiveQuery).focus({ preventScroll: true });
   modalTrigger = null;
@@ -792,19 +870,24 @@ function renderArchive() {
     meta.append(time, pool);
     body.append(title, meta);
     open.append(visual, body);
-    open.addEventListener("click", () => openModal(card));
+    open.addEventListener("click", () => {
+      pendingModalTrigger = open;
+      openModal(card);
+    });
     if (matchMedia("(any-hover: hover)").matches) {
       item.addEventListener("pointermove", event => {
         if (reducedMotion.matches || event.pointerType !== "mouse") return;
         const rect = item.getBoundingClientRect();
         const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
         const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        item.classList.add("is-tilting");
         item.style.setProperty("--tilt-x", `${(0.5 - y) * 12}deg`);
         item.style.setProperty("--tilt-y", `${(x - 0.5) * 14}deg`);
         item.style.setProperty("--glint-x", `${x * 100}%`);
         item.style.setProperty("--glint-y", `${y * 100}%`);
       }, { passive: true });
       item.addEventListener("pointerleave", () => {
+        item.classList.remove("is-tilting");
         ["--tilt-x","--tilt-y","--glint-x","--glint-y"].forEach(prop => item.style.removeProperty(prop));
       });
     }
@@ -858,7 +941,10 @@ renderArchive();
 // Link the film and the five illustrated stories without altering archive filters.
 const featured = CARDS.find(card => card.img.endsWith("/1050210010.jpg"));
 const filmCardLink = document.getElementById("featured-card");
-if (featured) filmCardLink.addEventListener("click", () => openModal(featured, [featured]));
+if (featured) filmCardLink.addEventListener("click", () => {
+  pendingModalTrigger = filmCardLink;
+  openModal(featured, [featured]);
+});
 else filmCardLink.hidden = true;
 
 // Each story owns its own card; no shared scroll-dependent image.
@@ -866,7 +952,10 @@ document.querySelectorAll("[data-story-card]").forEach(button => {
   const card = CARDS.find(item => item.id === button.dataset.storyCard);
   if (!card) { button.disabled = true; return; }
   showCardImage(button.querySelector("img"), button.querySelector(".arch-image-fallback"), card);
-  button.addEventListener("click", () => openModal(card, [card]));
+  button.addEventListener("click", () => {
+    pendingModalTrigger = button;
+    openModal(card, [card]);
+  });
 });
 
 // ---------- 键盘快捷键 ----------
@@ -883,7 +972,8 @@ document.addEventListener("keydown", (e) => {
     stepCardDetail(e.key === "ArrowLeft" ? -1 : 1);
   } else if (e.key === "Tab") {
     const overlay = !lightbox.hidden ? lightbox : !cardModal.hidden ? cardModal : null;
-    const focusables = overlay ? Array.from(overlay.querySelectorAll("button:not([disabled]), a[href]"))
+    const focusables = overlay
+      ? Array.from(overlay.querySelectorAll("button:not([disabled]), a[href]")).filter(el => !el.closest("[hidden]"))
       : [];
     if (!focusables.length) return;
     const first = focusables[0];
