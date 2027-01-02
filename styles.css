@@ -1480,6 +1480,12 @@ body[data-theme=night] .unit-tag { color: #9ab9ff; }
 .story-chapter-plate {
   margin: clamp(28px, 4vw, 44px) 0 clamp(34px, 4.5vw, 52px);
 }
+.story-entry-plate {
+  margin: 0 0 clamp(22px, 3vw, 34px);
+}
+.story-entry-plate .story-art-open {
+  border-radius: 2px;
+}
 .story-chapter-plate .story-art-open {
   border-radius: 2px;
 }
