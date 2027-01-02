@@ -19,7 +19,7 @@ window.MadokaMotion = (() => {
 
   function cut(target) {
     if (!target || reduce.matches) return;
-    const label = target.querySelector(".section-index, .chapter-title .mono")?.textContent;
+    const label = target.querySelector(".section-index, .story-chapter-title, .chapter-title .mono")?.textContent;
     const title = label?.split(" / ").pop().split(" · ").pop() || "MADOKA";
     $(".cut")?.remove();
     const layer = document.createElement("div");
@@ -78,8 +78,8 @@ window.MadokaMotion = (() => {
   const watchCards = revealGroup();
   const watchSections = revealGroup();
   watchSections(document.querySelectorAll(`
-    .reveal, .section-head, .chapter-title, .chapter-marker, .chapter-quote,
-    .story-side-copy, .story-art-open, .portrait-stage, .art-frame-inner,
+    .reveal, .section-head, .story-chapter-head, .story-chapter-end,
+    .story-art-open, .portrait-stage, .art-frame-inner,
     .pt-row, .orbit-canvas, .disc-stage
   `));
 

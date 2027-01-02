@@ -18,7 +18,7 @@ test("complete 2026-12-27 catalogue snapshot", () => {
   assert.equal(new Set(cards.map(card => card.id)).size, cards.length);
 });
 
-test("every card has an exact source reference and its original image URL", () => {
+test("every card has an exact source reference and a valid local image", () => {
   for (const card of cards) {
     assert.match(card.id, /^[0-9a-f-]{36}$/i);
     assert.ok(card.title.trim());
@@ -29,9 +29,9 @@ test("every card has an exact source reference and its original image URL", () =
     assert.equal(detail.origin, "https://shinycolors.moe");
     assert.equal(detail.pathname, card.rarity.startsWith("P_") ? "/pcardinfo" : "/scardinfo");
     assert.equal(detail.searchParams.get("uuid"), card.id);
-    const image = new URL(card.img);
-    assert.equal(image.origin, "https://cf-static.shinycolors.moe");
-    assert.match(image.pathname, /\/card\/\d+\.jpg$/);
+    assert.match(card.img, /^assets\/cards\/\d+\.jpg$/);
+    const bytes = fs.readFileSync(path.join(__dirname, "..", card.img));
+    assert.ok(bytes.length > 5000 && bytes[0] === 0xff && bytes[1] === 0xd8, card.img);
   }
 });
 

@@ -172,7 +172,51 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
 const progressEl = document.getElementById("scroll-line-top");
 const siteHeader = document.getElementById("site-header");
 const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
+const journeyEl = document.getElementById("journey");
+const storyProgressFill = document.getElementById("story-progress-fill");
+const storyProgressLabel = document.getElementById("story-progress-label");
+const chapterNav = document.querySelector(".story-chapter-nav");
+const chapterNavLinks = Array.from(document.querySelectorAll(".story-chapter-nav a"));
+const chapterSections = chapterNavLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+let lastActiveChapter = "";
 let scrollTick = 0;
+function updateStoryProgress() {
+  if (!journeyEl || !storyProgressFill || !storyProgressLabel) return;
+  const rect = journeyEl.getBoundingClientRect();
+  const total = Math.max(1, rect.height - window.innerHeight * 0.65);
+  const passed = Math.min(total, Math.max(0, -rect.top + siteHeader.offsetHeight + 48));
+  const ratio = rect.top > window.innerHeight * 0.6 ? 0 : Math.min(1, Math.max(0, passed / total));
+  storyProgressFill.style.transform = `scaleX(${ratio})`;
+  storyProgressLabel.textContent = `${Math.round(ratio * 100)}%`;
+
+  if (!chapterSections.length) return;
+  const probeY = siteHeader.offsetHeight + 130;
+  let activeId = chapterSections[0].id;
+  for (const sec of chapterSections) {
+    if (sec.getBoundingClientRect().top <= probeY) activeId = sec.id;
+  }
+  const activeHash = `#${activeId}`;
+  let activeLink = null;
+  chapterNavLinks.forEach((link) => {
+    const isNowActive = link.getAttribute("href") === activeHash;
+    link.classList.toggle("is-active", isNowActive);
+    if (isNowActive) {
+      link.setAttribute("aria-current", "location");
+      activeLink = link;
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+  if (activeId !== lastActiveChapter) {
+    lastActiveChapter = activeId;
+    if (activeLink && chapterNav && chapterNav.scrollWidth > chapterNav.clientWidth) {
+      const targetLeft = activeLink.offsetLeft - (chapterNav.clientWidth - activeLink.offsetWidth) / 2;
+      chapterNav.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    }
+  }
+}
 function updateScrollChrome() {
   scrollTick = 0;
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -182,6 +226,7 @@ function updateScrollChrome() {
   if (max > 0 && window.scrollY >= max - 36) {
     navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#archive"));
   }
+  updateStoryProgress();
 }
 window.addEventListener(
   "scroll",
@@ -307,24 +352,6 @@ const navObs = new IntersectionObserver(
 [document.getElementById("hero"), ...navLinks.map(a => document.querySelector(a.getAttribute("href")))].filter(Boolean).forEach(section => navObs.observe(section));
 updateScrollChrome();
 
-const chapterNavLinks = Array.from(document.querySelectorAll(".story-chapter-nav a"));
-if (chapterNavLinks.length) {
-  const chapterObs = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const hash = `#${entry.target.id}`;
-        chapterNavLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === hash));
-      }
-    },
-    { rootMargin: "-30% 0px -55% 0px" }
-  );
-  chapterNavLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean)
-    .forEach((chapter) => chapterObs.observe(chapter));
-}
-
 // ---------- 主视觉 3D 轻微视差 ----------
 const tiltCard = document.querySelector(".tilt-card");
 if (tiltCard) {
@@ -415,29 +442,6 @@ if (portraitImage.complete && !portraitImage.naturalWidth) {
   portraitStatus.hidden = false;
   portraitStatus.textContent = "官方立绘暂未加载，请查看官方角色页";
 }
-
-// ---------- 人物线：原生 details，单章展开与统一切换 ----------
-const storyDetails = Array.from(document.querySelectorAll(".story-spoiler"));
-const storyToggleAll = document.getElementById("story-toggle-all");
-function updateStoryToggle() {
-  const allOpen = storyDetails.length > 0 && storyDetails.every(section => section.open);
-  storyToggleAll.setAttribute("aria-expanded", String(allOpen));
-  storyToggleAll.textContent = allOpen ? "收起补充情节" : "展开补充情节";
-}
-storyDetails.forEach(section => section.addEventListener("toggle", () => {
-  section.querySelector(".spoiler-label").textContent = section.open ? "收起" : "展开";
-  updateStoryToggle();
-}));
-storyToggleAll.addEventListener("click", () => {
-  const shouldOpen = !storyDetails.every(section => section.open);
-  storyDetails.forEach(section => {
-    section.open = shouldOpen;
-    const label = section.querySelector(".spoiler-label");
-    if (label) label.textContent = shouldOpen ? "收起" : "展开";
-  });
-  updateStoryToggle();
-});
-updateStoryToggle();
 
 // ---------- 角色档案插图放大 ----------
 const lightbox = document.getElementById("lightbox");
@@ -718,11 +722,9 @@ function filterCards() {
   return filtered.sort(byNewest);
 }
 
-// Story cards are cached locally to avoid broken images caused by remote CDN referrer restrictions.
-const storyImageCache = new Map([...document.querySelectorAll("[data-story-card]")].map(button =>
-  [button.dataset.storyCard, button.querySelector("img").getAttribute("src")]));
+// All 52 card artworks are hosted locally under assets/cards/ (no external hotlinks).
 function showCardImage(img, fallback, card, lazy = true) {
-  const targetSrc = card.img.endsWith("/1050210010.jpg") ? "assets/madoka-underwater.jpg" : (storyImageCache.get(card.id) || card.img);
+  const targetSrc = card.img;
   img.onload = () => {
     img.hidden = false;
     fallback.hidden = true;
@@ -947,11 +949,13 @@ if (featured) filmCardLink.addEventListener("click", () => {
 });
 else filmCardLink.hidden = true;
 
-// Each story owns its own card; no shared scroll-dependent image.
+// Link chapter plates and inline card peeks without altering archive filters.
 document.querySelectorAll("[data-story-card]").forEach(button => {
   const card = CARDS.find(item => item.id === button.dataset.storyCard);
   if (!card) { button.disabled = true; return; }
-  showCardImage(button.querySelector("img"), button.querySelector(".arch-image-fallback"), card);
+  const img = button.querySelector("img");
+  const fallback = button.querySelector(".arch-image-fallback");
+  if (img && fallback) showCardImage(img, fallback, card);
   button.addEventListener("click", () => {
     pendingModalTrigger = button;
     openModal(card, [card]);

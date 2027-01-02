@@ -55,8 +55,10 @@
     repeating-linear-gradient(120deg,transparent 0 4px,currentColor 4px 5px) right / 20% 100% no-repeat;
 }
 .section-head.is-visible .section-index::after { animation: draw .95s var(--ease) backwards; }
-.section-head.is-visible .section-title, .chapter-title.is-visible h3,
-.story-side-copy.is-visible h4 { animation: rise .86s var(--ease) backwards; }
+.section-head.is-visible .section-title, .story-chapter-head.is-visible .story-chapter-title { animation: rise .86s var(--ease) backwards; }
+.story-chapter-head.is-visible .story-core-quote { animation: ink-in .92s .1s var(--ease) backwards; }
+.story-chapter-end.is-visible .story-end-question,
+.story-chapter-end.is-visible .story-finale-close { animation: ink-in .95s var(--ease) backwards; }
 .section-head.is-visible .section-desc { animation: slide-in .78s .12s var(--ease) backwards; }
 .chapter-marker span {
   display: inline-block;
@@ -149,7 +151,7 @@
 .portrait-stage.is-visible::after, .art-frame-inner.is-visible::after { animation: refract 1.3s var(--ease); }
 
 /* The light around each photograph comes from that chapter's own artwork. */
-#journey { overflow: clip; }
+#journey { overflow-x: clip; }
 .chapter-still { overflow: visible; }
 .story-art { position: relative; isolation: isolate; }
 .story-art::before {
@@ -215,9 +217,9 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion:no-preference) {
-    .stage-type, .journey-chapter, .story-side-card { view-timeline: --pass block; }
+    .stage-type, .story-chapter { view-timeline: --pass block; }
     .stage-type { animation: sweep linear both; animation-timeline: --pass; }
-    .journey-chapter::before {
+    .story-chapter + .story-chapter::before {
       content: "";
       position: absolute;
       inset: -1px 0 auto;
@@ -226,13 +228,9 @@
       transform-origin: left;
       animation: draw linear both;
       animation-timeline: --pass;
-      animation-range: entry 0% cover 62%;
-    }
-    @media (min-width:851px) {
-      .story-art { animation: drift linear both; animation-timeline: --pass; }
+      animation-range: entry 0% cover 58%;
     }
     @keyframes sweep { from { translate: -22% 0; } to { translate: 22% 0; } }
-    @keyframes drift { from { translate: 0 32px; } to { translate: 0 -22px; } }
   }
 }
 

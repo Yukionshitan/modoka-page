@@ -126,6 +126,11 @@ body[data-theme=night] .cover[data-shot="reach"] { --wash: #341a2a; }
   font: 500 clamp(16px, 1.42vw, 28px)/2 var(--display);
   letter-spacing: .05em;
 }
+.intro-reply {
+  display: inline-block;
+  font-size: .88em;
+  color: color-mix(in srgb, var(--ink) 78%, var(--muted));
+}
 .read {
   position: relative;
   overflow: hidden;

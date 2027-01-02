@@ -24,19 +24,25 @@ test('all six tracks map to their correct official Lantis release jacket', () =>
     assert.equal(t.coverSource,'https://shinycolors.lantis.jp/releaseinfo/'+code.toLowerCase()+'/');
   }
 });
-test('the only video is the silent card film; dossier and music controls remain independent', () => {
-  const films=html.match(/<video\b[^>]*>/g)||[];
+test('the only video is the silent card film under 2MB with WebM and MP4 sources', () => {
+  const films=html.match(/<video\b[\s\S]*?<\/video>/g)||[];
   assert.equal(films.length,1);
   assert.match(films[0], /id="cover-film"/);
   assert.match(films[0], /\bmuted\b/);
   assert.match(films[0], /\bplaysinline\b/);
   assert.doesNotMatch(films[0], /\b(?:autoplay|loop)\b/);
-  for (const key of ["src", "poster"]) {
-    const asset=films[0].match(new RegExp(key+'="([^"]+)"'))[1];
-    assert.ok(asset.startsWith("assets/"));
-    assert.ok(fs.statSync(path.join(__dirname, "..", asset)).size > 0);
+  const poster = films[0].match(/poster="([^"]+)"/)[1];
+  assert.ok(poster.startsWith("assets/"));
+  assert.ok(fs.statSync(path.join(__dirname, "..", poster)).size > 0);
+  const sources = [...films[0].matchAll(/<source\s+src="([^"]+)"\s+type="([^"]+)"/g)];
+  assert.deepEqual(sources.map(s => [s[1], s[2]]), [
+    ["assets/hero-movie.webm", "video/webm"],
+    ["assets/hero-movie.mp4", "video/mp4"]
+  ]);
+  for (const [asset] of sources.map(s => [s[1]])) {
+    const size = fs.statSync(path.join(__dirname, "..", asset)).size;
+    assert.ok(size > 0 && size < 2 * 1024 * 1024, `${asset} size=${size}`);
   }
-  assert.match(films[0], /src="assets\/hero-movie\.mp4"/);
   assert.match(html,/src="cover\.js/);
   assert.equal((html.match(/aria-controls="cover-film"/g)||[]).length,3);
   assert.doesNotMatch(script,/\b(?:AudioContext|playChime|playDroplet)\b/);
@@ -58,17 +64,24 @@ test('character description and relationships are the primary content', () => {
   assert.match(html, /https:\/\/shinycolors-anime2nd\.idolmaster-official\.jp\/character\/madoka\//);
 });
 
-test('seven character chapters, five card stories, visible plot and no offsite story links', () => {
-  assert.equal((html.match(/class="journey-chapter"/g)||[]).length,7);
-  assert.equal((html.match(/<details class="story-spoiler">/g)||[]).length,7);
-  assert.equal((html.match(/class="chapter-quote"/g)||[]).length,4);
-  assert.match(html,/id="story-toggle-all"/);
-  assert.match(html,/id="story-library"/);
-  assert.equal((html.match(/class="glass-panel story-side-card"/g)||[]).length,5);
-  assert.equal((html.match(/<h4>发生了什么<\/h4>/g)||[]).length,7);
+test('new five-chapter narrative, hero copy, fixed SCTranslationData link, and no legacy residue', () => {
+  assert.match(html, /她扔掉了什么，又捡回了什么？/);
+  assert.match(html, /才不是忘掉的东西，是我自己扔掉的。/);
+  assert.doesNotMatch(html, /信任不是理所当然|歌唱是自我的表达|从一次试探开始|<h4>发生了什么<\/h4>|id="story-library"|id="chapter-wing"|id="chapter-grad"|id="story-toggle-all"/);
+  assert.equal((html.match(/class="story-chapter"/g)||[]).length, 5);
+  for (const title of ['第一章 · 看见美丽','第二章 · 把愿望锁进箱子','第三章 · 讨厌即想成为','第四章 · 扔掉与捡回','第五章 · 日常的呼吸']) {
+    assert.ok(html.includes(title), title);
+  }
+  const stayMatches = html.match(/留在舞台上，是她自己的选择/g) || [];
+  assert.equal(stayMatches.length, 1);
+  const ch4Start = html.indexOf('id="chapter-4"');
+  const ch5Start = html.indexOf('id="chapter-5"');
+  assert.ok(html.slice(ch4Start, ch5Start).includes('留在舞台上，是她自己的选择。'));
   const journey=html.slice(html.indexOf('id="journey"'),html.indexOf('id="unit"'));
   assert.doesNotMatch(journey,/href="https?:/);
-  assert.match(journey,/SCTranslationData/);
+  assert.match(html, /SCTranslationData\/tree\/master\/data\/story\/%E6%A8%8B%E5%8F%A3%E5%86%86%E9%A6%99/);
+  assert.doesNotMatch(html, /%E6%A8%8B%E5%8F%A3%E5%86%A6%E9%A6%99/);
+  assert.match(html, /域名 modoka\.me 为站长有意拼写/);
 });
 
 test('archive is the final section; deleted UI has no dangling scripts or links', () => {

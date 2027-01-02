@@ -109,6 +109,11 @@
     if (canWatch() && video.paused) wantsPlay = false;
   });
 
+  function sourceUrl() {
+    const mp4 = video.querySelector?.('source[type="video/mp4"]');
+    return video.currentSrc || mp4?.getAttribute?.("src") || video.src || "assets/hero-movie.mp4";
+  }
+
   // Use the native player here so the whole source frame is visible, including on iOS.
   expand.addEventListener("click", async () => {
     try {
@@ -117,11 +122,11 @@
       } else if (video.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();
       } else {
-        window.open(video.src, "_blank", "noopener");
+        window.open(sourceUrl(), "_blank", "noopener");
       }
     } catch {
       expand.replaceWith(Object.assign(document.createElement("a"), {
-        textContent: "打开原片 ↗", href: video.src, target: "_blank", rel: "noopener"
+        textContent: "打开原片 ↗", href: sourceUrl(), target: "_blank", rel: "noopener"
       }));
     }
   });
@@ -142,6 +147,8 @@
 
   if (video.error) return fallback();
   video.addEventListener("error", fallback);
+  const lastSource = video.querySelector?.("source:last-of-type");
+  if (lastSource && lastSource !== video) lastSource.addEventListener("error", fallback);
   controls.hidden = false;
   metadata();
   showState();

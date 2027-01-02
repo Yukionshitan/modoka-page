@@ -35,10 +35,10 @@ for (const width of [390, 1440]) {
     await present('#portrait-image[src$="madoka-3.webp"]:not([hidden])');
     await absent(".previous-look");
 
-    await go("#chapter-wing .story-art-open");
-    await present("#chapter-wing .story-art-open.is-visible");
+    await go("#chapter-3 .story-art-open");
+    await present("#chapter-3 .story-art-open.is-visible");
     await go(".orbit-canvas");
-    await absent("#chapter-wing .story-art-open.is-visible");
+    await absent("#chapter-3 .story-art-open.is-visible");
     for (const member of ["toru", "koito", "hinana", "madoka"]) {
       const node = page.locator(`[data-member="${member}"]`);
       await node.click();
@@ -52,8 +52,8 @@ for (const width of [390, 1440]) {
       assert.equal(signals.length, 3);
       assert.ok(signals.every(([x, y]) => Math.hypot(x - origin[0], y - origin[1]) < 1));
     }
-    await go("#chapter-wing .story-art-open");
-    await present("#chapter-wing .story-art-open.is-visible");
+    await go("#chapter-3 .story-art-open");
+    await present("#chapter-3 .story-art-open.is-visible");
 
     // Filtering replaces the grid, so freshly created items need to be observed too.
     assert.equal(await page.locator(".arch-card.dealt").count(), 0);
